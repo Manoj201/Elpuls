@@ -76,6 +76,8 @@ interface UserState {
   isProSubscriber: boolean;
   proPeriodType: ProPeriodType;
   proExpirationMillis: number | null;
+  /** Pro given for free by us (RevenueCat promotional, e.g. a campaign), not bought in the App Store. */
+  proIsPromotional: boolean;
   /**
    * Free-trial days this Apple ID can still get, from the store (null = no
    * trial available, e.g. it was already used). Not persisted; refreshed
@@ -116,7 +118,7 @@ interface UserState {
   setChartView: (view: 'hourly' | 'quarter') => void;
   setPriceView: (view: 'spot' | 'landed' | null) => void;
   setGridFee: (gridFeeFixedSekPerMonth: number | null, gridFeeVariableSekPerKwh: number | null) => void;
-  setProStatus: (status: { isProSubscriber: boolean; periodType: ProPeriodType; expirationMillis: number | null }) => void;
+  setProStatus: (status: { isProSubscriber: boolean; periodType: ProPeriodType; expirationMillis: number | null; promotional?: boolean }) => void;
   setTrialDays: (days: number | null) => void;
   /** Clears every profile field and the onboarded flag — used by sign-out, account deletion and the dev reset tool. */
   resetProfile: () => void;
@@ -228,6 +230,7 @@ export const useUserStore = create<UserState>()(
   isProSubscriber: false,
   proPeriodType: null,
   proExpirationMillis: null,
+  proIsPromotional: false,
   trialDays: 14,
   onboardedAt: null,
   entryChosenAt: null,
@@ -248,8 +251,8 @@ export const useUserStore = create<UserState>()(
   setChartView: (chartView) => set({ chartView }),
   setPriceView: (priceView) => set({ priceView }),
   setGridFee: (gridFeeFixedSekPerMonth, gridFeeVariableSekPerKwh) => set({ gridFeeFixedSekPerMonth, gridFeeVariableSekPerKwh }),
-  setProStatus: ({ isProSubscriber, periodType, expirationMillis }) =>
-    set({ isProSubscriber, proPeriodType: periodType, proExpirationMillis: expirationMillis }),
+  setProStatus: ({ isProSubscriber, periodType, expirationMillis, promotional = false }) =>
+    set({ isProSubscriber, proPeriodType: periodType, proExpirationMillis: expirationMillis, proIsPromotional: isProSubscriber && promotional }),
   setTrialDays: (trialDays) => set({ trialDays }),
   resetProfile: () =>
     set({
@@ -259,6 +262,7 @@ export const useUserStore = create<UserState>()(
       isProSubscriber: false,
       proPeriodType: null,
       proExpirationMillis: null,
+      proIsPromotional: false,
     }),
   markEntryChosen: () => set((state) => ({ entryChosenAt: state.entryChosenAt ?? Date.now() })),
   markIntroSeen: () => set((state) => ({ introSeenAt: state.introSeenAt ?? Date.now() })),

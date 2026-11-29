@@ -15,6 +15,8 @@ import { ApplianceRecommendationsScreen } from './src/screens/ApplianceRecommend
 import { ApplianceScanScreen } from './src/screens/ApplianceScanScreen';
 import { BillScanScreen } from './src/screens/BillScanScreen';
 import { PaywallScreen } from './src/screens/PaywallScreen';
+import { NotificationPrimerScreen } from './src/screens/NotificationPrimerScreen';
+import { getPushPermission } from './src/lib/notifications';
 import { LoginScreen } from './src/screens/LoginScreen';
 import { OnboardingScreen } from './src/screens/OnboardingScreen';
 import { IntroScreen } from './src/screens/IntroScreen';
@@ -47,7 +49,7 @@ type StackScreen =
   | 'guide'
   | 'introReplay'
   | null;
-type AppState = 'loading' | 'intro' | 'login' | 'onboarding' | 'main';
+type AppState = 'loading' | 'intro' | 'login' | 'onboarding' | 'pushPrimer' | 'main';
 
 const TABS: { id: TabScreen; labelKey: string; icon: ComponentType<{ size?: number; color?: string }> }[] = [
   { id: 'overview', labelKey: 'app.tabOverview', icon: IconGauge },
@@ -253,8 +255,21 @@ export default function App() {
     setAppState(await resolveLanding(uid));
   }
 
-  // After setup, offer Pro once (skippable) while the value is fresh.
-  function handleOnboardingDone() {
+  // After setup: explain notifications first (only if iOS hasn't asked yet),
+  // then the app.
+  async function handleOnboardingDone() {
+    let permission = 'granted';
+    try {
+      permission = await getPushPermission();
+    } catch {
+      // Unknown: skip the explanation rather than block setup.
+    }
+    if (permission === 'undetermined') setAppState('pushPrimer');
+    else finishSetup();
+  }
+
+  // Into the app, and offer Pro once (skippable) while the value is fresh.
+  function finishSetup() {
     setAppState('main');
     const { proOfferSeenAt, isProSubscriber, markProOfferSeen } = useUserStore.getState();
     if (proOfferSeenAt === null && !isProSubscriber) {
@@ -365,6 +380,15 @@ export default function App() {
     return (
       <ScreenBackground>
         <OnboardingScreen uid={activeUid} onDone={handleOnboardingDone} />
+        <StatusBar style="light" />
+      </ScreenBackground>
+    );
+  }
+
+  if (appState === 'pushPrimer') {
+    return (
+      <ScreenBackground>
+        <NotificationPrimerScreen onDone={finishSetup} />
         <StatusBar style="light" />
       </ScreenBackground>
     );

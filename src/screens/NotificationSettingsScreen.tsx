@@ -1,14 +1,17 @@
-import { useEffect, useMemo } from 'react';
-import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { AppState, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { IconArrowLeft, IconBolt, IconChevronRight } from '@tabler/icons-react-native';
+import { IconArrowLeft, IconBellOff, IconBolt, IconChevronRight } from '@tabler/icons-react-native';
 import { db } from '../lib/firebase';
 import { useUserStore } from '../stores/useUserStore';
 import { useUiStore } from '../stores/useUiStore';
 import { useApplianceStore } from '../stores/useApplianceStore';
 import { saveNotificationPrefs, setAppliancePushes } from '../lib/notificationPrefs';
 import { APPLIANCE_ICONS, getHouseholdAppliances, resolveApplianceLabel } from '../lib/applianceDisplay';
+import { getPushPermission, requestPushPermission, type PushPermission } from '../lib/notifications';
+import { syncPushSubscription } from '../hooks/usePushRegistration';
+import { PrimaryButton } from '../components/PrimaryButton';
 import { theme } from '../theme';
 import { Card } from '../components/Card';
 import { Chip } from '../components/Chip';
@@ -55,6 +58,35 @@ export function NotificationSettingsScreen({ uid, onBack }: NotificationSettings
     [hasEv, disabledDefaults, registered],
   );
 
+  // iOS permission: re-checked on return from iPhone Settings.
+  const [permission, setPermission] = useState<PushPermission | null>(null);
+  const [asking, setAsking] = useState(false);
+  useEffect(() => {
+    const check = () => getPushPermission().then(setPermission).catch(() => {});
+    check();
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') check();
+    });
+    return () => sub.remove();
+  }, []);
+
+  async function enableNotifications() {
+    if (permission === 'denied') {
+      Linking.openSettings();
+      return;
+    }
+    setAsking(true);
+    try {
+      const result = await requestPushPermission();
+      setPermission(result);
+      if (result === 'granted') await syncPushSubscription();
+    } catch (err) {
+      console.log('Notification permission request failed:', err);
+    } finally {
+      setAsking(false);
+    }
+  }
+
   const heatsWithElectricity = heatingType === 'electric' || heatingType === 'heat_pump';
   const save = (changes: Parameters<typeof saveNotificationPrefs>[1]) => saveNotificationPrefs(uid, changes);
 
@@ -82,6 +114,23 @@ export function NotificationSettingsScreen({ uid, onBack }: NotificationSettings
         {t('notifications.title')}
       </Text>
       <Text style={styles.subtitle}>{t('notifications.subtitle')}</Text>
+
+      {/* Notifications off on this phone: nothing below reaches it until they're on. */}
+      {permission !== null && permission !== 'granted' && (
+        <Card style={styles.offCard}>
+          <View style={styles.offHeader}>
+            <IconBellOff size={22} color={theme.colors.accentAmberDeep} />
+            <Text style={styles.offTitle}>{t('notifications.offTitle')}</Text>
+          </View>
+          <Text style={styles.rowText}>{permission === 'denied' ? t('notifications.offTextDenied') : t('notifications.offText')}</Text>
+          <PrimaryButton
+            size="compact"
+            label={permission === 'denied' ? t('notifications.openSettings') : t('pushPrimer.enable')}
+            onPress={enableNotifications}
+            loading={asking}
+          />
+        </Card>
+      )}
 
       {/* What a push looks like: makes the feature concrete before any switch. */}
       <View style={styles.sample} accessible accessibilityLabel={`${t('notifications.sampleA11y')} ${t('notifications.sampleTitle')}. ${t('notifications.sampleBody')}`}>
@@ -283,6 +332,9 @@ function ToggleRow({
 }
 
 const styles = StyleSheet.create({
+  offCard: { gap: 12, marginBottom: 16 },
+  offHeader: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  offTitle: { flex: 1, fontFamily: theme.typography.bodySemibold, fontSize: theme.type.md, color: theme.colors.textPrimary },
   container: { padding: 16, paddingTop: 60, paddingBottom: 40 },
   backRow: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, alignSelf: 'flex-start', marginBottom: 12 },
   backText: { fontFamily: theme.typography.bodyMedium, fontSize: theme.type.md, color: theme.colors.textSecondary },

@@ -205,7 +205,7 @@
     "gridFeeVariablePlaceholder": "Variable fee (öre/kWh)",
     "skip": "Do this later",
     "scanBillTitle": "Scan your bill",
-    "scanBillText": "Take a photo of your latest bill or pick the PDF. We fill in the numbers for you to check.",
+    "scanBillText": "Take a photo of your latest bill or choose the PDF. AI reads the numbers, and you check them before anything is saved.",
     "scanBillButton": "Scan my bill",
     "orTypeIt": "or type it in",
     "gridFeeVariableHelper": "On the bill it is often called \"elöverföring\" or \"överföringsavgift\".",
@@ -408,7 +408,9 @@
     "fixedFeeLabel": "Fixed fee",
     "guide": "How Elpuls works",
     "vatLabel": "VAT",
-    "vatValue": "{{value}}%"
+    "vatValue": "{{value}}%",
+    "proFreeUntil": "Free until {{date}}",
+    "proFree": "Free for now"
   },
   "applianceRecommendations": {
     "title": "Appliance recommendations",
@@ -676,7 +678,11 @@
     "maxPerDayDesc4": "Every good time. Can mean a lot of notifications.",
     "offersSection": "Offers",
     "offersTitle": "Offers and news",
-    "offersText": "Now and then, for example when you can get Pro free for a while or something new arrives. At most a couple of times a month. Off until you turn it on."
+    "offersText": "Now and then, for example when you can get Pro free for a while or something new arrives. At most a couple of times a month. Off until you turn it on.",
+    "offTitle": "Notifications are off",
+    "offText": "Turn on notifications to get what you choose below.",
+    "offTextDenied": "Notifications for Elpuls are turned off in iPhone Settings. Turn them on there to get what you choose below.",
+    "openSettings": "Open Settings"
   },
   "chart": {
     "band": {
@@ -941,5 +947,16 @@
     "hint": "Tap the calendar for a reminder in your own calendar.",
     "addShort": "Add to calendar",
     "addedShort": "In your calendar"
+  },
+  "pushPrimer": {
+    "title": "Know when power is cheap",
+    "text": "Elpuls can tell you when it pays to use electricity, so you don't have to keep checking.",
+    "rowPrices": "Tomorrow's prices, around 13:00",
+    "rowAlerts": "A warning when power gets expensive, if you want",
+    "rowPro": "The best time to wash, run the dishwasher and charge the car (Pro)",
+    "rowQuiet": "Never at night, between 22 and 07",
+    "note": "You choose which notifications you get, and can change it any time in Settings → Notifications.",
+    "enable": "Turn on notifications",
+    "later": "Not now"
   }
 }

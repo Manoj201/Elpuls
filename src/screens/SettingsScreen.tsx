@@ -282,8 +282,13 @@ export function SettingsScreen({
         }
       : null;
 
-  const proStatusText =
-    user.proPeriodType === 'TRIAL' && user.proExpirationMillis !== null
+  const proStatusText = user.proIsPromotional
+    ? user.proExpirationMillis !== null
+      ? t('settings.proFreeUntil', {
+          date: new Date(user.proExpirationMillis).toLocaleDateString(i18n.language === 'sv' ? 'sv-SE' : 'en-GB', { day: 'numeric', month: 'long' }),
+        })
+      : t('settings.proFree')
+    : user.proPeriodType === 'TRIAL' && user.proExpirationMillis !== null
       ? t('trialBanner.daysLeft', { count: Math.max(0, Math.ceil((user.proExpirationMillis - Date.now()) / MS_PER_DAY)) })
       : t('settings.proActiveStatus');
   const zoneValue = user.zone ? `${user.zone} · ${t(`onboarding.zoneName.${user.zone}`)}` : t('settings.notChosen');
@@ -439,7 +444,7 @@ export function SettingsScreen({
 
       {user.isProSubscriber && (
         <Pressable
-          onPress={handleManageSubscription}
+          onPress={user.proIsPromotional ? () => showPaywall('trial') : handleManageSubscription}
           accessibilityRole="button"
           accessibilityLabel={`${t('settings.proCardTitle')}. ${proStatusText}. ${t('settings.manage')}`}
           style={({ pressed }) => [styles.proStatus, pressed && styles.pressed]}
@@ -666,7 +671,7 @@ export function SettingsScreen({
           icon={IconSparkles}
           label={t('settings.subscriptionTitle')}
           value={user.isProSubscriber ? t('settings.proStatus') : t('settings.freeStatus')}
-          onPress={user.isProSubscriber ? handleManageSubscription : () => showPaywall('settings')}
+          onPress={user.isProSubscriber && !user.proIsPromotional ? handleManageSubscription : () => showPaywall(user.proIsPromotional ? 'trial' : 'settings')}
         />
       </Card>
 

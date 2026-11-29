@@ -412,7 +412,8 @@ export function BillScanScreen({ uid, onBack, startManual = false }: BillScanScr
         </Card>
       </Pressable>
 
-      <Text style={styles.privacyNote}>{t('billScan.privacyNote')}</Text>
+      {/* Before the image is sent: say that AI reads it (EU AI Act transparency, GDPR). */}
+      <AiNote kind="scan" text={t('billScan.privacyNote')} />
 
       <Pressable onPress={handleEnterManually} style={styles.manualLink} hitSlop={8} accessibilityRole="button">
         <Text style={styles.manualLinkText}>{t('applianceScan.enterManually')}</Text>
@@ -438,7 +439,6 @@ const styles = StyleSheet.create({
   otherBillNote: { fontFamily: theme.typography.body, fontSize: theme.type.sm, lineHeight: 20, color: theme.colors.textSecondary, marginBottom: 8 },
   captureCard: { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 12, minHeight: 56 },
   captureLabel: { flex: 1, fontFamily: theme.typography.bodyMedium, fontSize: theme.type.md, color: theme.colors.textPrimary },
-  privacyNote: { fontFamily: theme.typography.body, fontSize: theme.type.sm, lineHeight: 20, color: theme.colors.textSecondary, marginTop: 4 },
   manualLink: { marginTop: 20, alignSelf: 'center', minHeight: 44, justifyContent: 'center' },
   manualLinkText: { fontFamily: theme.typography.bodyMedium, fontSize: theme.type.md, color: theme.colors.textSecondary, textDecorationLine: 'underline' },
   scanningLabel: { fontFamily: theme.typography.body, fontSize: theme.type.md, color: theme.colors.textSecondary },

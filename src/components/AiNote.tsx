@@ -12,6 +12,8 @@ interface AiNoteProps {
    * `plan`: Din plan: times calculated from prices, only the short text is AI.
    */
   kind: 'explainer' | 'scan' | 'forecast' | 'forecastShort' | 'plan';
+  /** Own text instead of the kind's default, e.g. the before-you-scan notice. */
+  text?: string;
 }
 
 /**
@@ -19,9 +21,9 @@ interface AiNoteProps {
  * AI output in the app (price explainer, bill scan, appliance scan) so
  * nobody mistakes it for an exact, human-checked figure.
  */
-export function AiNote({ kind }: AiNoteProps) {
+export function AiNote({ kind, text: customText }: AiNoteProps) {
   const { t } = useTranslation();
-  const text = t(`ai.${kind}Note`);
+  const text = customText ?? t(`ai.${kind}Note`);
 
   return (
     <View style={styles.row} accessible accessibilityLabel={`${t('ai.badge')}. ${text}`}>

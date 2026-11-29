@@ -44,6 +44,7 @@ function syncProStatus(info: CustomerInfo): void {
     isProSubscriber,
     periodType: entitlement?.periodType ?? null,
     expirationMillis: entitlement?.expirationDateMillis ?? null,
+    promotional: entitlement?.store === 'PROMOTIONAL',
   });
 
   // Server copy for Cloud Functions (smart pushes, daily briefing). The app

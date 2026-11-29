@@ -205,7 +205,7 @@
     "gridFeeVariablePlaceholder": "Rörlig avgift (öre/kWh)",
     "skip": "Gör det senare",
     "scanBillTitle": "Skanna din faktura",
-    "scanBillText": "Fotografera din senaste faktura eller välj PDF:en. Vi fyller i siffrorna så att du kan kontrollera dem.",
+    "scanBillText": "Fotografera din senaste faktura eller välj PDF:en. AI läser av siffrorna, och du kontrollerar dem innan något sparas.",
     "scanBillButton": "Skanna min faktura",
     "orTypeIt": "eller skriv in den",
     "gridFeeVariableHelper": "På fakturan heter den ofta \"elöverföring\" eller \"överföringsavgift\".",
@@ -408,7 +408,9 @@
     "fixedFeeLabel": "Fast avgift",
     "guide": "Så fungerar Elpuls",
     "vatLabel": "Moms",
-    "vatValue": "{{value}} %"
+    "vatValue": "{{value}} %",
+    "proFreeUntil": "Gratis till {{date}}",
+    "proFree": "Gratis just nu"
   },
   "applianceRecommendations": {
     "title": "Apparatrekommendationer",
@@ -676,7 +678,11 @@
     "maxPerDayDesc4": "Alla bra lägen. Kan bli många notiser.",
     "offersSection": "Erbjudanden",
     "offersTitle": "Erbjudanden och nyheter",
-    "offersText": "Ibland, till exempel när du kan få Pro gratis en period eller när något nytt kommer. Högst ett par gånger i månaden. Av tills du slår på det."
+    "offersText": "Ibland, till exempel när du kan få Pro gratis en period eller när något nytt kommer. Högst ett par gånger i månaden. Av tills du slår på det.",
+    "offTitle": "Notiser är avstängda",
+    "offText": "Slå på notiser för att få det du väljer här nedanför.",
+    "offTextDenied": "Notiser för Elpuls är avstängda i iPhones inställningar. Slå på dem där för att få det du väljer här nedanför.",
+    "openSettings": "Öppna Inställningar"
   },
   "chart": {
     "band": {
@@ -941,5 +947,16 @@
     "hint": "Tryck på kalendern för en påminnelse i din egen kalender.",
     "addShort": "Lägg i kalendern",
     "addedShort": "I kalendern"
+  },
+  "pushPrimer": {
+    "title": "Få veta när elen är billig",
+    "text": "Elpuls kan säga till när det lönar sig att använda el, så du slipper hålla koll själv.",
+    "rowPrices": "Morgondagens priser, runt kl 13",
+    "rowAlerts": "Varning när elen blir dyr, om du vill",
+    "rowPro": "Bästa tiden att tvätta, diska och ladda bilen (Pro)",
+    "rowQuiet": "Aldrig på natten, mellan 22 och 07",
+    "note": "Du väljer själv vilka notiser du vill ha, och kan ändra det när som helst i Inställningar → Notiser.",
+    "enable": "Slå på notiser",
+    "later": "Inte nu"
   }
 }

@@ -17,10 +17,29 @@ Notifications.setNotificationHandler({
   }),
 });
 
+export type PushPermission = 'granted' | 'denied' | 'undetermined';
+
+/** iOS notification permission right now, without asking. */
+export async function getPushPermission(): Promise<PushPermission> {
+  const { status } = await Notifications.getPermissionsAsync();
+  return status === 'granted' ? 'granted' : status === 'denied' ? 'denied' : 'undetermined';
+}
+
 /**
- * Requests notification permissions and returns an Expo push token, or null
- * if permissions were denied or push isn't available (e.g. simulator, or
- * Expo Go on SDK 53+ which no longer supports receiving remote push).
+ * Shows Apple's "Allow notifications?" question. Only called after the user
+ * tapped "Slå på notiser" on our own explanation (NotificationPrimerScreen or
+ * the Notiser screen), never by itself: GDPR wants consent to be informed,
+ * and iOS only lets an app ask once.
+ */
+export async function requestPushPermission(): Promise<PushPermission> {
+  const { status } = await Notifications.requestPermissionsAsync();
+  return status === 'granted' ? 'granted' : status === 'denied' ? 'denied' : 'undetermined';
+}
+
+/**
+ * Expo push token when notifications are allowed, else null. Never asks for
+ * permission (see requestPushPermission). Null on the Simulator and when no
+ * EAS projectId is configured.
  */
 export async function registerForPushNotificationsAsync(): Promise<string | null> {
   if (!Device.isDevice) {
@@ -34,18 +53,7 @@ export async function registerForPushNotificationsAsync(): Promise<string | null
     return null;
   }
 
-  const existing = await Notifications.getPermissionsAsync();
-  let status = existing.status;
-
-  if (status !== 'granted') {
-    const requested = await Notifications.requestPermissionsAsync();
-    status = requested.status;
-  }
-
-  if (status !== 'granted') {
-    console.log('Notification permission denied.');
-    return null;
-  }
+  if ((await getPushPermission()) !== 'granted') return null;
 
   const { data: token } = await Notifications.getExpoPushTokenAsync({ projectId });
   return token;
