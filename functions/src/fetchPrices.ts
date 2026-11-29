@@ -6,6 +6,8 @@ import { sendPublishPushes } from './publishPushes';
 import { addNightPlan, generateDailyPlan } from './dailyPlan';
 
 const SWEDISH_ZONES = ['SE1', 'SE2', 'SE3', 'SE4'];
+/** No "prices published" / price alert push from this hour (Stockholm). Earliest quiet-hours start users can choose. */
+const PUBLISH_PUSH_LAST_HOUR = 21;
 
 const stockholmDateFormatter = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Stockholm' });
 function stockholmDateKey(d: Date): string {
@@ -101,7 +103,15 @@ export const fetchPrices = onSchedule(
         logger.error(`Smart push planning failed for ${zone}: ${err}`);
         return new Map();
       });
-      await sendPublishPushes(db, zone, dateKey, hours, planReady).catch((err) => logger.error(`Publish pushes failed for ${zone}: ${err}`));
+      // Prices that only arrive in the late evening (upstream outage) get no
+      // push: 21:00 is the earliest quiet-hours start a user can pick, and the
+      // app promises no notifications at night. The prices are in the app.
+      const stockholmHour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Stockholm', hour: 'numeric', hourCycle: 'h23' }).format(new Date()));
+      if (stockholmHour >= PUBLISH_PUSH_LAST_HOUR) {
+        logger.info(`Prices for ${zone} ${dateKey} arrived at ${stockholmHour}:xx, after ${PUBLISH_PUSH_LAST_HOUR}:00: no publish push.`);
+      } else {
+        await sendPublishPushes(db, zone, dateKey, hours, planReady).catch((err) => logger.error(`Publish pushes failed for ${zone}: ${err}`));
+      }
     }
   },
 );
