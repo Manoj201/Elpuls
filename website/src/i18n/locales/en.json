@@ -222,7 +222,7 @@
       {
         "icon": "cloud",
         "title": "Open sources",
-        "body": "Spot prices from Nord Pool via elprisetjustnu.se, and weather from SMHI."
+        "body": "Spot prices from ENTSO-E (the EU's open data) via elprisetjustnu.se, and weather from SMHI."
       },
       {
         "icon": "shield",
@@ -482,7 +482,7 @@
           "Answering questions"
         ]
       ],
-      "note": "These companies process data on our behalf under data processing agreements. Elpuls does not sell personal data and shows no advertising. Price and weather data come from elprisetjustnu.se (Nord Pool) and SMHI; they receive nothing about you."
+      "note": "These companies process data on our behalf under data processing agreements. Elpuls does not sell personal data and shows no advertising. Price and weather data come from elprisetjustnu.se (ENTSO-E) and SMHI; they receive nothing about you."
     },
     "transfers": {
       "heading": "Transfers outside the EU",
@@ -616,7 +616,7 @@
     },
     "accuracy": {
       "heading": "Prices, forecasts and AI",
-      "body": "Prices come from elprisetjustnu.se (Nord Pool) and weather from SMHI. Your own price is calculated from the values you give or scan, so it can differ from your bill. Forecasts are estimates and can be wrong. Some texts are written by AI and marked \"AI\": they can contain mistakes. Savings figures are estimates of what could be saved, not a promise."
+      "body": "Prices come from elprisetjustnu.se (ENTSO-E, the EU's open data) and weather from SMHI. Your own price is calculated from the values you give or scan, so it can differ from your bill. Forecasts are estimates and can be wrong. Some texts are written by AI and marked \"AI\": they can contain mistakes. Savings figures are estimates of what could be saved, not a promise."
     },
     "ip": {
       "heading": "Rights to the app",
@@ -655,8 +655,8 @@
       {
         "icon": "bolt",
         "tag": "Data",
-        "title": "Nord Pool and SMHI",
-        "body": "The Nord Pool power exchange sets tomorrow's prices every day around lunch. The weather forecast comes from SMHI.",
+        "title": "Power exchange and SMHI",
+        "body": "The Nord Pool power exchange sets tomorrow's prices every day around lunch, and ENTSO-E publishes them as open data. We get them via elprisetjustnu.se. The weather forecast comes from SMHI.",
         "detail": "A price for every quarter-hour in all four price areas"
       },
       {

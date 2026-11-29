@@ -222,7 +222,7 @@
       {
         "icon": "cloud",
         "title": "Öppna källor",
-        "body": "Spotpriser från Nord Pool via elprisetjustnu.se och väder från SMHI."
+        "body": "Spotpriser från ENTSO-E (EU:s öppna data) via elprisetjustnu.se och väder från SMHI."
       },
       {
         "icon": "shield",
@@ -482,7 +482,7 @@
           "Svara på frågor"
         ]
       ],
-      "note": "Företagen behandlar uppgifterna för vår räkning enligt personuppgiftsbiträdesavtal. Elpuls säljer inga personuppgifter och visar ingen reklam. Elpriser och väder kommer från elprisetjustnu.se (Nord Pool) och SMHI, och de får inga uppgifter om dig."
+      "note": "Företagen behandlar uppgifterna för vår räkning enligt personuppgiftsbiträdesavtal. Elpuls säljer inga personuppgifter och visar ingen reklam. Elpriser och väder kommer från elprisetjustnu.se (ENTSO-E) och SMHI, och de får inga uppgifter om dig."
     },
     "transfers": {
       "heading": "Överföring utanför EU",
@@ -616,7 +616,7 @@
     },
     "accuracy": {
       "heading": "Priser, prognoser och AI",
-      "body": "Elpriserna kommer från elprisetjustnu.se (Nord Pool) och vädret från SMHI. Ditt eget pris räknas ut från värdena du anger eller skannar, så det kan skilja sig från fakturan. Prognoser är uppskattningar och kan bli fel. Vissa texter är skrivna av AI och märkta \"AI\", och de kan innehålla fel. Besparingar är uppskattningar av vad som skulle kunna sparas, inget löfte."
+      "body": "Elpriserna kommer från elprisetjustnu.se (ENTSO-E, EU:s öppna data) och vädret från SMHI. Ditt eget pris räknas ut från värdena du anger eller skannar, så det kan skilja sig från fakturan. Prognoser är uppskattningar och kan bli fel. Vissa texter är skrivna av AI och märkta \"AI\", och de kan innehålla fel. Besparingar är uppskattningar av vad som skulle kunna sparas, inget löfte."
     },
     "ip": {
       "heading": "Rättigheter till appen",
@@ -655,8 +655,8 @@
       {
         "icon": "bolt",
         "tag": "Data",
-        "title": "Nord Pool och SMHI",
-        "body": "Elbörsen Nord Pool sätter morgondagens priser varje dag vid lunch. Väderprognosen kommer från SMHI.",
+        "title": "Elbörsen och SMHI",
+        "body": "Elbörsen Nord Pool sätter morgondagens priser varje dag vid lunch, och de publiceras öppet av ENTSO-E. Vi hämtar dem via elprisetjustnu.se. Väderprognosen kommer från SMHI.",
         "detail": "Pris för varje kvart i alla fyra elområden"
       },
       {

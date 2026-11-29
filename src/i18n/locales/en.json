@@ -11,7 +11,8 @@
     "month": "month",
     "cancel": "Cancel",
     "delete": "Delete",
-    "saveFailed": "Couldn't save. Check your connection and try again."
+    "saveFailed": "Couldn't save. Check your connection and try again.",
+    "dataSource": "Source: elprisetjustnu.se (ENTSO-E) and SMHI"
   },
   "app": {
     "initErrorTitle": "Couldn't start Elpuls",
@@ -781,7 +782,7 @@
       "controlQ": "Does Elpuls control my appliances?",
       "controlA": "No. Elpuls only gives tips. You start the laundry, the charging or the heating yourself, when it suits you.",
       "sourceQ": "Where do the prices come from?",
-      "sourceA": "Spot prices come from Nord Pool via elprisetjustnu.se, and the weather from SMHI. Tomorrow's prices usually arrive shortly after 13:00.",
+      "sourceA": "The Nord Pool power exchange sets the prices, and ENTSO-E (the EU transparency platform) publishes them openly. Elpuls gets them via elprisetjustnu.se. The weather comes from SMHI. Tomorrow's prices usually arrive shortly after 13:00.",
       "privacyQ": "Are my bills stored?",
       "privacyA": "No. AI (Claude from Anthropic) reads the photo or PDF once to find the fees. Elpuls doesn't keep it, and it isn't used to train AI. Only the numbers you confirm are saved."
     },

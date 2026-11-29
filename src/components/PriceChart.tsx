@@ -210,6 +210,8 @@ export function PriceChart({ slots, now, highlights, bestTimes, nightPricesPendi
       ) : (
         ranges.length > 0 && <Text style={styles.planHint}>{t('chart.planHint')}</Text>
       )}
+      {/* Attribution: elprisetjustnu.se asks for it, SMHI's open data licence (CC BY) requires it. */}
+      <Text style={styles.source}>{t('common.dataSource')}</Text>
     </View>
   );
 }
@@ -257,6 +259,7 @@ const styles = StyleSheet.create({
   planHint: { marginTop: 12, fontFamily: theme.typography.body, fontSize: theme.type.sm, lineHeight: 20, color: theme.colors.textSecondary },
   switchRow: { flexDirection: 'row', gap: 8, marginBottom: 12 },
   legend: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 14, rowGap: 6, marginTop: 10 },
+  source: { fontFamily: theme.typography.body, fontSize: theme.type.xs, color: theme.colors.textSecondary, marginTop: 12 },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   legendDot: { width: 10, height: 10, borderRadius: 5 },
   legendBlock: { width: 14, height: 10, borderRadius: 2 },

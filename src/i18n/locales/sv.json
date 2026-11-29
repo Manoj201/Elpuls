@@ -11,7 +11,8 @@
     "month": "månad",
     "cancel": "Avbryt",
     "delete": "Ta bort",
-    "saveFailed": "Det gick inte att spara. Kontrollera anslutningen och försök igen."
+    "saveFailed": "Det gick inte att spara. Kontrollera anslutningen och försök igen.",
+    "dataSource": "Källa: elprisetjustnu.se (ENTSO-E) och SMHI"
   },
   "app": {
     "initErrorTitle": "Kunde inte starta Elpuls",
@@ -781,7 +782,7 @@
       "controlQ": "Styr Elpuls mina apparater?",
       "controlA": "Nej. Elpuls ger bara tips. Du startar själv tvätten, laddningen eller värmen när det passar dig.",
       "sourceQ": "Varifrån kommer priserna?",
-      "sourceA": "Spotpriserna kommer från Nord Pool via elprisetjustnu.se och vädret från SMHI. Morgondagens priser kommer oftast strax efter 13.",
+      "sourceA": "Elbörsen Nord Pool sätter priserna, och de publiceras öppet av ENTSO-E (EU:s transparensplattform). Elpuls hämtar dem via elprisetjustnu.se. Vädret kommer från SMHI. Morgondagens priser kommer oftast strax efter 13.",
       "privacyQ": "Sparas mina fakturor?",
       "privacyA": "Nej. AI (Claude från Anthropic) läser bilden eller PDF:en en gång för att hitta avgifterna. Elpuls sparar den inte, och den används inte för att träna AI. Bara siffrorna du godkänner sparas."
     },
