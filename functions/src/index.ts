@@ -11,6 +11,6 @@ export { fireDueApplianceNotifications } from './applianceNotifications';
 export { sendDailyBriefings } from './dailyBriefing';
 export { buildPriceOutlooks } from './priceOutlook';
 export { checkDataHealth } from './dataHealth';
-export { deleteMyAccount } from './deleteAccount';
+export { deleteMyAccount, cleanupInactiveAccounts } from './deleteAccount';
 export { refreshProStatus, revenueCatWebhook } from './proStatus';
 export { dedupePushTokens } from './dedupePushTokens';

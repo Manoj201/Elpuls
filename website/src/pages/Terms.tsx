@@ -20,6 +20,9 @@ export function Terms() {
         <h2>{t('terms.acceptance.heading')}</h2>
         <p>{t('terms.acceptance.body')}</p>
 
+        <h2>{t('terms.trader.heading')}</h2>
+        <p>{t('terms.trader.body', { name: 'Manoj Gamachchige' })}</p>
+
         <h2>{t('terms.description.heading')}</h2>
         <p>{t('terms.description.body')}</p>
 
@@ -38,6 +41,9 @@ export function Terms() {
           </a>
           .
         </p>
+
+        <h2>{t('terms.withdrawal.heading')}</h2>
+        <p>{t('terms.withdrawal.body')}</p>
 
         <h2>{t('terms.acceptableUse.heading')}</h2>
         <p>{t('terms.acceptableUse.body')}</p>
@@ -60,11 +66,14 @@ export function Terms() {
         <h2>{t('terms.changes.heading')}</h2>
         <p>{t('terms.changes.body')}</p>
 
+        <h2>{t('terms.complaints.heading')}</h2>
+        <p>{t('terms.complaints.body')}</p>
+
         <h2>{t('terms.law.heading')}</h2>
         <p>{t('terms.law.body')}</p>
 
         <h2>{t('terms.contact.heading')}</h2>
-        <p>{t('terms.contact.body', { name: 'Manoj Gamachchige' })}</p>
+        <p>{t('terms.contact.body')}</p>
       </div>
     </div>
   );

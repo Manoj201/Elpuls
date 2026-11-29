@@ -1,4 +1,4 @@
-import { Firestore } from 'firebase-admin/firestore';
+import { Firestore, getFirestore } from 'firebase-admin/firestore';
 import * as logger from 'firebase-functions/logger';
 
 const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
@@ -30,8 +30,36 @@ export async function sendExpoPushBatch(
   }
 
   const responseBody = await response.json();
-  logger.info(`Expo push API response: ${JSON.stringify(responseBody)}`);
+  // Only counts and error codes: Expo's messages can contain the push token.
+  const tickets = (responseBody as { data?: { status?: string; details?: { error?: string } }[] })?.data ?? [];
+  const okCount = tickets.filter((t) => t?.status === 'ok').length;
+  const errors = tickets.filter((t) => t?.status !== 'ok').map((t) => t?.details?.error ?? 'unknown');
+  logger.info(`Expo push: ${okCount} ok, ${errors.length} failed${errors.length ? ` (${errors.join(', ')})` : ''}.`);
+  await removeUnregisteredTokens(tokens, responseBody);
   return true;
+}
+
+/**
+ * Expo answers each message with a ticket in the same order; DeviceNotRegistered
+ * means the app was deleted or notifications were turned off for good. Those
+ * subscriptions are removed (privacy policy: the push token is kept only while
+ * notifications work). Best-effort, never fails the send.
+ */
+async function removeUnregisteredTokens(tokens: string[], responseBody: unknown): Promise<void> {
+  const tickets = (responseBody as { data?: { status?: string; details?: { error?: string } }[] })?.data;
+  if (!Array.isArray(tickets)) return;
+  const dead = tokens.filter((_, i) => tickets[i]?.status === 'error' && tickets[i]?.details?.error === 'DeviceNotRegistered');
+  if (dead.length === 0) return;
+  try {
+    const db = getFirestore();
+    for (const token of new Set(dead)) {
+      const subs = await db.collection('pushSubscriptions').where('expoPushToken', '==', token).get();
+      for (const doc of subs.docs) await doc.ref.delete();
+      logger.info(`Removed ${subs.size} push subscription(s) for an unregistered device.`);
+    }
+  } catch (err) {
+    logger.error('Failed to remove unregistered push tokens', err);
+  }
 }
 
 /**

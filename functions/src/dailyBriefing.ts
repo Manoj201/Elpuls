@@ -18,6 +18,8 @@ import {
 } from './pushCopy';
 
 const DAILY_PLAN_TITLE = { sv: 'Din plan idag', en: 'Your plan today' } as const;
+/** EU AI Act Art. 50 spirit: the plan sentence is written by AI, so the push says so (the times after it are calculated). */
+const AI_PREFIX = { sv: 'AI-sammanfattning: ', en: 'AI summary: ' } as const;
 const TONIGHT_LATER_COPY = { sv: 'Tiderna för i natt kommer runt kl 13.', en: "Tonight's times come around 13:00." } as const;
 
 const SWEDISH_ZONES = ['SE1', 'SE2', 'SE3', 'SE4'];
@@ -106,7 +108,7 @@ export const sendDailyBriefings = onSchedule({ schedule: '10 7 * * *', timeZone:
         const windowLine = next ? ` ${name.charAt(0).toUpperCase()}${name.slice(1)}: ${next.clock}–${next.endClock}.` : '';
         // Tonight's times arrive with tomorrow's prices (~13:00), after this push.
         const tonightLine = plan?.nightReady === true ? '' : ` ${TONIGHT_LATER_COPY[language]}`;
-        await sendExpoPushToUid(db, uid, DAILY_PLAN_TITLE[language], `${planText}${windowLine}${tonightLine}`, {
+        await sendExpoPushToUid(db, uid, DAILY_PLAN_TITLE[language], `${AI_PREFIX[language]}${planText}${windowLine}${tonightLine}`, {
           kind: 'dailyPlan',
           zone,
           dateKey: todayDateKey,

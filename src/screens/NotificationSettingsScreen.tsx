@@ -236,6 +236,16 @@ export function NotificationSettingsScreen({ uid, onBack }: NotificationSettings
           </Card>
         </>
       )}
+
+      <Text style={styles.sectionTitle}>{t('notifications.offersSection')}</Text>
+      <Card style={styles.card}>
+        <ToggleRow
+          title={t('notifications.offersTitle')}
+          text={t('notifications.offersText')}
+          value={prefs.offers}
+          onChange={(v) => save({ offers: v })}
+        />
+      </Card>
     </ScrollView>
   );
 }

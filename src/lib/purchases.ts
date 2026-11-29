@@ -1,4 +1,4 @@
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import Purchases, {
   INTRO_ELIGIBILITY_STATUS,
   LOG_LEVEL,
@@ -33,9 +33,13 @@ function apiKeyForPlatform(): string | null {
   return key && key.length > 0 ? key : null;
 }
 
+/** Last status sent to the server, so app switches don't call it every time. */
+let lastServerSyncKey: string | null = null;
+
 function syncProStatus(info: CustomerInfo): void {
   const entitlement = info.entitlements.active[PRO_ENTITLEMENT_ID] ?? null;
   const isProSubscriber = entitlement !== null;
+  const syncKey = `${useUserStore.getState().uid}|${isProSubscriber}|${entitlement?.expirationDateMillis ?? ''}`;
   useUserStore.getState().setProStatus({
     isProSubscriber,
     periodType: entitlement?.periodType ?? null,
@@ -45,8 +49,10 @@ function syncProStatus(info: CustomerInfo): void {
   // Server copy for Cloud Functions (smart pushes, daily briefing). The app
   // can't write isProSubscriber itself (firestore.rules); the server checks
   // RevenueCat and writes it. Best-effort, never blocks purchase/restore.
-  if (useUserStore.getState().uid) {
+  if (useUserStore.getState().uid && syncKey !== lastServerSyncKey) {
+    lastServerSyncKey = syncKey;
     refreshProStatusCallable().catch((err) => {
+      lastServerSyncKey = null;
       console.log('Failed to refresh server Pro status:', err);
     });
   }
@@ -90,12 +96,40 @@ export async function configurePurchases(uid: string): Promise<void> {
     Purchases.configure({ apiKey, appUserID: uid });
     configured = true;
     Purchases.addCustomerInfoUpdateListener(syncProStatus);
+    watchForeground();
     const info = await Purchases.getCustomerInfo();
     syncProStatus(info);
     refreshTrialEligibility().catch(() => {});
   } catch (err) {
     console.log('RevenueCat configure failed:', err);
   }
+}
+
+/** At most one fresh RevenueCat check per this many ms when the app comes back. */
+const FOREGROUND_REFRESH_MS = 60 * 1000;
+let lastForegroundRefresh = 0;
+let watchingForeground = false;
+
+/**
+ * The SDK keeps Pro status cached for ~5 minutes, so Pro granted on the
+ * server (a free-Pro campaign, a purchase on another device, a refund) didn't
+ * show when the user came back to the app, e.g. by tapping the push that
+ * announced it, until a full restart. On every return to the foreground we
+ * drop the cache and ask RevenueCat again (throttled).
+ */
+function watchForeground(): void {
+  if (watchingForeground) return;
+  watchingForeground = true;
+  AppState.addEventListener('change', (state) => {
+    if (state !== 'active' || !configured) return;
+    const now = Date.now();
+    if (now - lastForegroundRefresh < FOREGROUND_REFRESH_MS) return;
+    lastForegroundRefresh = now;
+    (async () => {
+      await Purchases.invalidateCustomerInfoCache();
+      syncProStatus(await Purchases.getCustomerInfo());
+    })().catch((err) => console.log('RevenueCat foreground refresh failed:', err));
+  });
 }
 
 /**

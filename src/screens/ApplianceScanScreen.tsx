@@ -166,6 +166,8 @@ export function ApplianceScanScreen({ uid, onBack, editAppliance }: ApplianceSca
         </Card>
       </Pressable>
 
+      <Text style={styles.privacyNote}>{t('applianceScan.privacyNote')}</Text>
+
       <Pressable onPress={handleEnterManually} style={styles.manualLink}>
         <Text style={styles.manualLinkText}>{t('applianceScan.enterManually')}</Text>
       </Pressable>
@@ -181,6 +183,7 @@ const styles = StyleSheet.create({
   subtitle: { fontFamily: theme.typography.body, fontSize: theme.type.sm, color: theme.colors.textMuted, marginTop: 4, marginBottom: 24 },
   captureCard: { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 12 },
   captureLabel: { fontFamily: theme.typography.bodyMedium, fontSize: theme.type.sm, color: theme.colors.textPrimary },
+  privacyNote: { fontFamily: theme.typography.body, fontSize: theme.type.sm, lineHeight: 20, color: theme.colors.textSecondary, marginTop: 4 },
   manualLink: { marginTop: 12, alignSelf: 'center' },
   manualLinkText: { fontFamily: theme.typography.body, fontSize: theme.type.sm, color: theme.colors.textSecondary },
   scanningLabel: { fontFamily: theme.typography.body, fontSize: theme.type.sm, color: theme.colors.textSecondary },

@@ -38,7 +38,7 @@
     "points": [
       "Reads both your supplier bill and your grid bill",
       "You can also type the numbers in yourself",
-      "The photo is never stored, only the numbers you approve"
+      "AI reads the numbers. Elpuls never keeps the photo, only the numbers you approve"
     ],
     "exampleTag": "Example",
     "exampleIntro": "If the spot price is 100 öre/kWh and your grid fee 25 öre/kWh:",
@@ -144,11 +144,11 @@
         "tier": "pro",
         "ai": true,
         "title": "AI forecast: average price per day",
-        "body": "The chart shows recent prices and where the price is likely heading. The range gets wider the further ahead you look, just like a weather forecast. Coming months shows how the price usually changes compared with now.",
+        "body": "The chart shows recent prices and where the price is likely heading. The range gets wider the further ahead you look, just like a weather forecast. You can also compare with the same time in earlier years.",
         "bullets": [
-          "Only shown where the forecast was right at least 65 % of the time",
+          "Only shown where the forecast was right at least 65 % of the time in tests",
           "A likely range instead of an exact guess",
-          "Coming months based on several years of prices"
+          "The same time in earlier years, for comparison"
         ]
       },
       {
@@ -227,7 +227,7 @@
       {
         "icon": "shield",
         "title": "Your data is yours",
-        "body": "The photo of your bill is never stored, and you can delete your account right in the app."
+        "body": "Elpuls never keeps the photo of your bill, and you can delete your account right in the app."
       }
     ]
   },
@@ -237,7 +237,7 @@
     "free": {
       "name": "Free",
       "price": "0 kr",
-      "unit": "forever",
+      "unit": "",
       "features": [
         "Your real price from your bill",
         "Prices per quarter-hour, today and tomorrow",
@@ -251,14 +251,14 @@
     "proPrice": "39 kr",
     "proUnit": "/ month",
     "proBadge": "14 days free",
-    "proTrial": "14 days free, then 39 kr a month. Cancel anytime in the App Store.",
+    "proTrial": "14 days free, then 39 kr a month incl. VAT. Renews automatically until you cancel in the App Store.",
     "cta": "Download for free"
   },
   "pro": {
     "heading": "Elpuls Pro",
     "intro": "For households that want to actively save, not just glance at a number.",
     "priceUnit": "/ month",
-    "priceTrial": "14 days free, then 39 kr a month. Cancel anytime.",
+    "priceTrial": "14 days free, then 39 kr a month incl. VAT. Cancel anytime.",
     "screenshotLabel": "Your plan",
     "list": [
       "Your plan: the best times each day for your appliances and for heating",
@@ -286,7 +286,7 @@
       },
       {
         "q": "What happens to the photo of my bill?",
-        "a": "The photo is used once to read the fees and is never stored. Only the numbers you approve are saved to your account."
+        "a": "AI (Claude from Anthropic) reads the fees once. Elpuls never keeps the photo, and it isn't used to train AI. Only the numbers you approve are saved to your account."
       },
       {
         "q": "Which price areas are covered?",
@@ -294,7 +294,7 @@
       },
       {
         "q": "What does Elpuls cost?",
-        "a": "The app is free. Elpuls Pro costs 39 kr a month after a 14-day free trial, and you can cancel anytime in the App Store."
+        "a": "The app is free. Elpuls Pro costs 39 kr a month incl. VAT after a 14-day free trial. The subscription renews automatically every month, and you can cancel anytime in the App Store."
       },
       {
         "q": "Is Elpuls available for Android?",
@@ -314,237 +314,337 @@
   },
   "privacy": {
     "title": "Elpuls Privacy Policy",
-    "updated": "Last updated: 2026-11-15",
+    "updated": "Last updated: 29 November 2026",
     "overview": {
       "heading": "Overview",
-      "p1": "Elpuls (\"Elpuls\", \"we\", \"us\") is a mobile app for Swedish households that shows electricity spot prices, explains why they move using weather data, and suggests when to use electricity. Elpuls never controls or switches your electricity contract, and it never connects to or controls any smart-home device — all advice is informational, acted on manually by you.",
-      "p2": "This policy explains what personal data Elpuls collects, why, who it's shared with, how long it's kept, and the rights you have over it. It applies to the Elpuls mobile app and this website."
+      "p1": "Elpuls is an iPhone app for Swedish households. It shows electricity prices, works out what you actually pay per kWh, and suggests when it's cheapest to use electricity. Elpuls never switches your electricity contract and never connects to or controls any device. All advice is information that you act on yourself.",
+      "p2": "This policy explains what personal data Elpuls handles, why, on what legal basis, who receives it, how long it's kept, and what rights you have. It covers the Elpuls app and this website. The website sets no cookies and loads no fonts, scripts or anything else from other companies."
+    },
+    "controller": {
+      "heading": "Who is responsible",
+      "body": "The data controller is {{name}}, who develops and runs Elpuls as a sole developer. Contact: manoj.gam201@gmail.com. The postal address is shown under \"Trader information\" on Elpuls's App Store page."
     },
     "dataWeCollect": {
-      "heading": "Data We Collect",
+      "heading": "Data we handle",
       "tableHeaders": [
         "Data",
-        "Collected when",
+        "When",
         "Required?"
       ],
       "rows": [
         [
-          "Anonymous account ID",
-          "Always, automatically, on first app open",
+          "An account ID (random, anonymous) and technical data your phone sends when it connects, such as IP address",
+          "Always, when you open the app",
+          "Yes, the app can't work without it"
+        ],
+        [
+          "Email address and password (stored only as a protected hash by Firebase)",
+          "Only if you create an account",
+          "No, you can use Elpuls as a guest"
+        ],
+        [
+          "Confirmation that you're 18 or older, with the time you confirmed",
+          "During setup",
           "Yes"
         ],
         [
-          "Email + password",
-          "Only if you choose to create an account instead of continuing anonymously",
+          "Price area, heating type, solar panels and electric car (yes/no), the appliances you have",
+          "During setup and in Settings",
+          "No, but needed for personal advice"
+        ],
+        [
+          "From your electricity bill: grid fee, your supplier's markup, fixed fees, the names of your electricity and grid companies, your usage in kWh",
+          "Only if you scan a bill or type the values in",
           "No"
         ],
         [
-          "Price zone, heating type, EV/solar flags, grid fee, your electricity company's markup, fixed monthly fees, and the names of your electricity and grid companies",
-          "Onboarding, Settings, or when you scan a bill",
-          "No, but needed for personalized advice"
+          "A photo of an appliance's rating label, or a photo/PDF of your electricity bill",
+          "Only when you choose to scan one",
+          "No, you can type the values in instead"
         ],
         [
-          "Estimated monthly usage, price-alert thresholds, notification settings (which tips, quiet hours, how many per day, muted appliances), which standard appliances you have, language",
-          "Settings, optional",
+          "Notification settings (which notifications, quiet hours, price alert limits), language",
+          "In Settings",
           "No"
         ],
         [
-          "Appliance rating-label photo, electricity bill photo/PDF",
-          "Only if you choose to scan one",
-          "No, you can enter values manually instead"
-        ],
-        [
-          "Push notification token",
-          "Only if you enable notifications",
+          "Push token (an address for sending notifications to your phone)",
+          "Only if you allow notifications",
           "No"
         ],
         [
-          "Subscription/trial status",
-          "When you start a Pro trial or subscribe",
+          "Pro status, trial and end date, and whether you received a free Pro period",
+          "When you start a trial, subscribe, or get free Pro",
+          "No"
+        ],
+        [
+          "When your account was created and when you finished setup",
+          "Automatically",
+          "Yes"
+        ],
+        [
+          "Messages you send us by email",
+          "Only if you contact us",
           "No"
         ]
       ],
-      "note": "We don't collect precise location, contacts, photos beyond what you deliberately upload to scan, or any data from your device beyond what's listed above."
+      "note": "We don't collect your location, contacts, calendar, other photos, or anything from your phone beyond the list above. We never ask an electricity bill's AI reading for your name, address, personal ID number or customer number, and none of that is saved."
     },
-    "howWeUse": {
-      "heading": "How We Use Your Data",
-      "items": [
-        "Personalize the price explainer, solar bonus hours, heating plan, weather-prep tips, and appliance cost recommendations to your zone and home profile",
-        "Send the push notifications you've opted into: tomorrow's prices published, your price alerts, the daily briefing and, for Pro, tips when it's a good time to run an appliance, when power is cheap right now, or when to heat ahead. Pro tips are only sent while your subscription is active, and follow your notification settings",
-        "Read an appliance or bill photo you upload once, to fill in a value for you to confirm or edit — never saved automatically",
-        "Manage your Pro subscription and free trial status",
-        "Diagnose bugs and keep the app running reliably"
+    "onDevice": {
+      "heading": "Data that stays on your phone",
+      "body": "Some things are saved only on your own phone and never sent to us: a copy of your settings (so the app opens quickly and works offline), the savings estimate on the home screen, and the current price shown in the home screen widget. If you tap \"Add to calendar\", Apple's own calendar window opens: you decide whether to save the event, and Elpuls can never read your calendar."
+    },
+    "legalBasis": {
+      "heading": "Why we handle your data, and the legal basis",
+      "tableHeaders": [
+        "Purpose",
+        "Legal basis (GDPR Art. 6)"
       ],
-      "note": "Elpuls does not sell your personal data, and does not show third-party advertising."
+      "rows": [
+        [
+          "Running the app and giving you personal prices, plans and tips",
+          "Contract: it's needed to give you the service you asked for (6.1 b)"
+        ],
+        [
+          "Reading a bill or appliance photo with AI when you ask us to",
+          "Contract: you asked us to do it (6.1 b)"
+        ],
+        [
+          "Sending the notifications you turned on",
+          "Consent: you allow notifications on your iPhone and choose which ones in the app (6.1 a). You can turn them off at any time"
+        ],
+        [
+          "Managing Pro, trials and free Pro periods",
+          "Contract (6.1 b)"
+        ],
+        [
+          "Keeping the service secure, finding and fixing errors, preventing misuse",
+          "Legitimate interest in a working, secure app (6.1 f)"
+        ],
+        [
+          "Saving your 18+ confirmation",
+          "Legitimate interest in showing that the app is for adults only (6.1 f)"
+        ]
+      ],
+      "note": "Where we rely on legitimate interest you can object at any time by emailing us. Where we rely on consent, withdrawing it doesn't affect what was done before. Elpuls makes no automated decisions about you that have legal or similarly significant effects."
+    },
+    "ai": {
+      "heading": "Use of AI",
+      "items": [
+        "Elpuls uses Claude, an AI model from Anthropic, to write short texts: why prices look the way they do today, a summary of your daily plan, and a summary of the coming days' forecast. These texts are written per price area, not per person, and contain no personal data.",
+        "When you scan a bill or an appliance label, the image is sent to Anthropic, which reads the numbers we ask for. You always see the result and can change it before anything is saved.",
+        "The price forecast for the coming days comes from a statistical model trained on public historical prices and weather, not on anyone's personal data.",
+        "AI content is marked in the app (\"AI\") and in notifications. AI can be wrong, so check important figures against your bill."
+      ],
+      "note": "Anthropic does not use data sent through its API to train its models, and deletes it within 30 days under its standard terms. Elpuls itself doesn't save the image at all."
     },
     "thirdParties": {
-      "heading": "Third Parties We Share Data With",
+      "heading": "Who receives data",
       "tableHeaders": [
-        "Service",
+        "Company",
         "What it receives",
         "Why"
       ],
       "rows": [
         [
-          "Firebase / Google Cloud",
-          "Account ID, profile data, push token",
-          "Authentication, database, serverless backend, diagnostics"
+          "Google (Firebase / Google Cloud)",
+          "Account ID, email if you have an account, profile and settings, push token, technical data such as IP address",
+          "Login, database, server functions, error logs"
         ],
         [
-          "Anthropic (Claude API)",
-          "An appliance or bill photo/PDF, only when you choose to scan one",
-          "Reads the label/line items; processed for that one request, not stored by Elpuls afterward"
+          "Anthropic (Claude)",
+          "The bill or label image when you scan one. Zone-level price data (not personal) for the AI texts",
+          "Reading the image, writing the price texts"
         ],
         [
           "RevenueCat",
-          "Account ID, subscription/entitlement status",
-          "Manages your Pro subscription and trial"
+          "Account ID, Pro status and purchase history",
+          "Managing the Pro subscription and trial"
         ],
         [
           "Expo",
-          "Push notification token",
-          "Delivers push notifications to your device"
+          "Push token and the notification text",
+          "Delivering notifications"
         ],
         [
-          "elprisetjustnu.se (Nord Pool) / SMHI",
-          "Nothing personal — Elpuls only reads their public price and weather data",
-          "Powers the price and weather features for everyone"
+          "Apple",
+          "Push token and notification (via Apple's push service). Payment for Pro goes directly to Apple; we never see your payment details",
+          "Notifications, App Store purchases (under Apple's own privacy policy)"
+        ],
+        [
+          "Vercel",
+          "IP address and technical browser data when you visit the website",
+          "Hosting the website (server logs)"
+        ],
+        [
+          "Google (Gmail)",
+          "Your email and email address if you write to us",
+          "Answering questions"
         ]
-      ]
-    },
-    "retention": {
-      "heading": "Data Retention",
-      "items": [
-        {
-          "label": "Appliance and bill photos/PDFs",
-          "body": "processed in memory for a single request and discarded immediately after — never written to any storage."
-        },
-        {
-          "label": "Account and profile data",
-          "body": "kept while your account exists."
-        },
-        {
-          "label": "Push token",
-          "body": "kept while notifications are enabled; removed when you disable them or stop using the app."
-        },
-        {
-          "label": "Price and weather data",
-          "body": "aggregate, zone-level, not personal — kept indefinitely to power the app."
-        }
       ],
-      "note": "You can delete your account and all your data at any time from Settings → Account → Delete my account, in addition to contacting us at the address below."
-    },
-    "rights": {
-      "heading": "Your Rights (GDPR)",
-      "intro": "As an EU/Swedish user, you have the right to:",
-      "items": [
-        {
-          "label": "Access",
-          "body": "the personal data we hold about you"
-        },
-        {
-          "label": "Correct",
-          "body": "inaccurate data"
-        },
-        {
-          "label": "Erase",
-          "body": "your data (\"right to be forgotten\")"
-        },
-        {
-          "label": "Export",
-          "body": "your data in a portable format"
-        },
-        {
-          "label": "Object to or restrict",
-          "body": "certain processing"
-        },
-        {
-          "label": "Lodge a complaint",
-          "body": "with IMY (Integritetsskyddsmyndigheten), Sweden's data protection authority, at imy.se"
-        }
-      ],
-      "note": "You can edit your zone, heating type, grid fee, and appliances directly in the app's Settings at any time. For anything else — including full account deletion — contact us at",
-      "emailPlaceholder": "manoj.gam201@gmail.com"
-    },
-    "children": {
-      "heading": "Children's Privacy",
-      "body": "Elpuls is for adults only. You must be 18 or older to create an account and use the app. We do not knowingly collect personal data from anyone under 18. If we learn that a user is under 18, we will close their account and delete their data."
+      "note": "These companies process data on our behalf under data processing agreements. Elpuls does not sell personal data and shows no advertising. Price and weather data come from elprisetjustnu.se (Nord Pool) and SMHI; they receive nothing about you."
     },
     "transfers": {
-      "heading": "International Data Transfers",
-      "body": "Firestore, our database, is hosted in the EU (Google Cloud's \"eur3\" multi-region, Belgium/Netherlands), so your account and profile data stays within the EU. The Cloud Functions that process requests — including reading an appliance or bill photo you upload — run in Google Cloud's \"us-central1\" region in the United States, and Anthropic's Claude API processes that data on its standard infrastructure, which is primarily US-based. Expo, which delivers push notifications, participates in the EU-US Data Privacy Framework (DPF) for its US-side processing — though the final delivery always goes through Apple's or Google's own push services (APNs/FCM), which have their own data protection terms. RevenueCat's own subprocessors (AWS, Elastic, and Sentry) are based in the USA, and RevenueCat relies on Standard Contractual Clauses (EU Decision 2021/914) as its transfer safeguard."
+      "heading": "Transfers outside the EU",
+      "body": "Our database is stored in the EU (Google Cloud, Belgium/Netherlands). Some processing happens in the USA: our server functions (Google Cloud, us-central1), Anthropic, RevenueCat, Expo and Vercel (the website). These transfers are protected by the EU-US Data Privacy Framework where the company is certified (Google, Expo, Vercel) and otherwise by the EU's Standard Contractual Clauses (Anthropic, RevenueCat)."
+    },
+    "retention": {
+      "heading": "How long we keep data",
+      "items": [
+        {
+          "label": "Bill and appliance images:",
+          "body": "never saved by Elpuls. Handled in memory for the one reading and then gone (Anthropic deletes its copy within 30 days)."
+        },
+        {
+          "label": "Account and profile:",
+          "body": "while you use the app. We delete accounts automatically after 12 months without the app being opened, and after 30 days if setup was never finished. Accounts with an active Pro subscription are kept while it's active."
+        },
+        {
+          "label": "When you delete your account:",
+          "body": "everything listed above is deleted at once, including at RevenueCat. Copies in our backups disappear within 14 days."
+        },
+        {
+          "label": "Push token:",
+          "body": "deleted when you delete your account, or when Apple reports that the app is no longer on your phone."
+        },
+        {
+          "label": "Error logs:",
+          "body": "contain the account ID and are deleted after 30 days."
+        },
+        {
+          "label": "Emails to us:",
+          "body": "kept as long as needed to help you, at most 12 months after the matter is closed."
+        },
+        {
+          "label": "Prices and weather:",
+          "body": "not personal data; kept as long as the app needs them."
+        }
+      ]
+    },
+    "rights": {
+      "heading": "Your rights",
+      "intro": "Under the GDPR you have the right to:",
+      "items": [
+        {
+          "label": "Access:",
+          "body": "get a copy of the data we have about you."
+        },
+        {
+          "label": "Correction:",
+          "body": "have wrong data fixed. You can change most things yourself in Settings."
+        },
+        {
+          "label": "Deletion:",
+          "body": "have your data deleted. Do it yourself in Settings → Account → Delete account."
+        },
+        {
+          "label": "Data portability:",
+          "body": "get your data in a machine-readable format."
+        },
+        {
+          "label": "Object or restrict:",
+          "body": "object to processing based on legitimate interest, or ask us to limit it."
+        },
+        {
+          "label": "Withdraw consent:",
+          "body": "turn notifications off in the app or in iPhone Settings at any time."
+        },
+        {
+          "label": "Complain:",
+          "body": "to IMY (Integritetsskyddsmyndigheten), Sweden's data protection authority, imy.se."
+        }
+      ],
+      "note": "Email manoj.gam201@gmail.com to use any of these rights. We answer within one month."
+    },
+    "security": {
+      "heading": "Security",
+      "body": "Data is encrypted on the way and when stored. Each user can only reach their own data, and only our server functions can change Pro status. Bill images are never stored."
+    },
+    "children": {
+      "heading": "Children",
+      "body": "Elpuls is for people aged 18 and over, and you confirm your age during setup. If we learn that a user is under 18, we delete the account and its data."
     },
     "changes": {
-      "heading": "Changes to This Policy",
-      "body": "If we change this policy in a meaningful way, we'll update the \"last updated\" date above and, for significant changes, note what changed at the top of this page. Continuing to use Elpuls after a change means you accept the updated policy."
-    },
-    "contact": {
-      "heading": "Contact Us",
-      "body": "Elpuls is developed and operated by an individual, not a registered company. {{name}}, trading as Elpuls, is the data controller for GDPR purposes.",
-      "emailPlaceholder": "manoj.gam201@gmail.com",
-      "note": "For any question about this policy or your data, or to request access, correction, or deletion, contact us at the address above."
-    }
-  },
-  "terms": {
-    "title": "Elpuls Terms of Service",
-    "updated": "Last updated: 2026-11-14",
-    "acceptance": {
-      "heading": "Acceptance of Terms",
-      "body": "By creating an account, continuing as a guest, or otherwise using Elpuls, you agree to these Terms of Service. If you don't agree, please don't use the app."
-    },
-    "description": {
-      "heading": "Description of Service",
-      "body": "Elpuls (\"Elpuls\", \"we\", \"us\") is a mobile app for Swedish households that shows electricity spot prices, explains why they move using weather data, and suggests when to use electricity. Elpuls is advisory only: it never switches your electricity contract, and it never connects to or controls any smart-home device or appliance. Every recommendation is information for you to act on manually."
-    },
-    "eligibility": {
-      "heading": "Eligibility",
-      "body": "You must be 18 years of age or older to use Elpuls. The app asks you to confirm this during onboarding. If we learn that a user is under 18, we will close their account, consistent with our Privacy Policy."
-    },
-    "accounts": {
-      "heading": "Accounts",
-      "body": "Elpuls works without creating an account — you're assigned an anonymous identifier automatically. You can optionally create an account with an email and password, which upgrades your existing anonymous identifier (so your data and subscription carry over) rather than starting fresh. You're responsible for keeping your login credentials secure, and for all activity under your account."
-    },
-    "subscription": {
-      "heading": "Elpuls Pro Subscription",
-      "body": "Elpuls Pro is an optional paid subscription (currently 39 kr a month) that unlocks extra features. New subscribers get a 14-day free trial. Payment is charged to your Apple ID or Google account, and Elpuls never handles your payment details. The subscription renews automatically each month unless you cancel at least 24 hours before the current period ends. You can manage or cancel it in your App Store or Google Play account settings. Refunds follow Apple's or Google's own refund policies.",
-      "eula": "On iPhone, your use of the app is also covered by Apple's standard",
-      "eulaLink": "Licensed Application End User License Agreement (EULA)"
-    },
-    "acceptableUse": {
-      "heading": "Acceptable Use",
-      "body": "You agree not to reverse-engineer, scrape, or interfere with Elpuls or its backend services, and not to use the app for any unlawful purpose. Elpuls is a convenience tool, not a substitute for professional financial, legal, or electrical-safety advice — use your own judgment, especially for decisions with real financial or safety consequences."
-    },
-    "noDeviceControl": {
-      "heading": "No Device Control",
-      "body": "Elpuls never connects to, controls, or automates any smart-home device, appliance, EV charger, or heating system. Every feature — including appliance recommendations, the heating plan, and the pre-use cost check — is advisory: Elpuls shows you information, and you decide what to do and act on it yourself, manually. Elpuls has no partnerships with, and makes no claims about, any specific hardware brand."
-    },
-    "accuracy": {
-      "heading": "Accuracy Disclaimer",
-      "body": "Price data comes from elprisetjustnu.se (sourced from Nord Pool) and weather data from SMHI — both third parties Elpuls doesn't control. The AI-generated price explainer and other AI features are informational summaries, not guarantees. We work to keep this accurate, but Elpuls doesn't guarantee that any price, forecast, explanation, or savings estimate is complete, current, or error-free, and isn't liable for decisions made based on it."
-    },
-    "ip": {
-      "heading": "Intellectual Property",
-      "body": "Elpuls, its name, logo, and app content belong to us. You keep ownership of the information you provide (like your appliance list or grid fee figures), and grant us the right to use it to operate the app for you, as described in our Privacy Policy."
-    },
-    "termination": {
-      "heading": "Termination",
-      "body": "You can delete your account and all your data at any time from Settings → Account → Delete my account. We may suspend or terminate your access if you violate these terms. Deleting your account doesn't cancel an active Pro subscription — cancel that separately in the App Store or Play Store."
-    },
-    "liability": {
-      "heading": "Limitation of Liability",
-      "body": "To the extent permitted by law, Elpuls is provided \"as is,\" and we aren't liable for indirect, incidental, or consequential damages arising from your use of the app, including any electricity costs, missed savings, or decisions made based on Elpuls' content. Nothing here limits liability that can't legally be excluded under Swedish or EU consumer protection law."
-    },
-    "changes": {
-      "heading": "Changes to These Terms",
-      "body": "If we change these terms in a meaningful way, we'll update the \"last updated\" date above and note what changed at the top of this page. Continuing to use Elpuls after a change means you accept the updated terms."
-    },
-    "law": {
-      "heading": "Governing Law",
-      "body": "These terms are governed by the laws of Sweden, without regard to conflict-of-law principles. Any dispute will be handled under Swedish jurisdiction, without prejudice to any mandatory consumer-protection rights you have under EU law."
+      "heading": "Changes to this policy",
+      "body": "We update the date at the top when the policy changes. If a change affects how we use your data in an important way, we tell you in the app before it applies."
     },
     "contact": {
       "heading": "Contact",
-      "body": "Elpuls is developed and operated by an individual, not a registered company. {{name}}, trading as Elpuls, can be reached at manoj.gam201@gmail.com for any question about these terms."
+      "body": "Questions about your data: manoj.gam201@gmail.com."
+    }
+  },
+  "terms": {
+    "title": "Elpuls Terms of Use",
+    "updated": "Last updated: 29 November 2026",
+    "acceptance": {
+      "heading": "Agreement",
+      "body": "These terms apply when you use Elpuls. By using the app you accept them. If you don't, please don't use the app."
+    },
+    "trader": {
+      "heading": "Who provides Elpuls",
+      "body": "Elpuls is provided by {{name}}, a sole developer, registered as a trader on the App Store. Email: manoj.gam201@gmail.com. The postal address and phone number are shown under \"Trader information\" on Elpuls's App Store page."
+    },
+    "description": {
+      "heading": "What Elpuls does",
+      "body": "Elpuls shows electricity spot prices for Sweden's four price areas, works out what you actually pay per kWh, and suggests when it's cheapest to use electricity. Elpuls is advisory only: it never switches your electricity contract and never connects to or controls any device. You decide what to do."
+    },
+    "eligibility": {
+      "heading": "Age",
+      "body": "You must be 18 or older to use Elpuls. If we learn that a user is under 18, we close the account."
+    },
+    "accounts": {
+      "heading": "Accounts",
+      "body": "You can use Elpuls as a guest without an account. If you create an account with email and password, your data and any subscription carry over. Keep your password to yourself."
+    },
+    "subscription": {
+      "heading": "Elpuls Pro",
+      "body": "Elpuls is free to download and use. Elpuls Pro is an optional subscription, currently 39 kr per month including VAT, with a 14-day free trial for new subscribers. You buy it through the App Store: Apple charges your Apple ID and Elpuls never sees your payment details. The subscription renews every month until you cancel. Cancel at least 24 hours before the period ends in iPhone Settings → your name → Subscriptions. Sometimes we give users free Pro for a limited period: it ends by itself, and never turns into a paid subscription unless you start one yourself.",
+      "eula": "On iPhone, Apple's standard",
+      "eulaLink": "Licensed Application End User License Agreement (EULA) also applies"
+    },
+    "withdrawal": {
+      "heading": "Right of withdrawal and refunds",
+      "body": "Under the Swedish Distance Contracts Act (distansavtalslagen) you can withdraw from a Pro purchase within 14 days. Purchases are handled by Apple, so request a refund at reportaproblem.apple.com, or email us and we'll help. You also have the rights that Swedish law gives consumers for digital services (lagen om tillhandahållande av digitalt innehåll och digitala tjänster), for example if Pro doesn't work as described."
+    },
+    "acceptableUse": {
+      "heading": "Acceptable use",
+      "body": "Don't try to break, copy or overload Elpuls or its servers, and don't use the app for anything illegal. Elpuls is a help, not financial, legal or electrical safety advice."
+    },
+    "noDeviceControl": {
+      "heading": "No device control",
+      "body": "Elpuls never connects to, controls or automates any appliance, charger or heating system. Plans, tips and cost checks are suggestions that you choose whether to follow."
+    },
+    "accuracy": {
+      "heading": "Prices, forecasts and AI",
+      "body": "Prices come from elprisetjustnu.se (Nord Pool) and weather from SMHI. Your own price is calculated from the values you give or scan, so it can differ from your bill. Forecasts are estimates and can be wrong. Some texts are written by AI and marked \"AI\": they can contain mistakes. Savings figures are estimates of what could be saved, not a promise."
+    },
+    "ip": {
+      "heading": "Rights to the app",
+      "body": "Elpuls, its name, logo and content belong to us. The information you enter is yours; you let us use it to run the app for you, as described in the privacy policy."
+    },
+    "termination": {
+      "heading": "Ending",
+      "body": "You can stop using Elpuls at any time and delete your account in Settings → Account → Delete account. Deleting the account doesn't cancel a Pro subscription: cancel it in iPhone Settings. We may close an account that breaks these terms."
+    },
+    "liability": {
+      "heading": "Liability",
+      "body": "We do our best to keep Elpuls correct and working, but we aren't responsible for electricity costs, missed savings or decisions you make based on the app, unless we have been negligent. Nothing in these terms limits your rights under Swedish consumer law."
+    },
+    "changes": {
+      "heading": "Changes to these terms",
+      "body": "If we change the terms in a way that is worse for you, we tell you in the app at least 30 days before the change applies, and you can cancel Pro before then. Changes that only benefit you, or that the law requires, can apply straight away."
+    },
+    "complaints": {
+      "heading": "Complaints and disputes",
+      "body": "Contact us first at manoj.gam201@gmail.com and we'll try to solve it. If we can't agree, you can turn to Allmänna reklamationsnämnden (ARN), the Swedish National Board for Consumer Disputes: arn.se, Box 174, 101 23 Stockholm."
+    },
+    "law": {
+      "heading": "Applicable law",
+      "body": "Swedish law applies, and disputes are decided by a Swedish court. This never takes away the protection you have as a consumer under the law of the country where you live."
+    },
+    "contact": {
+      "heading": "Contact",
+      "body": "Questions about these terms: manoj.gam201@gmail.com."
     }
   },
   "pipeline": {
@@ -581,6 +681,6 @@
         "detail": "Notifications even when the app is closed"
       }
     ],
-    "note": "The app gets everything from our own server, never straight from other services. The photo of your bill is read once and never stored."
+    "note": "The app gets everything from our own server, never straight from other services. The photo of your bill is read once and never kept by Elpuls."
   }
 }

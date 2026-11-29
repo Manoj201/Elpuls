@@ -438,7 +438,8 @@
     "wattsPlaceholder": "T.ex. 1800",
     "editTitle": "Redigera apparat",
     "validationError": "Ange ett namn och en wattstyrka över 0.",
-    "saveFailed": "Kunde inte spara apparaten. Försök igen."
+    "saveFailed": "Kunde inte spara apparaten. Försök igen.",
+    "privacyNote": "Wattstyrkan läses av med AI (Claude från Anthropic), och du kontrollerar den innan den sparas. Elpuls sparar inte bilden, och den används inte för att träna AI."
   },
   "billScan": {
     "title": "Skanna din elräkning",
@@ -452,7 +453,7 @@
     "confidenceLow": "Svårläst, kontrollera noga",
     "retailerMarkupField": "Elbolagets påslag",
     "retailerMarkupPlaceholder": "t.ex. 11",
-    "privacyNote": "Bilden används bara för att läsa av siffrorna. Den sparas inte.",
+    "privacyNote": "Siffrorna läses av med AI (Claude från Anthropic). Vi ber bara om priser, avgifter och förbrukning, och du kontrollerar allt innan något sparas. Elpuls sparar inte bilden, och den används inte för att träna AI.",
     "tryAgain": "Försök igen",
     "confirmSubtitle": "Jämför med din faktura och rätta det som ser fel ut.",
     "manualTitle": "Skriv in dina avgifter",
@@ -543,7 +544,7 @@
     "trialBig": "{{days}} dagar gratis",
     "trialThen": "Sedan {{price}} i månaden.",
     "pricePerMonth": "{{price}} i månaden",
-    "cancelAnytime": "Avsluta när du vill i App Store.",
+    "cancelAnytime": "Förnyas automatiskt varje månad tills du avslutar. Avsluta senast 24 timmar före förnyelsen i iPhones Inställningar → ditt namn → Prenumerationer.",
     "startTrial": "Starta {{days}} dagar gratis",
     "notNow": "Inte nu"
   },
@@ -672,7 +673,10 @@
     "maxPerDayDesc1": "Bara det som sparar mest.",
     "maxPerDayDesc2": "Rekommenderas. De två som sparar mest.",
     "maxPerDayDesc3": "Fler bra lägen, t.ex. både tvätt och disk.",
-    "maxPerDayDesc4": "Alla bra lägen. Kan bli många notiser."
+    "maxPerDayDesc4": "Alla bra lägen. Kan bli många notiser.",
+    "offersSection": "Erbjudanden",
+    "offersTitle": "Erbjudanden och nyheter",
+    "offersText": "Ibland, till exempel när du kan få Pro gratis en period eller när något nytt kommer. Högst ett par gånger i månaden. Av tills du slår på det."
   },
   "chart": {
     "band": {
@@ -773,7 +777,7 @@
       "sourceQ": "Varifrån kommer priserna?",
       "sourceA": "Spotpriserna kommer från Nord Pool via elprisetjustnu.se och vädret från SMHI. Morgondagens priser kommer oftast strax efter 13.",
       "privacyQ": "Sparas mina fakturor?",
-      "privacyA": "Nej. Bilden eller PDF:en läses en gång för att hitta avgifterna och sparas sedan inte. Bara siffrorna du godkänner sparas."
+      "privacyA": "Nej. AI (Claude från Anthropic) läser bilden eller PDF:en en gång för att hitta avgifterna. Elpuls sparar den inte, och den används inte för att träna AI. Bara siffrorna du godkänner sparas."
     },
     "replayIntro": "Visa introduktionen igen",
     "replayHint": "Tre korta sidor om vad Elpuls gör."
@@ -831,8 +835,8 @@
       "same": "Som idag",
       "dearer": "Dyrare"
     },
-    "hitRate_one": "Det senaste året har prognosen pekat åt rätt håll ungefär {{count}} dag av 10, sett 2–5 dagar framåt.",
-    "hitRate_other": "Det senaste året har prognosen pekat åt rätt håll ungefär {{count}} dagar av 10, sett 2–5 dagar framåt.",
+    "hitRate_one": "Testad på det senaste årets priser pekade prognosen åt rätt håll ungefär {{count}} dag av 10, sett 2–5 dagar framåt.",
+    "hitRate_other": "Testad på det senaste årets priser pekade prognosen åt rätt håll ungefär {{count}} dagar av 10, sett 2–5 dagar framåt.",
     "disclaimer": "Prognosen bygger på SMHI:s väder och hur priset har följt vädret tidigare år. Ändras vädret kan den slå fel.",
     "hidden": "Prognosen visas inte för {{zone}} just nu. Den har inte haft rätt tillräckligt ofta det senaste året.",
     "notReady": "Prognosen tas fram varje eftermiddag. Titta in igen senare.",
@@ -854,8 +858,8 @@
     "averageOre": "snitt {{ore}} öre",
     "legendToday": "Idag {{ore}} öre",
     "aboutToggle": "Om prognosen",
-    "aboutHint_one": "rätt {{count}} av 10 gånger",
-    "aboutHint_other": "rätt {{count}} av 10 gånger",
+    "aboutHint_one": "i test rätt {{count}} av 10 gånger",
+    "aboutHint_other": "i test rätt {{count}} av 10 gånger",
     "monthTileSame": "Som nu",
     "monthTileWord": {
       "cheaper": "billigare",

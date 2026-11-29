@@ -438,7 +438,8 @@
     "wattsPlaceholder": "e.g. 1800",
     "editTitle": "Edit appliance",
     "validationError": "Enter a name and a wattage greater than 0.",
-    "saveFailed": "Couldn't save this appliance. Try again."
+    "saveFailed": "Couldn't save this appliance. Try again.",
+    "privacyNote": "The wattage is read by AI (Claude from Anthropic), and you check it before it's saved. Elpuls doesn't keep the image, and it isn't used to train AI."
   },
   "billScan": {
     "title": "Scan your electricity bill",
@@ -452,7 +453,7 @@
     "confidenceLow": "Hard to read, check carefully",
     "retailerMarkupField": "Your electricity company's markup",
     "retailerMarkupPlaceholder": "e.g. 11",
-    "privacyNote": "The photo is only used to read the numbers. It isn't saved.",
+    "privacyNote": "The numbers are read by AI (Claude from Anthropic). We only ask for prices, fees and usage, and you check everything before anything is saved. Elpuls doesn't keep the image, and it isn't used to train AI.",
     "tryAgain": "Try again",
     "confirmSubtitle": "Compare them with your bill and correct anything that looks wrong.",
     "manualTitle": "Type in your fees",
@@ -543,7 +544,7 @@
     "trialBig": "{{days}} days free",
     "trialThen": "Then {{price}} a month.",
     "pricePerMonth": "{{price}} a month",
-    "cancelAnytime": "Cancel anytime in the App Store.",
+    "cancelAnytime": "Renews automatically every month until you cancel. Cancel at least 24 hours before renewal in iPhone Settings → your name → Subscriptions.",
     "startTrial": "Start {{days}} days free",
     "notNow": "Not now"
   },
@@ -672,7 +673,10 @@
     "maxPerDayDesc1": "Only the one that saves the most.",
     "maxPerDayDesc2": "Recommended. The two that save the most.",
     "maxPerDayDesc3": "More good times, e.g. both laundry and dishes.",
-    "maxPerDayDesc4": "Every good time. Can mean a lot of notifications."
+    "maxPerDayDesc4": "Every good time. Can mean a lot of notifications.",
+    "offersSection": "Offers",
+    "offersTitle": "Offers and news",
+    "offersText": "Now and then, for example when you can get Pro free for a while or something new arrives. At most a couple of times a month. Off until you turn it on."
   },
   "chart": {
     "band": {
@@ -773,7 +777,7 @@
       "sourceQ": "Where do the prices come from?",
       "sourceA": "Spot prices come from Nord Pool via elprisetjustnu.se, and the weather from SMHI. Tomorrow's prices usually arrive shortly after 13:00.",
       "privacyQ": "Are my bills stored?",
-      "privacyA": "No. The photo or PDF is read once to find the fees and isn't kept. Only the numbers you confirm are saved."
+      "privacyA": "No. AI (Claude from Anthropic) reads the photo or PDF once to find the fees. Elpuls doesn't keep it, and it isn't used to train AI. Only the numbers you confirm are saved."
     },
     "replayIntro": "Show the intro again",
     "replayHint": "Three short pages about what Elpuls does."
@@ -831,8 +835,8 @@
       "same": "Like today",
       "dearer": "Dearer"
     },
-    "hitRate_one": "Over the past year the forecast pointed the right way about {{count}} day in 10, looking 2–5 days ahead.",
-    "hitRate_other": "Over the past year the forecast pointed the right way about {{count}} days in 10, looking 2–5 days ahead.",
+    "hitRate_one": "Tested on the past year's prices, the forecast pointed the right way about {{count}} day in 10, looking 2–5 days ahead.",
+    "hitRate_other": "Tested on the past year's prices, the forecast pointed the right way about {{count}} days in 10, looking 2–5 days ahead.",
     "disclaimer": "It uses SMHI's weather forecast and how prices followed the weather in past years. If the weather changes, it can be wrong.",
     "hidden": "The forecast isn't shown for {{zone}} right now. It hasn't been right often enough over the past year.",
     "notReady": "The forecast is made every afternoon. Check back later.",
@@ -854,8 +858,8 @@
     "averageOre": "average {{ore}} öre",
     "legendToday": "Today {{ore}} öre",
     "aboutToggle": "About the forecast",
-    "aboutHint_one": "right {{count}} time in 10",
-    "aboutHint_other": "right {{count}} times in 10",
+    "aboutHint_one": "in tests right {{count}} time in 10",
+    "aboutHint_other": "in tests right {{count}} times in 10",
     "monthTileSame": "Same",
     "monthTileWord": {
       "cheaper": "cheaper",

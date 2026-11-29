@@ -38,7 +38,7 @@
     "points": [
       "Läser både elhandels- och elnätsfakturan",
       "Du kan också skriva in siffrorna själv",
-      "Bilden sparas aldrig, bara siffrorna du godkänner"
+      "AI läser av siffrorna. Elpuls sparar aldrig bilden, bara siffrorna du godkänner"
     ],
     "exampleTag": "Exempel",
     "exampleIntro": "Om spotpriset är 100 öre/kWh och nätavgiften 25 öre/kWh:",
@@ -144,11 +144,11 @@
         "tier": "pro",
         "ai": true,
         "title": "AI-prognos: snittpris per dag",
-        "body": "Diagrammet visar de senaste dagarnas priser och var priset troligen hamnar framåt. Spannet blir bredare ju längre fram du tittar, precis som en väderprognos. Kommande månader visar hur priset brukar ändras jämfört med nu.",
+        "body": "Diagrammet visar de senaste dagarnas priser och var priset troligen hamnar framåt. Spannet blir bredare ju längre fram du tittar, precis som en väderprognos. Du kan också jämföra med samma tid tidigare år.",
         "bullets": [
-          "Visas bara där prognosen haft rätt minst 65 % av gångerna",
+          "Visas bara där prognosen i test haft rätt minst 65 % av gångerna",
           "Ett troligt spann i stället för en exakt gissning",
-          "Kommande månader utifrån flera års elpriser"
+          "Samma tid tidigare år, för jämförelse"
         ]
       },
       {
@@ -227,7 +227,7 @@
       {
         "icon": "shield",
         "title": "Din data är din",
-        "body": "Bilden på elräkningen sparas aldrig, och du kan radera ditt konto direkt i appen."
+        "body": "Elpuls sparar aldrig bilden på elräkningen, och du kan radera ditt konto direkt i appen."
       }
     ]
   },
@@ -237,7 +237,7 @@
     "free": {
       "name": "Gratis",
       "price": "0 kr",
-      "unit": "för alltid",
+      "unit": "",
       "features": [
         "Ditt riktiga elpris från elräkningen",
         "Priser per kvart, idag och imorgon",
@@ -251,14 +251,14 @@
     "proPrice": "39 kr",
     "proUnit": "/ månad",
     "proBadge": "14 dagar gratis",
-    "proTrial": "14 dagar gratis, sedan 39 kr i månaden. Avsluta när du vill i App Store.",
+    "proTrial": "14 dagar gratis, sedan 39 kr i månaden inkl. moms. Förnyas automatiskt tills du avslutar i App Store.",
     "cta": "Ladda ner gratis"
   },
   "pro": {
     "heading": "Elpuls Pro",
     "intro": "För hushåll som vill spara aktivt, inte bara kasta ett öga på en siffra.",
     "priceUnit": "/ månad",
-    "priceTrial": "14 dagar gratis, sedan 39 kr i månaden. Avsluta när du vill.",
+    "priceTrial": "14 dagar gratis, sedan 39 kr i månaden inkl. moms. Avsluta när du vill.",
     "screenshotLabel": "Din plan",
     "list": [
       "Din plan: varje dag de bästa tiderna för dina apparater och för uppvärmning",
@@ -286,7 +286,7 @@
       },
       {
         "q": "Vad händer med bilden på min elräkning?",
-        "a": "Bilden används en gång för att läsa av avgifterna och sparas aldrig. Bara siffrorna du godkänner sparas i ditt konto."
+        "a": "AI (Claude från Anthropic) läser av avgifterna en gång. Elpuls sparar aldrig bilden, och den används inte för att träna AI. Bara siffrorna du godkänner sparas i ditt konto."
       },
       {
         "q": "Vilka elområden finns med?",
@@ -294,7 +294,7 @@
       },
       {
         "q": "Vad kostar Elpuls?",
-        "a": "Appen är gratis. Elpuls Pro kostar 39 kr i månaden efter 14 dagars gratis provperiod, och du avslutar när du vill i App Store."
+        "a": "Appen är gratis. Elpuls Pro kostar 39 kr i månaden inkl. moms efter 14 dagars gratis provperiod. Prenumerationen förnyas automatiskt varje månad, och du avslutar när du vill i App Store."
       },
       {
         "q": "Finns Elpuls för Android?",
@@ -314,237 +314,337 @@
   },
   "privacy": {
     "title": "Elpuls integritetspolicy",
-    "updated": "Senast uppdaterad: 2026-11-15",
+    "updated": "Senast uppdaterad: 29 november 2026",
     "overview": {
       "heading": "Översikt",
-      "p1": "Elpuls (\"Elpuls\", \"vi\", \"oss\") är en mobilapp för svenska hushåll som visar elpriser, förklarar varför de ändras med hjälp av väderdata, och föreslår när du ska använda el. Elpuls styr eller byter aldrig ditt elavtal, och ansluter eller styr aldrig någon smart hemenhet — alla råd är informativa och du agerar själv på dem manuellt.",
-      "p2": "Den här policyn förklarar vilka personuppgifter Elpuls samlar in, varför, vem de delas med, hur länge de sparas, och vilka rättigheter du har över dem. Den gäller Elpuls mobilapp och den här webbplatsen."
+      "p1": "Elpuls är en iPhone-app för svenska hushåll. Den visar elpriset, räknar ut vad du faktiskt betalar per kWh och föreslår när det är billigast att använda el. Elpuls byter aldrig ditt elavtal och ansluter aldrig till eller styr någon apparat. Alla råd är information som du själv väljer att följa.",
+      "p2": "Här förklarar vi vilka personuppgifter Elpuls hanterar, varför, med vilken rättslig grund, vem som får dem, hur länge de sparas och vilka rättigheter du har. Policyn gäller appen Elpuls och den här webbplatsen. Webbplatsen sätter inga kakor och hämtar inga typsnitt, skript eller annat från andra företag."
+    },
+    "controller": {
+      "heading": "Vem som ansvarar",
+      "body": "Personuppgiftsansvarig är {{name}}, som utvecklar och driver Elpuls som ensam utvecklare. Kontakt: manoj.gam201@gmail.com. Postadressen står under \"Säljarinformation\" på Elpuls sida i App Store."
     },
     "dataWeCollect": {
-      "heading": "Uppgifter vi samlar in",
+      "heading": "Uppgifter vi hanterar",
       "tableHeaders": [
         "Uppgift",
-        "Samlas in när",
+        "När",
         "Krävs?"
       ],
       "rows": [
         [
-          "Anonymt konto-ID",
-          "Alltid, automatiskt, vid första appstart",
+          "Ett konto-ID (slumpat, anonymt) och tekniska uppgifter som telefonen skickar när den ansluter, till exempel IP-adress",
+          "Alltid, när du öppnar appen",
+          "Ja, appen fungerar inte utan"
+        ],
+        [
+          "E-postadress och lösenord (lösenordet sparas bara i skyddad form hos Firebase)",
+          "Bara om du skapar ett konto",
+          "Nej, du kan använda Elpuls som gäst"
+        ],
+        [
+          "Bekräftelse på att du är 18 år eller äldre, med tidpunkten",
+          "När du kommer igång",
           "Ja"
         ],
         [
-          "E-post + lösenord",
-          "Endast om du väljer att skapa ett konto istället för att fortsätta anonymt",
-          "Nej"
-        ],
-        [
-          "Elområde, uppvärmningstyp, elbil/solceller, nätavgift, elbolagets påslag, fasta månadsavgifter samt namnen på ditt elbolag och nätbolag",
-          "Onboarding, Inställningar eller när du skannar en faktura",
+          "Elområde, uppvärmning, solpaneler och elbil (ja/nej), vilka apparater du har",
+          "När du kommer igång och i Inställningar",
           "Nej, men behövs för personliga råd"
         ],
         [
-          "Uppskattad månadsförbrukning, prisvarningsgränser, notisinställningar (vilka tips, tysta timmar, hur många per dag, avstängda apparater), vilka vanliga apparater du har, språk",
-          "Inställningar, valfritt",
+          "Från din elräkning: nätavgift, elbolagets påslag, fasta avgifter, namnen på ditt elbolag och nätbolag, din förbrukning i kWh",
+          "Bara om du skannar en faktura eller skriver in värdena",
           "Nej"
         ],
         [
-          "Foto på apparatens märkplåt, foto/PDF av elräkning",
-          "Endast om du väljer att skanna en",
-          "Nej, du kan ange uppgifterna manuellt istället"
+          "Ett foto av en apparats typskylt, eller ett foto/en PDF av din elräkning",
+          "Bara när du väljer att skanna",
+          "Nej, du kan skriva in värdena själv"
         ],
         [
-          "Pushnotistoken",
-          "Endast om du aktiverar notiser",
+          "Inställningar för notiser (vilka notiser, tysta timmar, gränser för prisvarningar), språk",
+          "I Inställningar",
           "Nej"
         ],
         [
-          "Prenumerations-/provstatus",
-          "När du startar en Pro-provperiod eller prenumererar",
+          "Push-token (en adress för att skicka notiser till din telefon)",
+          "Bara om du tillåter notiser",
+          "Nej"
+        ],
+        [
+          "Pro-status, provperiod och slutdatum, och om du har fått en gratisperiod med Pro",
+          "När du startar en provperiod, prenumererar eller får gratis Pro",
+          "Nej"
+        ],
+        [
+          "När kontot skapades och när du kom igång",
+          "Automatiskt",
+          "Ja"
+        ],
+        [
+          "Meddelanden du skickar till oss via e-post",
+          "Bara om du kontaktar oss",
           "Nej"
         ]
       ],
-      "note": "Vi samlar inte in exakt plats, kontakter, foton utöver det du medvetet laddar upp för att skanna, eller någon data från din enhet utöver det som listas ovan."
+      "note": "Vi samlar inte in din position, dina kontakter, din kalender, andra bilder eller något annat från telefonen än det som står ovan. När AI läser en elräkning ber vi den aldrig om ditt namn, din adress, ditt personnummer eller kundnummer, och inget av det sparas."
     },
-    "howWeUse": {
-      "heading": "Hur vi använder dina uppgifter",
-      "items": [
-        "Anpassar prisförklaringen, solbonus-timmar, värmeplanen, vädertips och apparatrekommendationer till ditt elområde och din hemprofil",
-        "Skickar de pushnotiser du har valt: morgondagens priser publicerade, dina prisvarningar, den dagliga briefingen och, för Pro, tips när det är bra läge att köra en apparat, när elen är billig just nu eller när du ska värma i förväg. Pro-tips skickas bara medan prenumerationen är aktiv och följer dina notisinställningar",
-        "Läser en apparat- eller elräkningsbild du laddar upp en gång, för att fylla i ett värde du bekräftar eller redigerar — sparas aldrig automatiskt",
-        "Hanterar din Pro-prenumeration och gratis provperiod",
-        "Felsöker buggar och håller appen igång tillförlitligt"
+    "onDevice": {
+      "heading": "Uppgifter som bara finns i din telefon",
+      "body": "Vissa saker sparas bara i din egen telefon och skickas aldrig till oss: en kopia av dina inställningar (så att appen startar snabbt och fungerar utan nät), uppskattningen av möjlig besparing på startsidan och det aktuella priset i widgeten på hemskärmen. Om du trycker på \"Lägg i kalendern\" öppnas Apples egen kalenderruta. Du bestämmer själv om händelsen ska sparas, och Elpuls kan aldrig läsa din kalender."
+    },
+    "legalBasis": {
+      "heading": "Varför vi hanterar uppgifterna, och rättslig grund",
+      "tableHeaders": [
+        "Ändamål",
+        "Rättslig grund (GDPR art. 6)"
       ],
-      "note": "Elpuls säljer inte dina personuppgifter, och visar ingen tredjepartsreklam."
+      "rows": [
+        [
+          "Att köra appen och ge dig personliga priser, planer och tips",
+          "Avtal: det behövs för att ge dig tjänsten du bett om (6.1 b)"
+        ],
+        [
+          "Att låta AI läsa en faktura eller ett foto av en apparat när du ber om det",
+          "Avtal: du har bett oss göra det (6.1 b)"
+        ],
+        [
+          "Att skicka de notiser du har slagit på",
+          "Samtycke: du tillåter notiser i din iPhone och väljer vilka i appen (6.1 a). Du kan stänga av dem när du vill"
+        ],
+        [
+          "Att hantera Pro, provperioder och gratisperioder",
+          "Avtal (6.1 b)"
+        ],
+        [
+          "Att hålla tjänsten säker, hitta och rätta fel och förhindra missbruk",
+          "Berättigat intresse av en säker app som fungerar (6.1 f)"
+        ],
+        [
+          "Att spara din bekräftelse på att du är över 18",
+          "Berättigat intresse av att kunna visa att appen bara är för vuxna (6.1 f)"
+        ]
+      ],
+      "note": "När vi stöder oss på berättigat intresse kan du när som helst invända genom att mejla oss. Om du tar tillbaka ett samtycke påverkar det inte det som redan har gjorts. Elpuls fattar inga automatiska beslut om dig som har rättsliga eller liknande betydande följder."
+    },
+    "ai": {
+      "heading": "Användning av AI",
+      "items": [
+        "Elpuls använder Claude, en AI-modell från Anthropic, för att skriva korta texter: varför priset ser ut som det gör idag, en sammanfattning av din dagsplan och en sammanfattning av prognosen för kommande dagar. Texterna skrivs per elområde, inte per person, och innehåller inga personuppgifter.",
+        "När du skannar en faktura eller en typskylt skickas bilden till Anthropic, som läser av de siffror vi ber om. Du ser alltid resultatet och kan ändra det innan något sparas.",
+        "Prisprognosen för kommande dagar kommer från en statistisk modell som har tränats på offentliga historiska elpriser och väder, inte på någons personuppgifter.",
+        "Text som AI har skrivit är märkt i appen (\"AI\") och i notiserna. AI kan ha fel, så jämför viktiga siffror med din faktura."
+      ],
+      "note": "Anthropic använder inte uppgifter som skickas via dess API för att träna sina modeller, och raderar dem inom 30 dagar enligt sina standardvillkor. Elpuls sparar inte bilden alls."
     },
     "thirdParties": {
-      "heading": "Tredje parter vi delar uppgifter med",
+      "heading": "Vem som får uppgifter",
       "tableHeaders": [
-        "Tjänst",
-        "Vad den tar emot",
+        "Företag",
+        "Vad det får",
         "Varför"
       ],
       "rows": [
         [
-          "Firebase / Google Cloud",
-          "Konto-ID, profildata, pushtoken",
-          "Autentisering, databas, serverlös backend, diagnostik"
+          "Google (Firebase / Google Cloud)",
+          "Konto-ID, e-post om du har ett konto, profil och inställningar, push-token, tekniska uppgifter som IP-adress",
+          "Inloggning, databas, serverfunktioner, felloggar"
         ],
         [
-          "Anthropic (Claude API)",
-          "En apparat- eller elräkningsbild/PDF, endast när du väljer att skanna en",
-          "Läser märkplåten/radposterna; behandlas för just den förfrågan, sparas inte av Elpuls efteråt"
+          "Anthropic (Claude)",
+          "Bilden av fakturan eller typskylten när du skannar. Prisuppgifter per elområde (inte personliga) för AI-texterna",
+          "Läsa av bilden, skriva pristexterna"
         ],
         [
           "RevenueCat",
-          "Konto-ID, prenumerations-/rättighetsstatus",
-          "Hanterar din Pro-prenumeration och provperiod"
+          "Konto-ID, Pro-status och köphistorik",
+          "Hantera Pro-prenumerationen och provperioden"
         ],
         [
           "Expo",
-          "Pushnotistoken",
-          "Levererar pushnotiser till din enhet"
+          "Push-token och notisens text",
+          "Leverera notiser"
         ],
         [
-          "elprisetjustnu.se (Nord Pool) / SMHI",
-          "Inget personligt — Elpuls läser bara deras publika pris- och väderdata",
-          "Driver pris- och väderfunktionerna för alla"
+          "Apple",
+          "Push-token och notis (via Apples push-tjänst). Betalningen för Pro går direkt till Apple, och vi ser aldrig dina betalningsuppgifter",
+          "Notiser, köp i App Store (enligt Apples egen integritetspolicy)"
+        ],
+        [
+          "Vercel",
+          "IP-adress och webbläsarens tekniska uppgifter när du besöker webbplatsen",
+          "Driften av webbplatsen (serverloggar)"
+        ],
+        [
+          "Google (Gmail)",
+          "Ditt mejl och din e-postadress om du skriver till oss",
+          "Svara på frågor"
         ]
-      ]
-    },
-    "retention": {
-      "heading": "Lagring av uppgifter",
-      "items": [
-        {
-          "label": "Apparat- och elräkningsbilder/PDF:er",
-          "body": "behandlas i minnet för en enda förfrågan och kasseras omedelbart efteråt — sparas aldrig i någon lagring."
-        },
-        {
-          "label": "Konto- och profildata",
-          "body": "sparas så länge ditt konto finns."
-        },
-        {
-          "label": "Pushtoken",
-          "body": "sparas så länge notiser är aktiverade; tas bort när du inaktiverar dem eller slutar använda appen."
-        },
-        {
-          "label": "Pris- och väderdata",
-          "body": "aggregerad, på elområdesnivå, inte personlig — sparas på obestämd tid för att driva appen."
-        }
       ],
-      "note": "Du kan radera ditt konto och all din data när som helst från Inställningar → Konto → Ta bort mitt konto, utöver att kontakta oss på adressen nedan."
-    },
-    "rights": {
-      "heading": "Dina rättigheter (GDPR)",
-      "intro": "Som EU/svensk användare har du rätt att:",
-      "items": [
-        {
-          "label": "Få tillgång till",
-          "body": "de personuppgifter vi har om dig"
-        },
-        {
-          "label": "Rätta",
-          "body": "felaktiga uppgifter"
-        },
-        {
-          "label": "Radera",
-          "body": "dina uppgifter (\"rätten att bli bortglömd\")"
-        },
-        {
-          "label": "Exportera",
-          "body": "dina uppgifter i ett portabelt format"
-        },
-        {
-          "label": "Invända mot eller begränsa",
-          "body": "viss behandling"
-        },
-        {
-          "label": "Lämna in ett klagomål",
-          "body": "till IMY (Integritetsskyddsmyndigheten), Sveriges dataskyddsmyndighet, på imy.se"
-        }
-      ],
-      "note": "Du kan redigera ditt elområde, uppvärmningstyp, nätavgift och apparater direkt i appens Inställningar när som helst. För allt annat — inklusive fullständig kontoradering — kontakta oss på",
-      "emailPlaceholder": "manoj.gam201@gmail.com"
-    },
-    "children": {
-      "heading": "Barns integritet",
-      "body": "Elpuls är endast för vuxna. Du måste vara 18 år eller äldre för att skapa ett konto och använda appen. Vi samlar inte medvetet in personuppgifter från någon under 18 år. Om vi upptäcker att en användare är under 18 år stänger vi deras konto och raderar deras uppgifter."
+      "note": "Företagen behandlar uppgifterna för vår räkning enligt personuppgiftsbiträdesavtal. Elpuls säljer inga personuppgifter och visar ingen reklam. Elpriser och väder kommer från elprisetjustnu.se (Nord Pool) och SMHI, och de får inga uppgifter om dig."
     },
     "transfers": {
-      "heading": "Internationella dataöverföringar",
-      "body": "Firestore, vår databas, finns i EU (Google Clouds multiregion \"eur3\", Belgien/Nederländerna), så dina konto- och profiluppgifter stannar inom EU. De Cloud Functions som behandlar förfrågningar — inklusive att läsa en apparat- eller elräkningsbild du laddar upp — körs i Google Clouds region \"us-central1\" i USA, och Anthropics Claude API behandlar den datan på sin ordinarie infrastruktur, som främst ligger i USA. Expo, som levererar pushnotiser, deltar i EU-US Data Privacy Framework (DPF) för sin databehandling i USA — även om själva leveransen alltid går via Apples eller Googles egna pushtjänster (APNs/FCM), som har egna dataskyddsvillkor. RevenueCats egna underleverantörer (AWS, Elastic och Sentry) finns i USA, och RevenueCat förlitar sig på standardavtalsklausuler (EU-beslut 2021/914) som sin överföringsmekanism."
+      "heading": "Överföring utanför EU",
+      "body": "Vår databas finns i EU (Google Cloud, Belgien/Nederländerna). En del behandling sker i USA: våra serverfunktioner (Google Cloud, us-central1), Anthropic, RevenueCat, Expo och Vercel (webbplatsen). Överföringarna skyddas av EU-USA Data Privacy Framework när företaget är certifierat (Google, Expo, Vercel) och annars av EU:s standardavtalsklausuler (Anthropic, RevenueCat)."
+    },
+    "retention": {
+      "heading": "Hur länge vi sparar uppgifter",
+      "items": [
+        {
+          "label": "Bilder av fakturor och apparater:",
+          "body": "sparas aldrig av Elpuls. De hanteras i minnet under själva avläsningen och försvinner sedan (Anthropic raderar sin kopia inom 30 dagar)."
+        },
+        {
+          "label": "Konto och profil:",
+          "body": "så länge du använder appen. Vi raderar konton automatiskt efter 12 månader utan att appen har öppnats, och efter 30 dagar om du aldrig kom igång. Konton med en aktiv Pro-prenumeration sparas så länge den är aktiv."
+        },
+        {
+          "label": "När du raderar ditt konto:",
+          "body": "raderas allt ovan direkt, även hos RevenueCat. Kopior i våra säkerhetskopior försvinner inom 14 dagar."
+        },
+        {
+          "label": "Push-token:",
+          "body": "raderas när du raderar kontot eller när Apple meddelar att appen inte längre finns i telefonen."
+        },
+        {
+          "label": "Felloggar:",
+          "body": "innehåller konto-ID och raderas efter 30 dagar."
+        },
+        {
+          "label": "Mejl till oss:",
+          "body": "sparas så länge det behövs för att hjälpa dig, högst 12 månader efter att ärendet är avslutat."
+        },
+        {
+          "label": "Elpriser och väder:",
+          "body": "är inte personuppgifter och sparas så länge appen behöver dem."
+        }
+      ]
+    },
+    "rights": {
+      "heading": "Dina rättigheter",
+      "intro": "Enligt GDPR har du rätt att:",
+      "items": [
+        {
+          "label": "Få tillgång:",
+          "body": "få en kopia av uppgifterna vi har om dig."
+        },
+        {
+          "label": "Rättelse:",
+          "body": "få felaktiga uppgifter rättade. Det mesta kan du ändra själv i Inställningar."
+        },
+        {
+          "label": "Radering:",
+          "body": "få dina uppgifter raderade. Gör det själv i Inställningar → Konto → Ta bort konto."
+        },
+        {
+          "label": "Dataportabilitet:",
+          "body": "få dina uppgifter i ett maskinläsbart format."
+        },
+        {
+          "label": "Invändning och begränsning:",
+          "body": "invända mot behandling som bygger på berättigat intresse, eller be oss begränsa den."
+        },
+        {
+          "label": "Ta tillbaka samtycke:",
+          "body": "stänga av notiser i appen eller i iPhones inställningar när du vill."
+        },
+        {
+          "label": "Klaga:",
+          "body": "hos IMY (Integritetsskyddsmyndigheten), imy.se."
+        }
+      ],
+      "note": "Mejla manoj.gam201@gmail.com för att använda någon av rättigheterna. Vi svarar inom en månad."
+    },
+    "security": {
+      "heading": "Säkerhet",
+      "body": "Uppgifterna är krypterade när de skickas och när de lagras. Varje användare kommer bara åt sina egna uppgifter, och bara våra serverfunktioner kan ändra Pro-status. Bilder av fakturor sparas aldrig."
+    },
+    "children": {
+      "heading": "Barn",
+      "body": "Elpuls är för personer som har fyllt 18 år, och du bekräftar din ålder när du kommer igång. Om vi får veta att en användare är under 18 raderar vi kontot och uppgifterna."
     },
     "changes": {
-      "heading": "Ändringar av denna policy",
-      "body": "Om vi ändrar den här policyn på ett betydande sätt uppdaterar vi datumet \"senast uppdaterad\" ovan och beskriver vad som ändrats högst upp på sidan vid viktiga ändringar. Att fortsätta använda Elpuls efter en ändring innebär att du godkänner den uppdaterade policyn."
-    },
-    "contact": {
-      "heading": "Kontakta oss",
-      "body": "Elpuls utvecklas och drivs av en privatperson, inte ett registrerat företag. {{name}}, som driver verksamheten under namnet Elpuls, är personuppgiftsansvarig enligt GDPR.",
-      "emailPlaceholder": "manoj.gam201@gmail.com",
-      "note": "Vid frågor om den här policyn eller dina uppgifter, eller för att begära tillgång, rättelse eller radering, kontakta oss på adressen ovan."
-    }
-  },
-  "terms": {
-    "title": "Elpuls användarvillkor",
-    "updated": "Senast uppdaterad: 2026-11-14",
-    "acceptance": {
-      "heading": "Godkännande av villkor",
-      "body": "Genom att skapa ett konto, fortsätta som gäst, eller på annat sätt använda Elpuls godkänner du dessa användarvillkor. Om du inte godkänner dem, vänligen använd inte appen."
-    },
-    "description": {
-      "heading": "Beskrivning av tjänsten",
-      "body": "Elpuls (\"Elpuls\", \"vi\", \"oss\") är en mobilapp för svenska hushåll som visar elpriser, förklarar varför de ändras med hjälp av väderdata, och föreslår när du ska använda el. Elpuls är endast rådgivande: den byter aldrig ditt elavtal, och den ansluter eller styr aldrig någon smart hemenhet eller apparat. Varje rekommendation är information som du agerar på manuellt."
-    },
-    "eligibility": {
-      "heading": "Behörighet",
-      "body": "Du måste vara 18 år eller äldre för att använda Elpuls. Appen ber dig bekräfta detta under onboarding. Om vi upptäcker att en användare är under 18 år stänger vi deras konto, i linje med vår integritetspolicy."
-    },
-    "accounts": {
-      "heading": "Konton",
-      "body": "Elpuls fungerar utan att du skapar ett konto — du tilldelas automatiskt en anonym identifierare. Du kan valfritt skapa ett konto med e-post och lösenord, vilket uppgraderar din befintliga anonyma identifierare (så att din data och prenumeration följer med) istället för att börja om. Du ansvarar för att hålla dina inloggningsuppgifter säkra, och för all aktivitet under ditt konto."
-    },
-    "subscription": {
-      "heading": "Elpuls Pro-prenumeration",
-      "body": "Elpuls Pro är en valfri betald prenumeration (just nu 39 kr i månaden) som ger fler funktioner. Nya prenumeranter får 14 dagar gratis. Betalningen dras från ditt Apple-ID eller Google-konto, och Elpuls hanterar aldrig dina betalningsuppgifter. Prenumerationen förnyas automatiskt varje månad om du inte avslutar den minst 24 timmar innan den aktuella perioden tar slut. Du hanterar och avslutar den i inställningarna för ditt App Store- eller Google Play-konto. Återbetalningar följer Apples eller Googles egna regler.",
-      "eula": "På iPhone gäller också Apples standardavtal för användning av appen,",
-      "eulaLink": "Licensed Application End User License Agreement (EULA)"
-    },
-    "acceptableUse": {
-      "heading": "Tillåten användning",
-      "body": "Du godkänner att inte bakåtkompilera, skrapa eller störa Elpuls eller dess backend-tjänster, och att inte använda appen för något olagligt syfte. Elpuls är ett bekvämlighetsverktyg, inte en ersättning för professionell ekonomisk, juridisk eller elsäkerhetsrådgivning — använd ditt eget omdöme, särskilt för beslut med verkliga ekonomiska eller säkerhetsmässiga konsekvenser."
-    },
-    "noDeviceControl": {
-      "heading": "Ingen apparatstyrning",
-      "body": "Elpuls ansluter, styr eller automatiserar aldrig någon smart hemenhet, apparat, elbilsladdare eller värmesystem. Varje funktion — inklusive apparatrekommendationer, värmeplanen och kostnadskollen innan du startar — är rådgivande: Elpuls visar dig information, och du bestämmer vad du ska göra och agerar själv, manuellt. Elpuls har inga partnerskap med, och gör inga påståenden om, något specifikt hårdvarumärke."
-    },
-    "accuracy": {
-      "heading": "Ansvarsfriskrivning om noggrannhet",
-      "body": "Prisdata kommer från elprisetjustnu.se (hämtat från Nord Pool) och väderdata från SMHI — båda tredje parter som Elpuls inte kontrollerar. Den AI-genererade prisförklaringen och andra AI-funktioner är informativa sammanfattningar, inte garantier. Vi strävar efter att hålla detta korrekt, men Elpuls garanterar inte att något pris, prognos, förklaring eller besparingsuppskattning är fullständig, aktuell eller felfri, och ansvarar inte för beslut som fattas baserat på den."
-    },
-    "ip": {
-      "heading": "Immateriella rättigheter",
-      "body": "Elpuls, dess namn, logotyp och appinnehåll tillhör oss. Du behåller äganderätten till den information du tillhandahåller (som din apparatlista eller nätavgiftssiffror), och ger oss rätten att använda den för att driva appen åt dig, enligt beskrivningen i vår integritetspolicy."
-    },
-    "termination": {
-      "heading": "Uppsägning",
-      "body": "Du kan radera ditt konto och all din data när som helst från Inställningar → Konto → Ta bort mitt konto. Vi kan stänga av eller avsluta din åtkomst om du bryter mot dessa villkor. Att radera ditt konto avslutar inte en aktiv Pro-prenumeration — avsluta den separat i App Store eller Play Store."
-    },
-    "liability": {
-      "heading": "Ansvarsbegränsning",
-      "body": "I den utsträckning lagen tillåter tillhandahålls Elpuls \"i befintligt skick\", och vi ansvarar inte för indirekta, tillfälliga eller följdskador som uppstår av din användning av appen, inklusive elkostnader, uteblivna besparingar eller beslut som fattas baserat på Elpuls innehåll. Inget här begränsar ansvar som inte lagligen kan uteslutas enligt svensk eller EU:s konsumentskyddslagstiftning."
-    },
-    "changes": {
-      "heading": "Ändringar av dessa villkor",
-      "body": "Om vi ändrar dessa villkor på ett betydande sätt uppdaterar vi datumet \"senast uppdaterad\" ovan och beskriver vad som ändrats högst upp på sidan. Att fortsätta använda Elpuls efter en ändring innebär att du godkänner de uppdaterade villkoren."
-    },
-    "law": {
-      "heading": "Tillämplig lag",
-      "body": "Dessa villkor styrs av svensk lag, utan hänsyn till lagvalsregler. Eventuella tvister hanteras enligt svensk jurisdiktion, utan att det påverkar några obligatoriska konsumenträttigheter du har enligt EU-rätt."
+      "heading": "Ändringar i policyn",
+      "body": "Vi uppdaterar datumet högst upp när policyn ändras. Om en ändring påverkar hur vi använder dina uppgifter på ett viktigt sätt berättar vi det i appen innan den börjar gälla."
     },
     "contact": {
       "heading": "Kontakt",
-      "body": "Elpuls utvecklas och drivs av en privatperson, inte ett registrerat företag. {{name}}, som driver verksamheten under namnet Elpuls, kan nås på manoj.gam201@gmail.com för frågor om dessa villkor."
+      "body": "Frågor om dina uppgifter: manoj.gam201@gmail.com."
+    }
+  },
+  "terms": {
+    "title": "Användarvillkor för Elpuls",
+    "updated": "Senast uppdaterade: 29 november 2026",
+    "acceptance": {
+      "heading": "Avtal",
+      "body": "Villkoren gäller när du använder Elpuls. Genom att använda appen godkänner du dem. Om du inte godkänner dem, använd inte appen."
+    },
+    "trader": {
+      "heading": "Vem som tillhandahåller Elpuls",
+      "body": "Elpuls tillhandahålls av {{name}}, ensam utvecklare, registrerad som näringsidkare (trader) i App Store. E-post: manoj.gam201@gmail.com. Postadress och telefonnummer står under \"Säljarinformation\" på Elpuls sida i App Store."
+    },
+    "description": {
+      "heading": "Vad Elpuls gör",
+      "body": "Elpuls visar spotpriset på el i Sveriges fyra elområden, räknar ut vad du faktiskt betalar per kWh och föreslår när det är billigast att använda el. Elpuls ger bara råd: appen byter aldrig ditt elavtal och ansluter aldrig till eller styr någon apparat. Du bestämmer själv vad du gör."
+    },
+    "eligibility": {
+      "heading": "Ålder",
+      "body": "Du måste ha fyllt 18 år för att använda Elpuls. Om vi får veta att en användare är under 18 stänger vi kontot."
+    },
+    "accounts": {
+      "heading": "Konton",
+      "body": "Du kan använda Elpuls som gäst utan konto. Om du skapar ett konto med e-post och lösenord följer dina uppgifter och en eventuell prenumeration med. Håll ditt lösenord för dig själv."
+    },
+    "subscription": {
+      "heading": "Elpuls Pro",
+      "body": "Elpuls är gratis att ladda ner och använda. Elpuls Pro är en frivillig prenumeration, just nu 39 kr i månaden inklusive moms, med 14 dagars gratis provperiod för nya prenumeranter. Du köper den i App Store: Apple drar beloppet från ditt Apple-ID och Elpuls ser aldrig dina betalningsuppgifter. Prenumerationen förnyas varje månad tills du säger upp den. Säg upp senast 24 timmar innan perioden tar slut i iPhones Inställningar → ditt namn → Prenumerationer. Ibland ger vi användare gratis Pro under en begränsad tid. Den slutar av sig själv och blir aldrig en betald prenumeration om du inte själv startar en.",
+      "eula": "På iPhone gäller också Apples standardavtal",
+      "eulaLink": "Licensed Application End User License Agreement (EULA)"
+    },
+    "withdrawal": {
+      "heading": "Ångerrätt och återbetalning",
+      "body": "Enligt distansavtalslagen har du 14 dagars ångerrätt när du köper Pro. Köpet hanteras av Apple, så begär återbetalning på reportaproblem.apple.com, eller mejla oss så hjälper vi dig. Du har också de rättigheter som lagen om tillhandahållande av digitalt innehåll och digitala tjänster ger dig som konsument, till exempel om Pro inte fungerar som det beskrivs."
+    },
+    "acceptableUse": {
+      "heading": "Tillåten användning",
+      "body": "Försök inte bryta, kopiera eller överbelasta Elpuls eller dess servrar, och använd inte appen till något olagligt. Elpuls är ett hjälpmedel, inte ekonomisk, juridisk eller elsäkerhetsmässig rådgivning."
+    },
+    "noDeviceControl": {
+      "heading": "Ingen styrning av apparater",
+      "body": "Elpuls ansluter aldrig till, styr eller automatiserar någon apparat, laddbox eller värmeanläggning. Planer, tips och kostnadskoll är förslag som du väljer om du vill följa."
+    },
+    "accuracy": {
+      "heading": "Priser, prognoser och AI",
+      "body": "Elpriserna kommer från elprisetjustnu.se (Nord Pool) och vädret från SMHI. Ditt eget pris räknas ut från värdena du anger eller skannar, så det kan skilja sig från fakturan. Prognoser är uppskattningar och kan bli fel. Vissa texter är skrivna av AI och märkta \"AI\", och de kan innehålla fel. Besparingar är uppskattningar av vad som skulle kunna sparas, inget löfte."
+    },
+    "ip": {
+      "heading": "Rättigheter till appen",
+      "body": "Elpuls, namnet, logotypen och innehållet tillhör oss. Uppgifterna du anger är dina. Du låter oss använda dem för att köra appen åt dig, så som integritetspolicyn beskriver."
+    },
+    "termination": {
+      "heading": "Avslut",
+      "body": "Du kan sluta använda Elpuls när du vill och radera ditt konto i Inställningar → Konto → Ta bort konto. Att radera kontot säger inte upp en Pro-prenumeration. Den säger du upp i iPhones Inställningar. Vi kan stänga ett konto som bryter mot villkoren."
+    },
+    "liability": {
+      "heading": "Ansvar",
+      "body": "Vi gör vårt bästa för att Elpuls ska vara rätt och fungera, men vi ansvarar inte för elkostnader, uteblivna besparingar eller beslut du fattar utifrån appen, om vi inte har varit vårdslösa. Inget i villkoren begränsar dina rättigheter enligt svensk konsumentlagstiftning."
+    },
+    "changes": {
+      "heading": "Ändringar i villkoren",
+      "body": "Om vi ändrar villkoren på ett sätt som är sämre för dig berättar vi det i appen minst 30 dagar innan ändringen börjar gälla, och du kan säga upp Pro innan dess. Ändringar som bara är till din fördel, eller som lagen kräver, kan gälla direkt."
+    },
+    "complaints": {
+      "heading": "Klagomål och tvister",
+      "body": "Kontakta oss först på manoj.gam201@gmail.com så försöker vi lösa det. Om vi inte kommer överens kan du vända dig till Allmänna reklamationsnämnden (ARN): arn.se, Box 174, 101 23 Stockholm."
+    },
+    "law": {
+      "heading": "Tillämplig lag",
+      "body": "Svensk lag gäller, och tvister avgörs av svensk domstol. Det tar aldrig bort det skydd du har som konsument enligt lagen i landet där du bor."
+    },
+    "contact": {
+      "heading": "Kontakt",
+      "body": "Frågor om villkoren: manoj.gam201@gmail.com."
     }
   },
   "pipeline": {
@@ -581,6 +681,6 @@
         "detail": "Notiser även när appen är stängd"
       }
     ],
-    "note": "Appen hämtar allt från vår egen server, aldrig direkt från andra tjänster. Bilden på din elräkning läses en gång och sparas aldrig."
+    "note": "Appen hämtar allt från vår egen server, aldrig direkt från andra tjänster. Bilden på din elräkning läses av en gång och sparas aldrig av Elpuls."
   }
 }

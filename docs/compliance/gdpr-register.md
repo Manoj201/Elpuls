@@ -1,0 +1,49 @@
+# Elpuls: record of processing (GDPR Art. 30)
+
+Last reviewed: 2026-11-29. Review again when a new data type, provider or AI use is added.
+Public version: elpuls.ravenbees.com/privacy (website/src/i18n/locales/*.json → `privacy`).
+
+**Controller:** Manoj Gamachchige (sole developer, App Store trader), manoj.gam201@gmail.com.
+No DPO required (no large-scale special-category data, no systematic monitoring).
+
+## Processing activities
+
+| # | Activity | Data | Data subjects | Legal basis | Recipients (processors) | Where | Retention |
+|---|---|---|---|---|---|---|---|
+| 1 | Run the app, personal prices/plans/tips | Account ID, email (optional), price area, heating, EV/solar, appliances, bill values (fees, markup, company names, kWh), language, timestamps | App users (18+) | Art. 6.1 b (contract) | Google (Firebase Auth, Firestore, Cloud Functions) | Firestore EU (eur3); Functions US (us-central1) | While used; auto-deleted after 12 months unused / 30 days if setup never finished (`cleanupInactiveAccounts`); at once on "Ta bort konto" |
+| 2 | Bill / appliance scan | Image or PDF (may show name, address, customer no.; only prices/fees/wattage are requested) | Users who scan | Art. 6.1 b (user's request) | Anthropic (Claude API), Google Cloud Functions | US | Not stored by Elpuls; Anthropic ≤ 30 days, no training |
+| 3 | Push notifications | Push token, notification settings, language | Users who allow notifications | Art. 6.1 a (consent: iOS permission + per-type switches) | Expo, Apple (APNs), Google | US | Until account deleted or device unregistered (`removeUnregisteredTokens`) |
+| 4 | Offers and news by push | As 3 | Users who turned on "Erbjudanden och nyheter" | Art. 6.1 a (opt-in, off by default) | As 3 | US | As 3 |
+| 5 | Pro subscription, trials, free periods | Account ID, entitlement, purchase history, campaign marker | Pro users / campaign users | Art. 6.1 b | RevenueCat, Apple (payment, own controller) | US | While account exists; RevenueCat customer deleted with the account |
+| 6 | Security, error logs, abuse prevention | Account ID, IP, request metadata | All users | Art. 6.1 f (legitimate interest) | Google Cloud Logging | US/EU | 30 days (`_Default` log bucket) |
+| 7 | 18+ confirmation | Timestamp | All users | Art. 6.1 f | Google | EU | With the account |
+| 8 | Support email | Name, email, message | People who email us | Art. 6.1 f / b | Google (Gmail) | — | ≤ 12 months after the matter closes |
+| 9 | Backups | Copies of 1, 3, 5, 7 | All users | As the source data | Google (Firestore PITR + daily backup) | EU | PITR 7 days, daily backup 14 days |
+
+No automated decisions with legal or similar effect (Art. 22). No special-category data requested.
+Website: no cookies, no analytics, fonts self-hosted, no third-party requests. Hosted on Vercel (IP addresses in server logs). Support email in Gmail.
+
+## AI (EU AI Act)
+
+- Role: deployer of a general-purpose AI model (Claude, Anthropic) via API. No prohibited practice (Art. 5), no high-risk use (Annex III).
+- Uses: zone-level price texts (explainer, Din plan summary, outlook summary), reading bill/appliance images on request.
+- Transparency (Art. 50): AI text labelled "AI" in the app (`AiNote`) and in the morning push ("AI-sammanfattning:"). Scan results always confirmed by the user before saving.
+- AI literacy (Art. 4): the operator knows the limits (errors, no personal data in prompts beyond the scanned image, no training on API data) and reviews AI output in tests (bill scan test set, push/plan test harness).
+- The 2–7 day price forecast is a least-squares model on public prices and weather (no personal data).
+
+## Processor agreements (DPA) and transfer safeguards
+
+| Provider | DPA | Transfer safeguard | Status |
+|---|---|---|---|
+| Google Cloud / Firebase | Cloud Data Processing Addendum | EU-US DPF + SCCs | ☐ Check accepted: Google Cloud Console → IAM & Admin → Settings / Privacy & Security |
+| Anthropic | DPA included in Commercial Terms | SCCs | ☐ Check: console.anthropic.com → Settings → Legal |
+| RevenueCat | DPA (revenuecat.com/dpa) | SCCs | ☐ Request/sign via RevenueCat support or dashboard |
+| Expo | DPA (expo.dev/dpa) | EU-US DPF | ☐ Accept on expo.dev account settings |
+| Vercel (website hosting) | DPA (vercel.com/legal/dpa) | EU-US DPF + SCCs | ☐ Check accepted in Vercel account settings |
+| Apple | Own controller for App Store payments; APNs under Apple Developer Agreement | — | ✅ Developer agreement signed |
+
+## Data subject requests
+
+- Deletion: in the app (`deleteMyAccount` → `deleteUserData`). Check logs for `GDPR: RevenueCat customer … NOT deleted` and remove by hand if it appears.
+- Access / portability: export `users/{uid}` (+ `appliances`, `pushSubscriptions/{uid}`) and the RevenueCat customer as JSON, send within one month.
+- Breach: notify IMY within 72 hours if personal data leaks (imy.se → Anmäl personuppgiftsincident).
