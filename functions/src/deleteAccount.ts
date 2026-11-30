@@ -24,6 +24,7 @@ export async function deleteUserData(uid: string): Promise<void> {
   const batch = db.batch();
   batch.delete(db.collection('users').doc(uid));
   batch.delete(db.collection('pushSubscriptions').doc(uid));
+  batch.delete(db.collection('scanUsage').doc(uid));
   for (const ref of applianceDocs) batch.delete(ref);
   for (const doc of pendingNotificationDocs.docs) batch.delete(doc.ref);
   await batch.commit();

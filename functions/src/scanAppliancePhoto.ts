@@ -1,4 +1,5 @@
 import { onCall, HttpsError } from 'firebase-functions/v2/https';
+import { claimScan } from './scanLimit';
 import * as logger from 'firebase-functions/logger';
 import { CLAUDE_MODEL, logStopReason } from './claudeModel';
 
@@ -38,6 +39,7 @@ export const scanAppliancePhoto = onCall<ScanAppliancePhotoRequest>(
     if (!mimeType || !SUPPORTED_IMAGE_TYPES.has(mimeType)) {
       throw new HttpsError('invalid-argument', `Unsupported image type: ${mimeType}`);
     }
+    await claimScan(request.auth.uid);
 
     // Lazy-loaded: see generateExplainer.ts for why (ESM transitive dep breaks Cloud Functions discovery if imported eagerly).
     const { default: Anthropic } = await import('@anthropic-ai/sdk');

@@ -100,6 +100,8 @@ interface UserState {
   setupDismissedAt: number | null;
   /** When the Home "Så fungerar Elpuls" card was closed or the guide opened (epoch ms). Per phone. */
   guideCardHiddenAt: number | null;
+  /** Stockholm date (YYYY-MM-DD) the "free Pro ends soon" card was closed; it comes back the next day. Per phone. */
+  proEndingDismissedOn: string | null;
   /** True once the persisted profile has been read back from AsyncStorage on app start. Not persisted itself. */
   hasHydrated: boolean;
   setUid: (uid: string | null) => void;
@@ -132,6 +134,7 @@ interface UserState {
   /** Shows the Home setup checklist again (from the guide). */
   restoreSetup: () => void;
   hideGuideCard: () => void;
+  dismissProEnding: (dateKey: string) => void;
 }
 
 export type BillDetails = Pick<
@@ -241,6 +244,7 @@ export const useUserStore = create<UserState>()(
   proOfferSeenAt: null,
   setupDismissedAt: null,
   guideCardHiddenAt: null,
+  proEndingDismissedOn: null,
   hasHydrated: false,
   setUid: (uid) => set({ uid }),
   setOnboardingInfo: (info) => set((state) => ({ ...info, onboardedAt: state.onboardedAt ?? Date.now() })),
@@ -273,6 +277,7 @@ export const useUserStore = create<UserState>()(
   dismissSetup: () => set({ setupDismissedAt: Date.now() }),
   restoreSetup: () => set({ setupDismissedAt: null }),
   hideGuideCard: () => set((state) => ({ guideCardHiddenAt: state.guideCardHiddenAt ?? Date.now() })),
+  dismissProEnding: (dateKey) => set({ proEndingDismissedOn: dateKey }),
     }),
     {
       name: 'elpuls-user-profile',
@@ -290,6 +295,7 @@ export const useUserStore = create<UserState>()(
         proOfferSeenAt: state.proOfferSeenAt,
         setupDismissedAt: state.setupDismissedAt,
         guideCardHiddenAt: state.guideCardHiddenAt,
+        proEndingDismissedOn: state.proEndingDismissedOn,
         notificationPrefs: state.notificationPrefs,
         chartView: state.chartView,
         priceView: state.priceView,

@@ -17,6 +17,7 @@ import { theme } from '../theme';
 import { Card } from '../components/Card';
 import { Chip } from '../components/Chip';
 import { PreviewRow, ProLockedCard } from '../components/ProLockedCard';
+import { WaitChoice } from '../components/WaitChoice';
 
 interface ApplianceRecommendationsScreenProps {
   uid: string;
@@ -75,11 +76,19 @@ function ApplianceRow({ appliance, uid }: { appliance: AppliancePreset; uid: str
             {t('ticker.costNow')}: {formatPrice(costNow, language)} {config.currency}
           </Text>
           {showWaitOption && cheapestWindow && costAtWindow !== null ? (
-            <Text style={styles.waitHint}>
-              {t('ticker.costAtTime', { time: formatClock(cheapestWindow.start.hour) })}:{' '}
-              {formatPrice(costAtWindow, language)} {config.currency} ·{' '}
-              {t('ticker.savingsHint', { amount: formatPrice(costNow - costAtWindow, language), currency: config.currency })}
-            </Text>
+            <>
+              <Text style={styles.waitHint}>
+                {t('ticker.costAtTime', { time: formatClock(cheapestWindow.start.hour) })}:{' '}
+                {formatPrice(costAtWindow, language)} {config.currency} ·{' '}
+                {t('ticker.savingsHint', { amount: formatPrice(costNow - costAtWindow, language), currency: config.currency })}
+              </Text>
+              <WaitChoice
+                applianceId={appliance.id}
+                windowStart={cheapestWindow.start.hour}
+                savingKr={costNow - costAtWindow}
+                currency={config.currency}
+              />
+            </>
           ) : (
             <Text style={styles.alreadyBest}>{t('applianceRecommendations.alreadyBest')}</Text>
           )}

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { IconArrowLeft, IconCamera, IconPhoto } from '@tabler/icons-react-native';
 import { db } from '../lib/firebase';
-import { pickImage, scanAppliancePhoto, type ApplianceScanResult } from '../lib/scan';
+import { pickImage, scanAppliancePhoto, type ApplianceScanResult, isScanLimitError } from '../lib/scan';
 import { useApplianceStore, type RegisteredAppliance } from '../stores/useApplianceStore';
 import { theme } from '../theme';
 import { Card } from '../components/Card';
@@ -31,6 +31,8 @@ export function ApplianceScanScreen({ uid, onBack, editAppliance }: ApplianceSca
   const [wattsInput, setWattsInput] = useState(editAppliance ? String(editAppliance.watts) : '');
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  /** The last scan was refused by the daily limit (not a reading problem). */
+  const [limitReached, setLimitReached] = useState(false);
 
   async function handleCapture(source: 'camera' | 'library') {
     const image = await pickImage(source);
@@ -45,6 +47,7 @@ export function ApplianceScanScreen({ uid, onBack, editAppliance }: ApplianceSca
       setStep('confirm');
     } catch (err) {
       console.log('Appliance scan failed:', err);
+      setLimitReached(isScanLimitError(err));
       setStep('failed');
     }
   }
@@ -136,7 +139,7 @@ export function ApplianceScanScreen({ uid, onBack, editAppliance }: ApplianceSca
   if (step === 'failed') {
     return (
       <View style={styles.centered}>
-        <Text style={styles.failedText}>{t('applianceScan.failed')}</Text>
+        <Text style={styles.failedText}>{limitReached ? t('scanLimit.reached') : t('applianceScan.failed')}</Text>
         <View style={styles.failedButtonWrapper}>
           <SecondaryButton label={t('applianceScan.enterManually')} onPress={handleEnterManually} />
         </View>

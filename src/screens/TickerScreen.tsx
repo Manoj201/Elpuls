@@ -20,6 +20,7 @@ import { usePriceStore } from '../stores/usePriceStore';
 import { useUiStore } from '../stores/useUiStore';
 import { theme } from '../theme';
 import { Card } from '../components/Card';
+import { WaitChoice } from '../components/WaitChoice';
 import { Chip } from '../components/Chip';
 import { InfoRow } from '../components/InfoRow';
 import { SecondaryButton } from '../components/SecondaryButton';
@@ -230,6 +231,12 @@ export function TickerScreen({ uid, onBack }: TickerScreenProps) {
             <Text style={styles.savingsHint}>
               {t('ticker.savingsHint', { amount: formatPrice(costNow - costAtWindow, language), currency: config.currency })}
             </Text>
+            <WaitChoice
+              applianceId={selectedAppliance.id}
+              windowStart={cheapestWindow.start.hour}
+              savingKr={costNow - costAtWindow}
+              currency={config.currency}
+            />
           </Card>
         )}
 

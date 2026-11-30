@@ -1,4 +1,5 @@
 import { onCall, HttpsError } from 'firebase-functions/v2/https';
+import { claimScan } from './scanLimit';
 import * as logger from 'firebase-functions/logger';
 import type Anthropic from '@anthropic-ai/sdk';
 import { checkBill, fixedFeesFromLines, monthlyInclVat, resolveBillType, type BillCheck, type FixedFeeLine } from './billChecks';
@@ -67,6 +68,7 @@ export const scanElectricityBill = onCall<ScanElectricityBillRequest>(
     if (!isPdf && !SUPPORTED_IMAGE_TYPES.has(mimeType)) {
       throw new HttpsError('invalid-argument', `Unsupported file type: ${mimeType}`);
     }
+    await claimScan(request.auth.uid);
 
     // Lazy-loaded: see generateExplainer.ts for why (ESM transitive dep breaks Cloud Functions discovery if imported eagerly).
     const { default: AnthropicClient } = await import('@anthropic-ai/sdk');

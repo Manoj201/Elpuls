@@ -392,7 +392,7 @@
     },
     "onDevice": {
       "heading": "Data that stays on your phone",
-      "body": "Some things are saved only on your own phone and never sent to us: a copy of your settings (so the app opens quickly and works offline), the savings estimate on the home screen, and the current price shown in the home screen widget. If you tap \"Add to calendar\", Apple's own calendar window opens: you decide whether to save the event, and Elpuls can never read your calendar."
+      "body": "Some things are saved only on your own phone and never sent to us: a copy of your settings (so the app opens quickly and works offline), the savings estimate on the home screen, the times you tapped \"I'll wait\" and what that saved, and the current price shown in the home screen widget. If you tap \"Add to calendar\", Apple's own calendar window opens: you decide whether to save the event, and Elpuls can never read your calendar."
     },
     "legalBasis": {
       "heading": "Why we handle your data, and the legal basis",
@@ -418,7 +418,7 @@
           "Contract (6.1 b)"
         ],
         [
-          "Keeping the service secure, finding and fixing errors, preventing misuse",
+          "Keeping the service secure, finding and fixing errors, preventing misuse (for example how many scans an account has made today, at most 10 a day)",
           "Legitimate interest in a working, secure app (6.1 f)"
         ],
         [

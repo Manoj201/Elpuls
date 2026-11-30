@@ -11,6 +11,7 @@ import { ForecastScreen } from './src/screens/ForecastScreen';
 import { StatsScreen } from './src/screens/StatsScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
 import { TickerScreen } from './src/screens/TickerScreen';
+import { EvPlannerScreen } from './src/screens/EvPlannerScreen';
 import { ApplianceRecommendationsScreen } from './src/screens/ApplianceRecommendationsScreen';
 import { ApplianceScanScreen } from './src/screens/ApplianceScanScreen';
 import { BillScanScreen } from './src/screens/BillScanScreen';
@@ -43,6 +44,7 @@ type TabScreen = 'overview' | 'forecast' | 'stats' | 'settings';
 type StackScreen =
   | 'kostnadskoll'
   | 'applianceRecommendations'
+  | 'evPlanner'
   | 'applianceScan'
   | 'billScan'
   | 'notifications'
@@ -414,6 +416,7 @@ export default function App() {
             {stackScreen === 'applianceRecommendations' && (
               <ApplianceRecommendationsScreen uid={activeUid} onBack={() => setStackScreen(null)} />
             )}
+            {stackScreen === 'evPlanner' && <EvPlannerScreen onBack={() => setStackScreen(null)} />}
             {stackScreen === 'applianceScan' && (
               <ApplianceScanScreen
                 uid={activeUid}
@@ -453,6 +456,7 @@ export default function App() {
                 uid={activeUid}
                 onOpenKostnadskoll={() => setStackScreen('kostnadskoll')}
                 onOpenApplianceRecommendations={() => setStackScreen('applianceRecommendations')}
+                onOpenEvPlanner={() => setStackScreen('evPlanner')}
                 onOpenBillScan={openBillScan}
                 onOpenApplianceScan={() => {
                   setEditingAppliance(null);

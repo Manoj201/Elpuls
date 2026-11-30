@@ -15,7 +15,7 @@ No DPO required (no large-scale special-category data, no systematic monitoring)
 | 3 | Push notifications | Push token, notification settings, language | Users who allow notifications | Art. 6.1 a (consent: iOS permission + per-type switches) | Expo, Apple (APNs), Google | US | Until account deleted or device unregistered (`removeUnregisteredTokens`) |
 | 4 | Offers and news by push | As 3 | Users who turned on "Erbjudanden och nyheter" | Art. 6.1 a (opt-in, off by default) | As 3 | US | As 3 |
 | 5 | Pro subscription, trials, free periods | Account ID, entitlement, purchase history, campaign marker | Pro users / campaign users | Art. 6.1 b | RevenueCat, Apple (payment, own controller) | US | While account exists; RevenueCat customer deleted with the account |
-| 6 | Security, error logs, abuse prevention | Account ID, IP, request metadata | All users | Art. 6.1 f (legitimate interest) | Google Cloud Logging | US/EU | 30 days (`_Default` log bucket) |
+| 6 | Security, error logs, abuse prevention | Account ID, IP, request metadata; daily scan count (`scanUsage/{uid}`: date + count, max 10 scans/day) | All users | Art. 6.1 f (legitimate interest) | Google Cloud Logging, Firestore | US/EU | Logs 30 days (`_Default` log bucket); scan count overwritten daily, deleted with the account |
 | 7 | 18+ confirmation | Timestamp | All users | Art. 6.1 f | Google | EU | With the account |
 | 8 | Support email | Name, email, message | People who email us | Art. 6.1 f / b | Google (Gmail) | — | ≤ 12 months after the matter closes |
 | 9 | Backups | Copies of 1, 3, 5, 7 | All users | As the source data | Google (Firestore PITR + daily backup) | EU | PITR 7 days, daily backup 14 days |

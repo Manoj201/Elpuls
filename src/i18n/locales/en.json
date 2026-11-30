@@ -41,6 +41,8 @@
     "openKostnadskollTitle": "Cost check",
     "openKostnadskollSubtitle": "Run it now or wait? See the cost.",
     "openApplianceRecommendationsSubtitle": "The cheapest time for each appliance.",
+    "openEvPlannerTitle": "Charging planner",
+    "openEvPlannerSubtitle": "When to charge the car to be ready on time, at the lowest cost.",
     "share": {
       "buttonLabel": "Share price comparison",
       "dialogTitle": "Share Elpuls comparison",
@@ -521,6 +523,8 @@
       "recommendations": "Appliance tips",
       "weatherPrep": "Weather tips",
       "smartPushes": "Smart tips",
+      "weekly": "Your week",
+      "evPlanner": "EV charging planner",
       "plan": "Your plan for the day",
       "outlook": "Coming days"
     },
@@ -531,6 +535,7 @@
     "headlineProTips": "Daily tips for your home",
     "headlineStats": "See where your money goes",
     "headlineRecommendations": "The cheapest time for every appliance",
+    "headlineEvPlanner": "Charge the car when it's cheapest",
     "headlineTrial": "Keep Pro after your trial",
     "close": "Close",
     "featureText": {
@@ -540,8 +545,10 @@
       "solarBonus": "The hours when your own solar power is worth the most.",
       "stats": "Your bill split into parts, plus a comparison of all four zones.",
       "smartPushes": "A message when it is a good time to start the washing machine, dishwasher or charging.",
+      "weekly": "Every Sunday: this week's price compared with the week before, what you could save, and which day will probably be cheapest.",
+      "evPlanner": "Tell us how full the car is and when it needs to be ready. We show the cheapest time to charge and what it costs.",
       "plan": "When to do laundry, run the dishwasher, charge and heat the house, today and tomorrow.",
-      "outlook": "Which day this week will probably be cheapest, and how the coming months usually go."
+      "outlook": "Which of the coming days will probably be cheapest, and what electricity cost at the same time in past years."
     },
     "aiFootnote": "The price explanation and the coming-days forecast are made with AI. They are a guide and can be wrong.",
     "trialBig": "{{days}} days free",
@@ -550,6 +557,59 @@
     "cancelAnytime": "Renews automatically every month until you cancel. Cancel at least 24 hours before renewal in iPhone Settings → your name → Subscriptions.",
     "startTrial": "Start {{days}} days free",
     "notNow": "Not now"
+  },
+  "evPlanner": {
+    "title": "Charging planner",
+    "subtitle": "Tell us how full the car is and when it needs to be ready, and we'll work out the cheapest time to charge.",
+    "battery": "Battery size",
+    "from": "The car is charged to",
+    "to": "Charge to",
+    "readyBy": "Ready by",
+    "charger": "Charger power",
+    "startLabel": "Cheapest time to charge",
+    "startAt": "Start at {{time}}",
+    "startNow": "Charge now",
+    "doneAt": "Done around {{time}}, {{pct}}% ({{kwh}} kWh from the socket).",
+    "costLanded": "Costs about {{amount}} kr with grid fee, tax and VAT.",
+    "costSpot": "Costs about {{amount}} kr in spot price with VAT. Scan your bill to see what you really pay.",
+    "saving": "About {{amount}} kr cheaper than charging right away.",
+    "full": "The car is already charged that much. Pick a higher level under “Charge to”.",
+    "notEnoughTime": "There isn't time to reach {{to}}%. If you charge right away the car will be at about {{pct}}% by {{time}}.",
+    "pricesMissing": "Tomorrow's prices come around 13:00. Come back then, or pick an earlier ready time.",
+    "remind": "Remind me to plug in",
+    "reminderSet": "Reminder at {{time}}",
+    "reminderTitle": "Time to plug in the car",
+    "reminderBody": "Cheapest to charge {{start}}–{{end}}. Set the start time in your car's or charger's app.",
+    "addCalendar": "Add to calendar",
+    "calendarTitle": "Elpuls: Charge the car",
+    "calendarNotes": "The cheapest time to charge to {{pct}}%, worked out from electricity prices. A suggestion; Elpuls doesn't control charging.",
+    "advisory": "Elpuls never controls charging. Set the start time in your car's or charger's app, or plug in when the reminder comes.",
+    "lockedTitle": "Charge the car when it's cheapest",
+    "lockedSubtitle": "We work out when to charge so you're ready on time, what it costs and how much you save.",
+    "sample": {
+      "startLabel": "Start",
+      "start": "at 01:15",
+      "costLabel": "Cost",
+      "cost": "about 48 kr",
+      "savingLabel": "Cheaper than now",
+      "saving": "about 22 kr"
+    }
+  },
+  "proEnding": {
+    "title": "Your free Pro period ends {{when}}",
+    "tonight": "tonight",
+    "tomorrow": "tomorrow",
+    "onDay": "on {{day}}",
+    "intro": "This is what you've had with Pro:",
+    "rowPlan": "Your plan: the best times for laundry, dishes and heating every day",
+    "rowPushes": "Smart tips when electricity is cheap",
+    "rowWeekly": "Your week, every Sunday",
+    "rowOutlook": "Coming days: which day will probably be cheapest",
+    "saved_one": "You chose to wait {{count}} time this month and saved about {{amount}} kr.",
+    "saved_other": "You chose to wait {{count}} times this month and saved about {{amount}} kr.",
+    "note": "If you do nothing, Elpuls carries on free as usual. Nothing is charged.",
+    "cta": "Continue with Pro",
+    "later": "Not now"
   },
   "trialBanner": {
     "title": "Pro free trial",
@@ -935,7 +995,19 @@
     "approx": "about",
     "amountA11y": "about {{amount}} kronor",
     "todayAmount": "+{{amount}} kr",
-    "howStart": "We count from the day you started using Elpuls."
+    "howStart": "We count from the day you started using Elpuls.",
+    "logged_one": "You chose to wait {{count}} time in {{month}} and saved about {{amount}} kr.",
+    "logged_other": "You chose to wait {{count}} times in {{month}} and saved about {{amount}} kr.",
+    "loggedHint": "Tap “I'll wait” in Cost check or Appliance tips and we'll add up what you save."
+  },
+  "scanLimit": {
+    "reached": "You've scanned a lot today. Try again tomorrow, or type the numbers in yourself."
+  },
+  "savingsLog": {
+    "wait": "I'll wait until {{time}}",
+    "done": "You're waiting until {{time}} and saving {{amount}} {{currency}}.",
+    "undo": "Undo",
+    "undoA11y": "Undo, I'm not waiting"
   },
   "calendar": {
     "add": "Add {{label}} {{range}} to your calendar",

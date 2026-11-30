@@ -20,6 +20,7 @@ import {
   IconX,
   IconCalendarEvent,
   IconBell,
+  IconCar,
 } from '@tabler/icons-react-native';
 import { captureRef } from 'react-native-view-shot';
 import * as Sharing from 'expo-sharing';
@@ -67,6 +68,7 @@ import { SecondaryButton } from '../components/SecondaryButton';
 import { SetupChecklist, type SetupStep } from '../components/SetupChecklist';
 import { SolarBonusCard } from '../components/SolarBonusCard';
 import { TrialBanner } from '../components/TrialBanner';
+import { ProEndingCard } from '../components/ProEndingCard';
 
 /** Big hero number: whole öre from 10 up ("109"), one decimal below ("8,4"), Swedish comma. */
 function formatHeroOre(ore: number, language: SupportedLanguage): string {
@@ -85,6 +87,7 @@ interface HomeScreenProps {
   uid: string;
   onOpenKostnadskoll: () => void;
   onOpenApplianceRecommendations: () => void;
+  onOpenEvPlanner: () => void;
   /** Opens the bill scan; `manual` goes straight to typing the numbers in. */
   onOpenBillScan: (manual?: boolean) => void;
   onOpenApplianceScan: () => void;
@@ -96,6 +99,7 @@ export function HomeScreen({
   uid,
   onOpenKostnadskoll,
   onOpenApplianceRecommendations,
+  onOpenEvPlanner,
   onOpenBillScan,
   onOpenApplianceScan,
   onOpenNotifications,
@@ -649,6 +653,9 @@ export function HomeScreen({
             </Card>
           )}
 
+          {/* Free Pro from a campaign ends within 3 days: right under the price. */}
+          <ProEndingCard />
+
           {showSetup && (
             <View style={styles.sectionCard}>
               <SetupChecklist steps={setupSteps} onDismiss={dismissSetup} onOpenGuide={onOpenGuide} />
@@ -812,6 +819,18 @@ export function HomeScreen({
                 <Text style={styles.tileText}>{t('home.openApplianceRecommendationsSubtitle')}</Text>
               </Pressable>
             </View>
+            {hasEv && (
+              <Pressable
+                style={({ pressed }) => [styles.tile, styles.tileWide, pressed && styles.pressed]}
+                onPress={onOpenEvPlanner}
+                accessibilityRole="button"
+                accessibilityLabel={`${t('home.openEvPlannerTitle')}. ${t('home.openEvPlannerSubtitle')}`}
+              >
+                <IconCar size={26} color={theme.colors.accentPurpleDeep} />
+                <Text style={styles.tileTitle}>{t('home.openEvPlannerTitle')}</Text>
+                <Text style={styles.tileText}>{t('home.openEvPlannerSubtitle')}</Text>
+              </Pressable>
+            )}
             </>
           ) : (
             <>
@@ -840,6 +859,18 @@ export function HomeScreen({
                 <Text style={styles.tileText}>{t('home.openApplianceRecommendationsSubtitle')}</Text>
               </Pressable>
             </View>
+            {hasEv && (
+              <Pressable
+                style={({ pressed }) => [styles.tile, styles.tileWide, pressed && styles.pressed]}
+                onPress={onOpenEvPlanner}
+                accessibilityRole="button"
+                accessibilityLabel={`${t('home.openEvPlannerTitle')}. ${t('home.openEvPlannerSubtitle')}`}
+              >
+                <IconCar size={26} color={theme.colors.accentPurpleDeep} />
+                <Text style={styles.tileTitle}>{t('home.openEvPlannerTitle')}</Text>
+                <Text style={styles.tileText}>{t('home.openEvPlannerSubtitle')}</Text>
+              </Pressable>
+            )}
 
             {/* Free: one Pro offer per screen, after the free tools (UI/UX Pro Max primary-action). */}
             <ProUpsellCard
@@ -954,6 +985,7 @@ const styles = StyleSheet.create({
   weatherValue: { fontFamily: theme.typography.bodyMedium, fontSize: theme.type.sm, color: theme.colors.textPrimary, fontVariant: ['tabular-nums'] },
   sectionCard: { marginBottom: 16 },
   tilesRow: { flexDirection: 'row', gap: 12, marginBottom: 8 },
+  tileWide: { flex: 0, minHeight: 0, marginBottom: 8 },
   tile: {
     flex: 1,
     gap: 6,

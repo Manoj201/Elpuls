@@ -6,7 +6,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import { File } from 'expo-file-system';
 import { IconArrowLeft, IconCamera, IconChevronRight, IconFileText } from '@tabler/icons-react-native';
 import { db } from '../lib/firebase';
-import { pickImage, scanElectricityBill, type BillCheckField, type BillScanResult } from '../lib/scan';
+import { pickImage, scanElectricityBill, type BillCheckField, type BillScanResult, isScanLimitError } from '../lib/scan';
 import type { BillDetails } from '../stores/useUserStore';
 import { usePriceStore } from '../stores/usePriceStore';
 import { useCountryStore } from '../stores/useCountryStore';
@@ -63,6 +63,8 @@ export function BillScanScreen({ uid, onBack, startManual = false }: BillScanScr
   const [usageInput, setUsageInput] = useState(formatInput(user.estimatedMonthlyKwh));
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  /** The last scan was refused by the daily limit (not a reading problem). */
+  const [limitReached, setLimitReached] = useState(false);
   const [realPrice, setRealPrice] = useState<{ spotOre: number; paidOre: number; hasMarkup: boolean } | null>(null);
 
   // Which side(s) of the bill the confirm step shows and saves. Typing it
@@ -101,6 +103,7 @@ export function BillScanScreen({ uid, onBack, startManual = false }: BillScanScr
       setStep('confirm');
     } catch (err) {
       console.log('Bill scan failed:', err);
+      setLimitReached(isScanLimitError(err));
       setStep('failed');
     }
   }
@@ -379,9 +382,9 @@ export function BillScanScreen({ uid, onBack, startManual = false }: BillScanScr
   if (step === 'failed') {
     return (
       <View style={styles.centered}>
-        <Text style={styles.failedText}>{t('billScan.failed')}</Text>
+        <Text style={styles.failedText}>{limitReached ? t('scanLimit.reached') : t('billScan.failed')}</Text>
         <View style={styles.failedButtonWrapper}>
-          <PrimaryButton label={t('billScan.tryAgain')} onPress={() => setStep('capture')} />
+          {!limitReached && <PrimaryButton label={t('billScan.tryAgain')} onPress={() => setStep('capture')} />}
           <SecondaryButton label={t('applianceScan.enterManually')} onPress={handleEnterManually} />
         </View>
       </View>

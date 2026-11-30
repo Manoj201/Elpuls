@@ -9,6 +9,7 @@ import { kindOf, USES_PER_WEEK, EVENING_PEAK_START, EVENING_PEAK_END } from '../
 import { resolveApplianceLabel } from '../lib/applianceDisplay';
 import { theme } from '../theme';
 import { Card } from './Card';
+import { monthLogged, useSavingsLog } from '../stores/useSavingsLog';
 
 interface SavingsCardProps {
   savings: MonthlySavings;
@@ -34,6 +35,8 @@ function kr(value: number, language: SupportedLanguage): string {
 export function SavingsCard({ savings, household, language, now }: SavingsCardProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const logEntries = useSavingsLog((s) => s.entries);
+  const logged = monthLogged(logEntries, now);
   const month = now.toLocaleDateString(LOCALE[language], { month: 'long' });
   const shiftable = household.filter((a) => a.shiftable);
   const flat = !savings.isLoading && savings.monthTotal < 1;
@@ -115,6 +118,15 @@ export function SavingsCard({ savings, household, language, now }: SavingsCardPr
         </Text>
       )}
 
+      {/* The user's own choices ("Jag väntar till 02:00"), next to the estimate. */}
+      {!savings.isLoading && (
+        <Text style={logged.count > 0 ? styles.logged : styles.loggedHint}>
+          {logged.count > 0
+            ? t('savings.logged', { count: logged.count, month, amount: kr(logged.kr, language) })
+            : t('savings.loggedHint')}
+        </Text>
+      )}
+
       <Pressable
         onPress={() => {
           LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
@@ -165,6 +177,8 @@ const styles = StyleSheet.create({
   axis: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 },
   axisText: { fontFamily: theme.typography.body, fontSize: theme.type.xs, color: theme.colors.textSecondary },
   stat: { fontFamily: theme.typography.body, fontSize: theme.type.md, color: theme.colors.textSecondary },
+  logged: { fontFamily: theme.typography.bodyMedium, fontSize: theme.type.md, lineHeight: 22, color: theme.colors.textPrimary },
+  loggedHint: { fontFamily: theme.typography.body, fontSize: theme.type.sm, lineHeight: 20, color: theme.colors.textSecondary },
   statValue: { fontFamily: theme.typography.bodySemibold, color: theme.colors.positiveTealDeep },
   foldRow: {
     flexDirection: 'row',

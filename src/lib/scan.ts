@@ -86,3 +86,12 @@ export async function pickImage(source: 'camera' | 'library'): Promise<PickedIma
 
   return { base64: result.assets[0].base64, mimeType: result.assets[0].mimeType ?? 'image/jpeg' };
 }
+
+/**
+ * True when the server refused a scan because of the daily limit
+ * (functions/src/scanLimit.ts), so the screen can say so instead of
+ * "couldn't read the photo".
+ */
+export function isScanLimitError(err: unknown): boolean {
+  return (err as { code?: string } | null)?.code === 'functions/resource-exhausted';
+}

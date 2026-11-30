@@ -19,6 +19,7 @@ export type PaywallSource =
   | 'proTips'
   | 'stats'
   | 'recommendations'
+  | 'evPlanner'
   | 'generic';
 
 interface UiState {

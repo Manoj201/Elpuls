@@ -5,6 +5,7 @@ import { RETURNING_USER_KEY, signOutLocally } from './auth';
 import { useApplianceStore } from '../stores/useApplianceStore';
 import { useCountryStore } from '../stores/useCountryStore';
 import { useUserStore } from '../stores/useUserStore';
+import { useSavingsLog } from '../stores/useSavingsLog';
 
 const deleteMyAccountCallable = httpsCallable<void, { deleted: boolean }>(functions, 'deleteMyAccount');
 
@@ -20,6 +21,7 @@ export async function deleteMyAccount(): Promise<void> {
   await AsyncStorage.removeItem(RETURNING_USER_KEY).catch(() => {});
 
   useUserStore.getState().resetProfile();
+  useSavingsLog.getState().reset();
   useApplianceStore.setState({ appliances: [] });
 
   const zones = useCountryStore.getState().config.zones;

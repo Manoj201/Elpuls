@@ -41,6 +41,8 @@
     "openKostnadskollTitle": "Kostnadskoll",
     "openKostnadskollSubtitle": "Köra nu eller vänta? Se vad det kostar.",
     "openApplianceRecommendationsSubtitle": "Billigaste tiden för varje apparat.",
+    "openEvPlannerTitle": "Laddplanerare",
+    "openEvPlannerSubtitle": "När du ska ladda bilen för att vara klar i tid, till lägsta kostnad.",
     "share": {
       "buttonLabel": "Dela prisjämförelse",
       "dialogTitle": "Dela Elpuls-jämförelse",
@@ -521,6 +523,8 @@
       "recommendations": "Apparattips",
       "weatherPrep": "Vädertips",
       "smartPushes": "Smarta tips",
+      "weekly": "Din vecka",
+      "evPlanner": "Laddplanerare för elbilen",
       "plan": "Din plan för dagen",
       "outlook": "Kommande dagar"
     },
@@ -531,6 +535,7 @@
     "headlineProTips": "Dagliga tips för ditt hem",
     "headlineStats": "Se vart pengarna tar vägen",
     "headlineRecommendations": "Billigaste tiden för varje apparat",
+    "headlineEvPlanner": "Ladda bilen när det är billigast",
     "headlineTrial": "Behåll Pro efter provperioden",
     "close": "Stäng",
     "featureText": {
@@ -540,8 +545,10 @@
       "solarBonus": "Timmarna då din egen solel är värd mest.",
       "stats": "Din elräkning uppdelad, plus en jämförelse av alla fyra elområden.",
       "smartPushes": "Ett meddelande när det är bra läge att starta tvättmaskinen, diskmaskinen eller laddningen.",
+      "weekly": "Varje söndag: veckans elpris jämfört med veckan innan, vad du kunde spara och vilken dag som troligen blir billigast.",
+      "evPlanner": "Säg hur full bilen är och när den ska vara klar. Vi visar när det är billigast att ladda och vad det kostar.",
       "plan": "När du ska tvätta, diska, ladda och värma huset idag och imorgon.",
-      "outlook": "Vilken dag i veckan som troligen blir billigast, och hur de kommande månaderna brukar bli."
+      "outlook": "Vilken av de närmaste dagarna som troligen blir billigast, och vad elen kostade samma tid tidigare år."
     },
     "aiFootnote": "Prisförklaringen och prognosen för kommande dagar tas fram med AI. De är en vägledning och kan ha fel.",
     "trialBig": "{{days}} dagar gratis",
@@ -550,6 +557,59 @@
     "cancelAnytime": "Förnyas automatiskt varje månad tills du avslutar. Avsluta senast 24 timmar före förnyelsen i iPhones Inställningar → ditt namn → Prenumerationer.",
     "startTrial": "Starta {{days}} dagar gratis",
     "notNow": "Inte nu"
+  },
+  "evPlanner": {
+    "title": "Laddplanerare",
+    "subtitle": "Säg hur full bilen är och när den ska vara klar, så räknar vi ut den billigaste tiden att ladda.",
+    "battery": "Batteriets storlek",
+    "from": "Bilen är laddad till",
+    "to": "Ladda till",
+    "readyBy": "Klar senast",
+    "charger": "Laddboxens effekt",
+    "startLabel": "Billigast att ladda",
+    "startAt": "Starta kl {{time}}",
+    "startNow": "Ladda nu",
+    "doneAt": "Klar ca kl {{time}}, {{pct}} % ({{kwh}} kWh från uttaget).",
+    "costLanded": "Kostar ca {{amount}} kr med nätavgift, skatt och moms.",
+    "costSpot": "Kostar ca {{amount}} kr i spotpris med moms. Skanna din elräkning för vad du faktiskt betalar.",
+    "saving": "Ca {{amount}} kr billigare än att ladda direkt.",
+    "full": "Bilen är redan laddad så mycket. Välj en högre nivå under ”Ladda till”.",
+    "notEnoughTime": "Tiden räcker inte till {{to}} %. Laddar du direkt blir bilen ca {{pct}} % till kl {{time}}.",
+    "pricesMissing": "Morgondagens priser kommer runt kl 13. Kom tillbaka då, eller välj en tidigare klar-tid.",
+    "remind": "Påminn mig att koppla in",
+    "reminderSet": "Påminnelse kl {{time}}",
+    "reminderTitle": "Dags att koppla in bilen",
+    "reminderBody": "Billigast att ladda kl {{start}}–{{end}}. Ställ in starttiden i bilens eller laddboxens app.",
+    "addCalendar": "Lägg i kalendern",
+    "calendarTitle": "Elpuls: Ladda bilen",
+    "calendarNotes": "Billigaste tiden att ladda till {{pct}} %, uträknad från elpriserna. Ett förslag, Elpuls styr inte laddningen.",
+    "advisory": "Elpuls styr aldrig laddningen. Ställ in starttiden i bilens eller laddboxens app, eller koppla in när påminnelsen kommer.",
+    "lockedTitle": "Ladda bilen när det är billigast",
+    "lockedSubtitle": "Vi räknar ut när du ska ladda för att vara klar i tid, vad det kostar och hur mycket du sparar.",
+    "sample": {
+      "startLabel": "Starta",
+      "start": "kl 01:15",
+      "costLabel": "Kostnad",
+      "cost": "ca 48 kr",
+      "savingLabel": "Billigare än nu",
+      "saving": "ca 22 kr"
+    }
+  },
+  "proEnding": {
+    "title": "Din gratisperiod med Pro slutar {{when}}",
+    "tonight": "ikväll",
+    "tomorrow": "imorgon",
+    "onDay": "på {{day}}",
+    "intro": "Det här har du haft med Pro:",
+    "rowPlan": "Din plan: bästa tiderna för tvätt, disk och värme varje dag",
+    "rowPushes": "Smarta tips när elen är billig",
+    "rowWeekly": "Din vecka varje söndag",
+    "rowOutlook": "Kommande dagar: vilken dag som troligen blir billigast",
+    "saved_one": "Du har valt att vänta {{count}} gång den här månaden och sparat ca {{amount}} kr.",
+    "saved_other": "Du har valt att vänta {{count}} gånger den här månaden och sparat ca {{amount}} kr.",
+    "note": "Gör du inget fortsätter Elpuls gratis som vanligt. Inget dras.",
+    "cta": "Fortsätt med Pro",
+    "later": "Inte nu"
   },
   "trialBanner": {
     "title": "Pro gratis på prov",
@@ -935,7 +995,19 @@
     "approx": "ca",
     "amountA11y": "ungefär {{amount}} kronor",
     "todayAmount": "+{{amount}} kr",
-    "howStart": "Vi räknar från dagen du började använda Elpuls."
+    "howStart": "Vi räknar från dagen du började använda Elpuls.",
+    "logged_one": "Du har valt att vänta {{count}} gång i {{month}} och sparat ca {{amount}} kr.",
+    "logged_other": "Du har valt att vänta {{count}} gånger i {{month}} och sparat ca {{amount}} kr.",
+    "loggedHint": "Tryck på ”Jag väntar” i Kostnadskoll eller Apparattips så räknar vi ihop det du sparar."
+  },
+  "scanLimit": {
+    "reached": "Du har skannat många gånger idag. Försök igen imorgon, eller skriv in siffrorna själv."
+  },
+  "savingsLog": {
+    "wait": "Jag väntar till {{time}}",
+    "done": "Du väntar till {{time}} och sparar {{amount}} {{currency}}.",
+    "undo": "Ångra",
+    "undoA11y": "Ångra, jag väntar inte"
   },
   "calendar": {
     "add": "Lägg till {{label}} {{range}} i kalendern",

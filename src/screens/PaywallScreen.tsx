@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import {
   IconBellRinging,
   IconCalendarEvent,
+  IconCalendarWeek,
+  IconCar,
   IconCalendarStats,
   IconChartBar,
   IconListCheck,
@@ -35,6 +37,8 @@ const FEATURES = [
   // Same order as the intro's Pro page. The heating plan is part of Din plan now.
   { key: 'plan', icon: IconCalendarEvent, ai: false },
   { key: 'smartPushes', icon: IconBellRinging, ai: false },
+  { key: 'weekly', icon: IconCalendarWeek, ai: false },
+  { key: 'evPlanner', icon: IconCar, ai: false },
   { key: 'outlook', icon: IconCalendarStats, ai: true },
   { key: 'explainer', icon: IconSparkles, ai: true },
   { key: 'recommendations', icon: IconListCheck, ai: false },
@@ -50,6 +54,7 @@ const HEADLINE_KEY: Record<PaywallSource, string> = {
   proTips: 'paywall.headlineProTips',
   stats: 'paywall.headlineStats',
   recommendations: 'paywall.headlineRecommendations',
+  evPlanner: 'paywall.headlineEvPlanner',
   settings: 'paywall.headline',
   trial: 'paywall.headlineTrial',
   generic: 'paywall.headline',

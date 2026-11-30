@@ -13,6 +13,7 @@ import Purchases from 'react-native-purchases';
 import { deleteDoc, doc } from 'firebase/firestore';
 import { auth, db } from './firebase';
 import { useUserStore } from '../stores/useUserStore';
+import { useSavingsLog } from '../stores/useSavingsLog';
 import { useApplianceStore } from '../stores/useApplianceStore';
 
 let signInPromise: Promise<string> | null = null;
@@ -138,6 +139,7 @@ export async function signOutUser(): Promise<string> {
   await signOut(auth);
   signInPromise = null;
   useUserStore.getState().resetProfile();
+  useSavingsLog.getState().reset();
   useApplianceStore.setState({ appliances: [] });
   return ensureAnonymousSignIn();
 }

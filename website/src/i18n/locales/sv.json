@@ -392,7 +392,7 @@
     },
     "onDevice": {
       "heading": "Uppgifter som bara finns i din telefon",
-      "body": "Vissa saker sparas bara i din egen telefon och skickas aldrig till oss: en kopia av dina inställningar (så att appen startar snabbt och fungerar utan nät), uppskattningen av möjlig besparing på startsidan och det aktuella priset i widgeten på hemskärmen. Om du trycker på \"Lägg i kalendern\" öppnas Apples egen kalenderruta. Du bestämmer själv om händelsen ska sparas, och Elpuls kan aldrig läsa din kalender."
+      "body": "Vissa saker sparas bara i din egen telefon och skickas aldrig till oss: en kopia av dina inställningar (så att appen startar snabbt och fungerar utan nät), uppskattningen av möjlig besparing på startsidan, de gånger du har tryckt på \"Jag väntar\" och vad det sparade, och det aktuella priset i widgeten på hemskärmen. Om du trycker på \"Lägg i kalendern\" öppnas Apples egen kalenderruta. Du bestämmer själv om händelsen ska sparas, och Elpuls kan aldrig läsa din kalender."
     },
     "legalBasis": {
       "heading": "Varför vi hanterar uppgifterna, och rättslig grund",
@@ -418,7 +418,7 @@
           "Avtal (6.1 b)"
         ],
         [
-          "Att hålla tjänsten säker, hitta och rätta fel och förhindra missbruk",
+          "Att hålla tjänsten säker, hitta och rätta fel och förhindra missbruk (till exempel hur många skanningar ett konto har gjort idag, högst 10 per dag)",
           "Berättigat intresse av en säker app som fungerar (6.1 f)"
         ],
         [
