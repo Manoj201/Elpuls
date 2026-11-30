@@ -33,6 +33,10 @@ interface UiState {
   planFocusPending: boolean;
   requestPlanFocus: () => void;
   clearPlanFocus: () => void;
+  /** Set when the weekly push is tapped; App switches to Prognos and clears it. */
+  forecastFocusPending: boolean;
+  requestForecastFocus: () => void;
+  clearForecastFocus: () => void;
   /** Din plan rows added to the calendar this session (row key → true), for the ✓ on the row. Not persisted. */
   calendarAdded: Record<string, true>;
   markCalendarAdded: (key: string) => void;
@@ -45,6 +49,9 @@ export const useUiStore = create<UiState>((set) => ({
   planFocusPending: false,
   requestPlanFocus: () => set({ planFocusPending: true }),
   clearPlanFocus: () => set({ planFocusPending: false }),
+  forecastFocusPending: false,
+  requestForecastFocus: () => set({ forecastFocusPending: true }),
+  clearForecastFocus: () => set({ forecastFocusPending: false }),
   calendarAdded: {},
   markCalendarAdded: (key) => set((st) => ({ calendarAdded: { ...st.calendarAdded, [key]: true } })),
   showPaywall: (source = 'generic') => set({ isPaywallVisible: true, paywallSource: source }),

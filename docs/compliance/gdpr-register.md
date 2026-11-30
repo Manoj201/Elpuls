@@ -1,6 +1,6 @@
 # Elpuls: record of processing (GDPR Art. 30)
 
-Last reviewed: 2026-11-29. Review again when a new data type, provider or AI use is added.
+Last reviewed: 2026-11-30. Review again when a new data type, provider or AI use is added.
 Public version: elpuls.ravenbees.com/privacy (website/src/i18n/locales/*.json → `privacy`).
 
 **Controller:** Manoj Gamachchige (sole developer, App Store trader), manoj.gam201@gmail.com.
@@ -11,7 +11,7 @@ No DPO required (no large-scale special-category data, no systematic monitoring)
 | # | Activity | Data | Data subjects | Legal basis | Recipients (processors) | Where | Retention |
 |---|---|---|---|---|---|---|---|
 | 1 | Run the app, personal prices/plans/tips | Account ID, email (optional), price area, heating, EV/solar, appliances, bill values (fees, markup, company names, kWh), language, timestamps | App users (18+) | Art. 6.1 b (contract) | Google (Firebase Auth, Firestore, Cloud Functions) | Firestore EU (eur3); Functions US (us-central1) | While used; auto-deleted after 12 months unused / 30 days if setup never finished (`cleanupInactiveAccounts`); at once on "Ta bort konto" |
-| 2 | Bill / appliance scan | Image or PDF (may show name, address, customer no.; only prices/fees/wattage are requested) | Users who scan | Art. 6.1 b (user's request) | Anthropic (Claude API), Google Cloud Functions | US | Not stored by Elpuls; Anthropic ≤ 30 days, no training |
+| 2 | Bill / appliance scan | Image or PDF (may show name, address, customer no.; only prices/fees/wattage are requested) | Users who scan | Art. 6.1 b (user's request) | Anthropic Ireland Ltd (Claude API), Google Cloud Functions | Stored in US; Anthropic inference may run in US, Europe, Asia or Australia | Not stored by Elpuls; Anthropic ≤ 30 days, no training (flagged as Usage Policy misuse: up to 2 years, classification scores 7 years; longer if law requires) |
 | 3 | Push notifications | Push token, notification settings, language | Users who allow notifications | Art. 6.1 a (consent: iOS permission + per-type switches) | Expo, Apple (APNs), Google | US | Until account deleted or device unregistered (`removeUnregisteredTokens`) |
 | 4 | Offers and news by push | As 3 | Users who turned on "Erbjudanden och nyheter" | Art. 6.1 a (opt-in, off by default) | As 3 | US | As 3 |
 | 5 | Pro subscription, trials, free periods | Account ID, entitlement, purchase history, campaign marker | Pro users / campaign users | Art. 6.1 b | RevenueCat, Apple (payment, own controller) | US | While account exists; RevenueCat customer deleted with the account |
@@ -35,11 +35,13 @@ Website: no cookies, no analytics, fonts self-hosted, no third-party requests. H
 
 | Provider | DPA | Transfer safeguard | Status |
 |---|---|---|---|
-| Google Cloud / Firebase | Cloud Data Processing Addendum | EU-US DPF + SCCs | ☐ Check accepted: Google Cloud Console → IAM & Admin → Settings / Privacy & Security |
-| Anthropic | DPA included in Commercial Terms | SCCs | ☐ Check: console.anthropic.com → Settings → Legal |
-| RevenueCat | DPA (revenuecat.com/dpa) | SCCs | ☐ Request/sign via RevenueCat support or dashboard |
-| Expo | DPA (expo.dev/dpa) | EU-US DPF | ☐ Accept on expo.dev account settings |
-| Vercel (website hosting) | DPA (vercel.com/legal/dpa) | EU-US DPF + SCCs | ☐ Check accepted in Vercel account settings |
+| Google Cloud / Firebase | Cloud Data Processing Addendum, part of the Google Cloud terms | EU-US DPF + SCCs | ✅ 2026-11-30, copy saved |
+| Anthropic (Anthropic Ireland Ltd for EEA customers) | DPA (effective 2025-02-24), incorporated into the Commercial Terms | SCCs | ✅ 2026-11-30, copy saved |
+| RevenueCat | DPA (effective Nov 2026), "by accepting the Agreement, Customer agrees to this DPA, no separate signature" | SCCs | ✅ 2026-11-30, copy saved |
+| Expo | No public DPA found (expo.dev/dpa is 404) | EU-US DPF (check) | ☐ Asked Expo support for their DPA |
+| Vercel (website hosting) | DPA covers **Pro and Enterprise plans only**; Hobby is also non-commercial only | EU-US DPF + SCCs | ☐ Upgrade to Pro or move the website (e.g. Firebase Hosting, already under Google's CDPA) |
+
+Copies of the DPAs (PDF, dated 2026-11-30) are kept outside the repo, in the developer's ~/Documents/DSP folder.
 | Apple | Own controller for App Store payments; APNs under Apple Developer Agreement | — | ✅ Developer agreement signed |
 
 ## Data subject requests

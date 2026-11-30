@@ -200,6 +200,15 @@ export default function App() {
     setTab('overview');
   }, [planFocusPending, appState]);
 
+  // The weekly push ("Din vecka"): open Prognos, which shows the past week and the coming days.
+  const forecastFocusPending = useUiStore((s) => s.forecastFocusPending);
+  useEffect(() => {
+    if (!forecastFocusPending || appState !== 'main') return;
+    setStackScreen(null);
+    setTab('forecast');
+    useUiStore.getState().clearForecastFocus();
+  }, [forecastFocusPending, appState]);
+
   const [spaceGroteskLoaded] = useSpaceGrotesk({ SpaceGrotesk_500Medium, SpaceGrotesk_600SemiBold });
   const [interLoaded] = useInter({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold });
 

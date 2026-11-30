@@ -216,6 +216,14 @@ export function NotificationSettingsScreen({ uid, onBack }: NotificationSettings
           disabled={!isPro}
           onChange={(v) => save({ dailyBriefing: v })}
         />
+        <ToggleRow
+          divider
+          title={t('notifications.weeklySummaryTitle')}
+          text={t('notifications.weeklySummaryText')}
+          value={isPro && prefs.weeklySummary}
+          disabled={!isPro}
+          onChange={(v) => save({ weeklySummary: v })}
+        />
         {!isPro && (
           <Pressable onPress={() => showPaywall('proTips')} style={[styles.divider, styles.link]} accessibilityRole="button">
             <Text style={styles.linkText}>{trialDays ? t('pro.tryFree', { days: trialDays }) : t('pro.getPro')}</Text>

@@ -31,6 +31,8 @@ export interface NotificationPrefs {
   heatAhead: boolean;
   /** Pro: the 07:10 morning briefing (dailyBriefing.ts). */
   dailyBriefing: boolean;
+  /** Pro: "Din vecka" on Sunday at 18:00 (weeklySummary.ts). */
+  weeklySummary: boolean;
   /**
    * Offers and news by push (free Pro periods, new features). Off until the
    * user turns it on: Apple guideline 4.5.4 and marknadsföringslagen need an
@@ -50,6 +52,7 @@ export const DEFAULT_NOTIFICATION_PREFS: NotificationPrefs = {
   cheapNow: true,
   heatAhead: true,
   dailyBriefing: true,
+  weeklySummary: true,
   offers: false,
   quietStartHour: 22,
   quietEndHour: 7,
@@ -198,7 +201,7 @@ const MIN_TONIGHT_KR = 3;
 /** A daytime appliance push needs at least this saving (kr); "about 1 kr" isn't worth interrupting. */
 const MIN_DAY_KR = 2;
 
-interface HouseholdAppliance {
+export interface HouseholdAppliance {
   id: string;
   /** Preset kind ('dryer', 'ev', …); a registered appliance's own id when it matches no preset. */
   kind: string;
@@ -210,7 +213,7 @@ interface HouseholdAppliance {
   nightFriendly: boolean;
 }
 
-function householdAppliances(
+export function householdAppliances(
   language: ServerLanguage,
   user: Record<string, unknown>,
   registered: { id: string; label: string; watts: number; durationHours?: number }[],

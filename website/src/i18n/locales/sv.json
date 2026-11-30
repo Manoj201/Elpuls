@@ -314,7 +314,7 @@
   },
   "privacy": {
     "title": "Elpuls integritetspolicy",
-    "updated": "Senast uppdaterad: 29 november 2026",
+    "updated": "Senast uppdaterad: 30 november 2026",
     "overview": {
       "heading": "Översikt",
       "p1": "Elpuls är en iPhone-app för svenska hushåll. Den visar elpriset, räknar ut vad du faktiskt betalar per kWh och föreslår när det är billigast att använda el. Elpuls byter aldrig ditt elavtal och ansluter aldrig till eller styr någon apparat. Alla råd är information som du själv väljer att följa.",
@@ -436,7 +436,7 @@
         "Prisprognosen för kommande dagar kommer från en statistisk modell som har tränats på offentliga historiska elpriser och väder, inte på någons personuppgifter.",
         "Text som AI har skrivit är märkt i appen (\"AI\") och i notiserna. AI kan ha fel, så jämför viktiga siffror med din faktura."
       ],
-      "note": "Anthropic använder inte uppgifter som skickas via dess API för att träna sina modeller, och raderar dem inom 30 dagar enligt sina standardvillkor. Elpuls sparar inte bilden alls."
+      "note": "Anthropic använder inte uppgifter som skickas via dess API för att träna sina modeller, och raderar dem inom 30 dagar. Undantag: innehåll som Anthropics säkerhetssystem flaggar för missbruk kan sparas i upp till 2 år, och längre om lag kräver det. Elpuls sparar inte bilden alls."
     },
     "thirdParties": {
       "heading": "Vem som får uppgifter",
@@ -452,7 +452,7 @@
           "Inloggning, databas, serverfunktioner, felloggar"
         ],
         [
-          "Anthropic (Claude)",
+          "Anthropic Ireland Ltd (Claude)",
           "Bilden av fakturan eller typskylten när du skannar. Prisuppgifter per elområde (inte personliga) för AI-texterna",
           "Läsa av bilden, skriva pristexterna"
         ],
@@ -486,14 +486,14 @@
     },
     "transfers": {
       "heading": "Överföring utanför EU",
-      "body": "Vår databas finns i EU (Google Cloud, Belgien/Nederländerna). En del behandling sker i USA: våra serverfunktioner (Google Cloud, us-central1), Anthropic, RevenueCat, Expo och Vercel (webbplatsen). Överföringarna skyddas av EU-USA Data Privacy Framework när företaget är certifierat (Google, Expo, Vercel) och annars av EU:s standardavtalsklausuler (Anthropic, RevenueCat)."
+      "body": "Vår databas finns i EU (Google Cloud, Belgien/Nederländerna). En del behandling sker i USA: våra serverfunktioner (Google Cloud, us-central1), Anthropic, RevenueCat, Expo och Vercel (webbplatsen). Anthropic lagrar uppgifterna i USA, men själva avläsningen kan ske i USA, Europa, Asien eller Australien. Överföringarna skyddas av EU-USA Data Privacy Framework när företaget är certifierat (Google, Expo, Vercel) och annars av EU:s standardavtalsklausuler (Anthropic, RevenueCat)."
     },
     "retention": {
       "heading": "Hur länge vi sparar uppgifter",
       "items": [
         {
           "label": "Bilder av fakturor och apparater:",
-          "body": "sparas aldrig av Elpuls. De hanteras i minnet under själva avläsningen och försvinner sedan (Anthropic raderar sin kopia inom 30 dagar)."
+          "body": "sparas aldrig av Elpuls. De hanteras i minnet under själva avläsningen och försvinner sedan (Anthropic raderar sin kopia inom 30 dagar, utom om den flaggas för missbruk, se AI-avsnittet)."
         },
         {
           "label": "Konto och profil:",

@@ -314,7 +314,7 @@
   },
   "privacy": {
     "title": "Elpuls Privacy Policy",
-    "updated": "Last updated: 29 November 2026",
+    "updated": "Last updated: 30 November 2026",
     "overview": {
       "heading": "Overview",
       "p1": "Elpuls is an iPhone app for Swedish households. It shows electricity prices, works out what you actually pay per kWh, and suggests when it's cheapest to use electricity. Elpuls never switches your electricity contract and never connects to or controls any device. All advice is information that you act on yourself.",
@@ -436,7 +436,7 @@
         "The price forecast for the coming days comes from a statistical model trained on public historical prices and weather, not on anyone's personal data.",
         "AI content is marked in the app (\"AI\") and in notifications. AI can be wrong, so check important figures against your bill."
       ],
-      "note": "Anthropic does not use data sent through its API to train its models, and deletes it within 30 days under its standard terms. Elpuls itself doesn't save the image at all."
+      "note": "Anthropic does not use data sent through its API to train its models, and deletes it within 30 days. Exception: content that Anthropic's safety systems flag as misuse can be kept for up to 2 years, and longer if the law requires it. Elpuls itself doesn't save the image at all."
     },
     "thirdParties": {
       "heading": "Who receives data",
@@ -452,7 +452,7 @@
           "Login, database, server functions, error logs"
         ],
         [
-          "Anthropic (Claude)",
+          "Anthropic Ireland Ltd (Claude)",
           "The bill or label image when you scan one. Zone-level price data (not personal) for the AI texts",
           "Reading the image, writing the price texts"
         ],
@@ -486,14 +486,14 @@
     },
     "transfers": {
       "heading": "Transfers outside the EU",
-      "body": "Our database is stored in the EU (Google Cloud, Belgium/Netherlands). Some processing happens in the USA: our server functions (Google Cloud, us-central1), Anthropic, RevenueCat, Expo and Vercel (the website). These transfers are protected by the EU-US Data Privacy Framework where the company is certified (Google, Expo, Vercel) and otherwise by the EU's Standard Contractual Clauses (Anthropic, RevenueCat)."
+      "body": "Our database is stored in the EU (Google Cloud, Belgium/Netherlands). Some processing happens in the USA: our server functions (Google Cloud, us-central1), Anthropic, RevenueCat, Expo and Vercel (the website). Anthropic stores data in the USA, but the reading itself may run in the USA, Europe, Asia or Australia. These transfers are protected by the EU-US Data Privacy Framework where the company is certified (Google, Expo, Vercel) and otherwise by the EU's Standard Contractual Clauses (Anthropic, RevenueCat)."
     },
     "retention": {
       "heading": "How long we keep data",
       "items": [
         {
           "label": "Bill and appliance images:",
-          "body": "never saved by Elpuls. Handled in memory for the one reading and then gone (Anthropic deletes its copy within 30 days)."
+          "body": "never saved by Elpuls. Handled in memory for the one reading and then gone (Anthropic deletes its copy within 30 days, unless it is flagged as misuse, see the AI section)."
         },
         {
           "label": "Account and profile:",

@@ -671,6 +671,8 @@
     "smartTitle": "Smart tips",
     "dailyBriefingTitle": "Morning briefing",
     "dailyBriefingText": "At 07:10: today's cheapest and most expensive times, and today's tips.",
+    "weeklySummaryTitle": "Your week",
+    "weeklySummaryText": "Sunday at 18:00: this week's price compared with the week before, the possible saving, and which day will likely be cheapest.",
     "maxPerDayOption_one": "Up to {{count}} tip",
     "maxPerDayOption_other": "Up to {{count}} tips",
     "maxPerDayDesc1": "Only the one that saves the most.",

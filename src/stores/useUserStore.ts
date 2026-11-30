@@ -16,6 +16,8 @@ export interface NotificationPrefs {
   heatAhead: boolean;
   /** Pro: the 07:10 morning briefing (dailyBriefing.ts). */
   dailyBriefing: boolean;
+  /** Pro: "Din vecka" on Sunday at 18:00 (functions/src/weeklySummary.ts). */
+  weeklySummary: boolean;
   /**
    * Offers and news by push (free Pro periods, new features). Off until the
    * user turns it on: Apple guideline 4.5.4 and marknadsföringslagen need an
@@ -35,6 +37,7 @@ export const DEFAULT_NOTIFICATION_PREFS: NotificationPrefs = {
   cheapNow: true,
   heatAhead: true,
   dailyBriefing: true,
+  weeklySummary: true,
   offers: false,
   quietStartHour: 22,
   quietEndHour: 7,

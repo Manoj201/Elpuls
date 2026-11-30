@@ -671,6 +671,8 @@
     "smartTitle": "Smarta tips",
     "dailyBriefingTitle": "Morgonbriefing",
     "dailyBriefingText": "Kl 07:10: dagens billigaste och dyraste tider och dagens tips.",
+    "weeklySummaryTitle": "Din vecka",
+    "weeklySummaryText": "Söndag kl 18: veckans elpris jämfört med veckan innan, möjlig besparing och vilken dag som troligen blir billigast.",
     "maxPerDayOption_one": "Högst {{count}} tips",
     "maxPerDayOption_other": "Högst {{count}} tips",
     "maxPerDayDesc1": "Bara det som sparar mest.",
