@@ -1,8 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import * as Notifications from 'expo-notifications';
-import { IconArrowLeft, IconBellRinging, IconCalendarPlus, IconCar, IconCircleCheck } from '@tabler/icons-react-native';
+import {
+  IconArrowLeft,
+  IconCar,
+  IconChevronDown,
+  IconChevronUp,
+  IconCircleCheck,
+  IconMinus,
+  IconPlus,
+} from '@tabler/icons-react-native';
 import type { SupportedLanguage } from '../i18n';
 import { nextReadyBy, planEvCharge } from '../lib/evPlan';
 import { formatClock } from '../lib/formatNumber';
@@ -15,7 +23,6 @@ import { usePriceStore } from '../stores/usePriceStore';
 import { useUserStore } from '../stores/useUserStore';
 import { theme } from '../theme';
 import { Card } from '../components/Card';
-import { Chip } from '../components/Chip';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { SecondaryButton } from '../components/SecondaryButton';
 import { PreviewRow, ProLockedCard } from '../components/ProLockedCard';
@@ -25,10 +32,11 @@ interface EvPlannerScreenProps {
 }
 
 const BATTERY_OPTIONS = [40, 60, 75, 90];
-const FROM_OPTIONS = [10, 20, 30, 40, 50, 60, 70];
 const TO_OPTIONS = [80, 90, 100];
 const CHARGER_OPTIONS = [2.3, 3.7, 7.4, 11];
 const READY_OPTIONS = [5, 6, 7, 8];
+const FROM_STEP = 5;
+const FROM_MAX = 95;
 /** The reminder comes this long before the start, to have time to plug in. */
 const REMINDER_MINUTES = 10;
 const LOCALE: Record<SupportedLanguage, string> = { sv: 'sv-SE', en: 'en-GB' };
@@ -37,7 +45,14 @@ function kr(value: number, language: SupportedLanguage): string {
   return Math.round(value).toLocaleString(LOCALE[language]);
 }
 
-function OptionRow<T extends number>({
+const clockOfHour = (h: number) => `${String(h).padStart(2, '0')}:00`;
+
+/**
+ * A row of choices drawn as 44 pt pill buttons (touch-target-size), announced
+ * as a radio group with the selected one (screen readers), wrapping instead
+ * of shrinking (chip-collection-reflow).
+ */
+function Choices<T extends number>({
   label,
   options,
   value,
@@ -51,22 +66,86 @@ function OptionRow<T extends number>({
   onChange: (v: T) => void;
 }) {
   return (
-    <View style={styles.optionBlock}>
-      <Text style={styles.optionLabel}>{label}</Text>
-      <View style={styles.chips} accessibilityRole="radiogroup" accessibilityLabel={label}>
-        {options.map((o) => (
-          <Chip key={o} label={format(o)} selected={o === value} onPress={() => onChange(o)} />
-        ))}
+    <View style={styles.field}>
+      <Text style={styles.fieldLabel}>{label}</Text>
+      <View style={styles.choices} accessibilityRole="radiogroup" accessibilityLabel={label}>
+        {options.map((o) => {
+          const selected = o === value;
+          return (
+            <Pressable
+              key={o}
+              onPress={() => onChange(o)}
+              accessibilityRole="radio"
+              accessibilityState={{ selected }}
+              style={({ pressed }) => [styles.choice, selected && styles.choiceSelected, pressed && styles.pressed]}
+            >
+              <Text style={[styles.choiceText, selected && styles.choiceTextSelected]}>{format(o)}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+/** "Laddad nu": one big number with − / + (5 % steps) instead of seven chips. */
+function PercentStepper({ value, max, onChange }: { value: number; max: number; onChange: (v: number) => void }) {
+  const { t } = useTranslation();
+  const down = () => onChange(Math.max(0, value - FROM_STEP));
+  const up = () => onChange(Math.min(max, value + FROM_STEP));
+  return (
+    <View style={styles.field}>
+      <Text style={styles.fieldLabel}>{t('evPlanner.from')}</Text>
+      <View
+        style={styles.stepper}
+        accessible
+        accessibilityRole="adjustable"
+        accessibilityLabel={t('evPlanner.from')}
+        accessibilityValue={{ text: `${value} %` }}
+        accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+        onAccessibilityAction={(e) => (e.nativeEvent.actionName === 'increment' ? up() : down())}
+      >
+        <Pressable onPress={down} disabled={value <= 0} style={({ pressed }) => [styles.stepButton, value <= 0 && styles.disabled, pressed && styles.pressed]}>
+          <IconMinus size={22} color={theme.colors.textPrimary} />
+        </Pressable>
+        <Text style={styles.stepValue}>{value} %</Text>
+        <Pressable onPress={up} disabled={value >= max} style={({ pressed }) => [styles.stepButton, value >= max && styles.disabled, pressed && styles.pressed]}>
+          <IconPlus size={22} color={theme.colors.textPrimary} />
+        </Pressable>
       </View>
     </View>
   );
 }
 
 /**
- * Laddplanerare (Pro): battery, how full it is, how full it should be, by
- * when → the cheapest continuous charging window, its cost and the saving vs
- * charging right away. Plus a reminder to plug in (local notification, or a
- * calendar event). Never controls the car or charger (CLAUDE.md §2).
+ * Now → ready-by on one line, with the charging window marked: shows at a
+ * glance that the car charges later, while power is cheap. Decorative; the
+ * text above says the same in words.
+ */
+function Timeline({ now, start, end, readyBy }: { now: Date; start: Date; end: Date; readyBy: Date }) {
+  const { t } = useTranslation();
+  const span = Math.max(1, readyBy.getTime() - now.getTime());
+  const left = Math.min(100, Math.max(0, ((start.getTime() - now.getTime()) / span) * 100));
+  const width = Math.max(3, Math.min(100 - left, ((end.getTime() - start.getTime()) / span) * 100));
+  return (
+    <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={styles.timeline}>
+      <View style={styles.track}>
+        <View style={[styles.window, { left: `${left}%`, width: `${width}%` }]} />
+      </View>
+      <View style={styles.timelineLabels}>
+        <Text style={styles.timelineLabel}>{t('evPlanner.timelineNow')}</Text>
+        <Text style={styles.timelineLabel}>{t('evPlanner.timelineReady', { time: formatClock(readyBy) })}</Text>
+      </View>
+    </View>
+  );
+}
+
+/**
+ * Laddplanerare (Pro). The answer comes first (content-priority): when to
+ * start, when it's done, what it costs and saves, then the reminder. Below
+ * it the three things that change from night to night (how full now, how
+ * full, by when); battery and charger are set once and folded away
+ * (progressive-disclosure). Never controls the car or charger (CLAUDE.md §2).
  */
 export function EvPlannerScreen({ onBack }: EvPlannerScreenProps) {
   const { t, i18n } = useTranslation();
@@ -80,6 +159,7 @@ export function EvPlannerScreen({ onBack }: EvPlannerScreenProps) {
   const now = useNow();
   const [canNotify, setCanNotify] = useState(false);
   const [calendarSaved, setCalendarSaved] = useState(false);
+  const [carOpen, setCarOpen] = useState(false);
 
   useEffect(() => {
     fetchPrices(zone);
@@ -143,7 +223,8 @@ export function EvPlannerScreen({ onBack }: EvPlannerScreenProps) {
     if (result === 'saved') setCalendarSaved(true);
   }
 
-  const readyLabel = (h: number) => `${String(h).padStart(2, '0')}:00`;
+  const kw = ev.chargerKw.toLocaleString(LOCALE[language]);
+  const CarChevron = carOpen ? IconChevronUp : IconChevronDown;
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
@@ -171,104 +252,120 @@ export function EvPlannerScreen({ onBack }: EvPlannerScreenProps) {
         />
       ) : (
         <>
+          {/* The answer first. Announced when a choice below changes it. */}
           <Card style={styles.card}>
-            <OptionRow
-              label={t('evPlanner.battery')}
-              options={BATTERY_OPTIONS}
-              value={ev.batteryKwh}
-              format={(v) => `${v} kWh`}
-              onChange={(v) => ev.set({ batteryKwh: v })}
-            />
-            <OptionRow
-              label={t('evPlanner.from')}
-              options={FROM_OPTIONS}
-              value={ev.fromPct}
-              format={(v) => `${v} %`}
-              onChange={(v) => ev.set({ fromPct: v })}
-            />
-            <OptionRow
+            <View accessibilityLiveRegion="polite" style={styles.result}>
+              {plan.status === 'full' && <Text style={styles.resultText}>{t('evPlanner.full')}</Text>}
+              {plan.status === 'notEnoughTime' && (
+                <Text style={styles.resultText}>
+                  {t('evPlanner.notEnoughTime', { to: ev.toPct, pct: plan.reachablePct, time: clockOfHour(ev.readyHour) })}
+                </Text>
+              )}
+              {plan.status === 'pricesMissing' && <Text style={styles.resultText}>{t('evPlanner.pricesMissing')}</Text>}
+              {plan.status === 'ok' && (
+                <>
+                  <Text style={styles.resultLabel}>{t('evPlanner.startLabel')}</Text>
+                  <Text style={styles.resultBig}>
+                    {plan.startNow ? t('evPlanner.startNow') : t('evPlanner.startAt', { time: formatClock(plan.start) })}
+                  </Text>
+                  <Text style={styles.resultText}>
+                    {t('evPlanner.doneAt', { time: formatClock(plan.end), from: ev.fromPct, to: ev.toPct })}
+                  </Text>
+                  <Timeline now={now} start={plan.start} end={plan.end} readyBy={readyBy} />
+                  <View style={styles.costRow}>
+                    <Text style={styles.costLabel}>{t('evPlanner.costLabel')}</Text>
+                    <Text style={styles.costValue}>{t('evPlanner.costValue', { amount: kr(plan.cost, language) })}</Text>
+                  </View>
+                  {plan.saving >= 1 && (
+                    <Text style={styles.saving}>{t('evPlanner.saving', { amount: kr(plan.saving, language) })}</Text>
+                  )}
+                  <Text style={styles.costNote}>{t(plan.landed ? 'evPlanner.costLanded' : 'evPlanner.costSpot')}</Text>
+
+                  {!plan.startNow && (
+                    <View style={styles.actions}>
+                      {canNotify &&
+                        (reminderSetFor ? (
+                          <View style={styles.doneRow}>
+                            <IconCircleCheck size={20} color={theme.colors.positiveTealDeep} />
+                            <Text style={styles.doneText}>{t('evPlanner.reminderSet', { time: formatClock(reminderSetFor) })}</Text>
+                          </View>
+                        ) : (
+                          <PrimaryButton size="compact" label={t('evPlanner.remind')} onPress={setReminder} />
+                        ))}
+                      {calendarAvailable &&
+                        (calendarSaved ? (
+                          <View style={styles.doneRow}>
+                            <IconCircleCheck size={20} color={theme.colors.positiveTealDeep} />
+                            <Text style={styles.doneText}>{t('calendar.added')}</Text>
+                          </View>
+                        ) : (
+                          <SecondaryButton size="compact" label={t('evPlanner.addCalendar')} onPress={addToCalendar} />
+                        ))}
+                    </View>
+                  )}
+                </>
+              )}
+            </View>
+          </Card>
+
+          {/* What changes from night to night. */}
+          <Card style={styles.card}>
+            <PercentStepper value={ev.fromPct} max={FROM_MAX} onChange={(v) => ev.set({ fromPct: v })} />
+            <Choices
               label={t('evPlanner.to')}
               options={TO_OPTIONS}
               value={ev.toPct}
               format={(v) => `${v} %`}
               onChange={(v) => ev.set({ toPct: v })}
             />
-            <OptionRow
+            <Choices
               label={t('evPlanner.readyBy')}
               options={READY_OPTIONS}
               value={ev.readyHour}
-              format={readyLabel}
+              format={clockOfHour}
               onChange={(v) => ev.set({ readyHour: v })}
             />
-            <OptionRow
-              label={t('evPlanner.charger')}
-              options={CHARGER_OPTIONS}
-              value={ev.chargerKw}
-              format={(v) => `${v.toLocaleString(LOCALE[language])} kW`}
-              onChange={(v) => ev.set({ chargerKw: v })}
-            />
           </Card>
 
-          <Card style={StyleSheet.flatten([styles.card, styles.resultCard])}>
-            {/* Announced when the plan changes after a chip tap. */}
-            <View accessibilityLiveRegion="polite" style={styles.resultInner}>
-            {plan.status === 'full' && <Text style={styles.resultText}>{t('evPlanner.full')}</Text>}
-            {plan.status === 'notEnoughTime' && (
-              <Text style={styles.resultText}>
-                {t('evPlanner.notEnoughTime', { to: ev.toPct, pct: plan.reachablePct, time: readyLabel(ev.readyHour) })}
-              </Text>
-            )}
-            {plan.status === 'pricesMissing' && <Text style={styles.resultText}>{t('evPlanner.pricesMissing')}</Text>}
-            {plan.status === 'ok' && (
+          {/* Set once: folded, with the current values in the row. */}
+          <Card style={styles.card}>
+            <Pressable
+              onPress={() => {
+                LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+                setCarOpen((o) => !o);
+              }}
+              accessibilityRole="button"
+              accessibilityState={{ expanded: carOpen }}
+              style={({ pressed }) => [styles.foldRow, pressed && styles.pressed]}
+            >
+              <View style={styles.foldText}>
+                <Text style={styles.fieldLabel}>{t('evPlanner.carTitle')}</Text>
+                <Text style={styles.foldSummary}>{t('evPlanner.carSummary', { battery: ev.batteryKwh, kw })}</Text>
+              </View>
+              <CarChevron size={20} color={theme.colors.textSecondary} />
+            </Pressable>
+            {carOpen && (
               <>
-                <Text style={styles.resultLabel}>{t('evPlanner.startLabel')}</Text>
-                <Text style={styles.resultBig}>
-                  {plan.startNow ? t('evPlanner.startNow') : t('evPlanner.startAt', { time: formatClock(plan.start) })}
-                </Text>
-                <Text style={styles.resultText}>
-                  {t('evPlanner.doneAt', { time: formatClock(plan.end), pct: ev.toPct, kwh: Math.round(plan.kwh) })}
-                </Text>
-                <View style={styles.divider} />
-                <Text style={styles.resultText}>
-                  {t(plan.landed ? 'evPlanner.costLanded' : 'evPlanner.costSpot', { amount: kr(plan.cost, language) })}
-                </Text>
-                {plan.saving >= 1 && (
-                  <Text style={styles.saving}>{t('evPlanner.saving', { amount: kr(plan.saving, language) })}</Text>
-                )}
-                <View style={styles.actions}>
-                  {canNotify &&
-                    (reminderSetFor ? (
-                      <View style={styles.doneRow}>
-                        <IconCircleCheck size={20} color={theme.colors.positiveTealDeep} />
-                        <Text style={styles.doneText}>{t('evPlanner.reminderSet', { time: formatClock(reminderSetFor) })}</Text>
-                      </View>
-                    ) : (
-                      !plan.startNow && <PrimaryButton size="compact" label={t('evPlanner.remind')} onPress={setReminder} />
-                    ))}
-                  {calendarAvailable &&
-                    !plan.startNow &&
-                    (calendarSaved ? (
-                      <View style={styles.doneRow}>
-                        <IconCircleCheck size={20} color={theme.colors.positiveTealDeep} />
-                        <Text style={styles.doneText}>{t('calendar.added')}</Text>
-                      </View>
-                    ) : (
-                      <SecondaryButton size="compact" label={t('evPlanner.addCalendar')} onPress={addToCalendar} />
-                    ))}
-                </View>
+                <Choices
+                  label={t('evPlanner.battery')}
+                  options={BATTERY_OPTIONS}
+                  value={ev.batteryKwh}
+                  format={(v) => `${v} kWh`}
+                  onChange={(v) => ev.set({ batteryKwh: v })}
+                />
+                <Choices
+                  label={t('evPlanner.charger')}
+                  options={CHARGER_OPTIONS}
+                  value={ev.chargerKw}
+                  format={(v) => `${v.toLocaleString(LOCALE[language])} kW`}
+                  onChange={(v) => ev.set({ chargerKw: v })}
+                />
+                <Text style={styles.hint}>{t('evPlanner.carHint')}</Text>
               </>
             )}
-            </View>
           </Card>
 
-          <View style={styles.noteRow}>
-            {canNotify ? (
-              <IconBellRinging size={16} color={theme.colors.textSecondary} />
-            ) : (
-              <IconCalendarPlus size={16} color={theme.colors.textSecondary} />
-            )}
-            <Text style={styles.note}>{t('evPlanner.advisory')}</Text>
-          </View>
+          <Text style={styles.note}>{t('evPlanner.advisory')}</Text>
         </>
       )}
     </ScrollView>
@@ -280,20 +377,61 @@ const styles = StyleSheet.create({
   backRow: { marginBottom: 12, alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center' },
   title: { fontFamily: theme.typography.display, fontSize: theme.type.xl, color: theme.colors.textPrimary },
   subtitle: { fontFamily: theme.typography.body, fontSize: theme.type.md, lineHeight: 22, color: theme.colors.textSecondary, marginTop: 4, marginBottom: 20 },
-  card: { marginBottom: 16, gap: 16 },
-  optionBlock: { gap: 8 },
-  optionLabel: { fontFamily: theme.typography.bodyMedium, fontSize: theme.type.md, color: theme.colors.textPrimary },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  resultCard: { gap: 8 },
-  resultInner: { gap: 8 },
+  card: { marginBottom: 16, gap: 20 },
+  pressed: { opacity: 0.7 },
+  disabled: { opacity: 0.35 },
+
+  result: { gap: 8 },
   resultLabel: { fontFamily: theme.typography.bodyMedium, fontSize: theme.type.sm, color: theme.colors.textSecondary },
-  resultBig: { fontFamily: theme.typography.display, fontSize: theme.type.xxl, color: theme.colors.textPrimary },
+  resultBig: { fontFamily: theme.typography.display, fontSize: theme.type.xxl, color: theme.colors.textPrimary, fontVariant: ['tabular-nums'] },
   resultText: { fontFamily: theme.typography.body, fontSize: theme.type.md, lineHeight: 22, color: theme.colors.textPrimary },
+  timeline: { marginTop: 8, marginBottom: 4 },
+  track: { height: 10, borderRadius: 5, backgroundColor: theme.colors.surfaceElevated, overflow: 'hidden' },
+  window: { position: 'absolute', top: 0, bottom: 0, borderRadius: 5, backgroundColor: theme.colors.positiveTeal },
+  timelineLabels: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 },
+  timelineLabel: { fontFamily: theme.typography.body, fontSize: theme.type.xs, color: theme.colors.textSecondary, fontVariant: ['tabular-nums'] },
+  costRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 8 },
+  costLabel: { fontFamily: theme.typography.body, fontSize: theme.type.md, color: theme.colors.textSecondary },
+  costValue: { fontFamily: theme.typography.bodySemibold, fontSize: theme.type.lg, color: theme.colors.textPrimary, fontVariant: ['tabular-nums'] },
   saving: { fontFamily: theme.typography.bodySemibold, fontSize: theme.type.md, lineHeight: 22, color: theme.colors.positiveTealDeep },
-  divider: { height: 1, backgroundColor: theme.colors.border, marginVertical: 4 },
+  costNote: { fontFamily: theme.typography.body, fontSize: theme.type.sm, lineHeight: 20, color: theme.colors.textSecondary },
   actions: { gap: 10, marginTop: 8 },
-  doneRow: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 40 },
-  doneText: { flex: 1, fontFamily: theme.typography.bodyMedium, fontSize: theme.type.sm, color: theme.colors.textPrimary },
-  noteRow: { flexDirection: 'row', gap: 8, alignItems: 'flex-start' },
-  note: { flex: 1, fontFamily: theme.typography.body, fontSize: theme.type.sm, lineHeight: 20, color: theme.colors.textSecondary },
+  doneRow: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 },
+  doneText: { flex: 1, fontFamily: theme.typography.bodyMedium, fontSize: theme.type.md, color: theme.colors.textPrimary },
+
+  field: { gap: 10 },
+  fieldLabel: { fontFamily: theme.typography.bodyMedium, fontSize: theme.type.md, color: theme.colors.textPrimary },
+  choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  choice: {
+    minHeight: 44,
+    minWidth: 64,
+    paddingHorizontal: 16,
+    borderRadius: theme.radius.pill,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    backgroundColor: theme.colors.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  choiceSelected: { backgroundColor: theme.colors.accentPurpleSoft, borderColor: theme.colors.accentPurple },
+  choiceText: { fontFamily: theme.typography.bodyMedium, fontSize: theme.type.md, color: theme.colors.textSecondary, fontVariant: ['tabular-nums'] },
+  choiceTextSelected: { color: theme.colors.accentPurpleDeep, fontFamily: theme.typography.bodySemibold },
+  stepper: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  stepButton: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    backgroundColor: theme.colors.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepValue: { minWidth: 88, textAlign: 'center', fontFamily: theme.typography.display, fontSize: theme.type.xl, color: theme.colors.textPrimary, fontVariant: ['tabular-nums'] },
+
+  foldRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44 },
+  foldText: { flex: 1, gap: 2 },
+  foldSummary: { fontFamily: theme.typography.body, fontSize: theme.type.sm, color: theme.colors.textSecondary },
+  hint: { fontFamily: theme.typography.body, fontSize: theme.type.sm, lineHeight: 20, color: theme.colors.textSecondary },
+  note: { fontFamily: theme.typography.body, fontSize: theme.type.sm, lineHeight: 20, color: theme.colors.textSecondary },
 });
