@@ -23,25 +23,47 @@ const PRO_ENTITLEMENT_ID = 'pro';
 
 interface RcEntitlement {
   expires_date: string | null;
+  product_identifier?: string;
+}
+
+export interface ProStatus {
+  isPro: boolean;
+  expiresAtMs: number | null;
+  /** Active Pro from a real store purchase or Apple trial (not a promotional grant). */
+  paid: boolean;
 }
 
 /** Asks RevenueCat whether `uid` has an active "pro" entitlement right now. */
-async function fetchProStatus(uid: string): Promise<{ isPro: boolean; expiresAtMs: number | null }> {
+export async function fetchProStatus(uid: string): Promise<ProStatus> {
   const key = process.env.REVENUECAT_SECRET_KEY;
   if (!key) throw new Error('REVENUECAT_SECRET_KEY is not set');
   const res = await fetch(`https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(uid)}`, {
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
   });
   if (!res.ok) throw new Error(`RevenueCat ${res.status}: ${await res.text()}`);
-  const body = (await res.json()) as { subscriber?: { entitlements?: Record<string, RcEntitlement> } };
+  const body = (await res.json()) as {
+    subscriber?: {
+      entitlements?: Record<string, RcEntitlement>;
+      subscriptions?: Record<string, { store?: string; expires_date?: string | null }>;
+    };
+  };
   const ent = body.subscriber?.entitlements?.[PRO_ENTITLEMENT_ID];
-  if (!ent) return { isPro: false, expiresAtMs: null };
+  if (!ent) return { isPro: false, expiresAtMs: null, paid: false };
   // null expires_date = lifetime / non-expiring grant.
   const expiresAtMs = ent.expires_date ? Date.parse(ent.expires_date) : null;
-  return { isPro: expiresAtMs === null || expiresAtMs > Date.now(), expiresAtMs };
+  const isPro = expiresAtMs === null || expiresAtMs > Date.now();
+  // Paid = any store subscription still running. Not just the entitlement's
+  // product_identifier: RevenueCat puts the source with the latest expiry
+  // there, so a paying user who also has a longer free grant (campaign,
+  // invite month) would otherwise look unpaid.
+  const now = Date.now();
+  const paid = Object.values(body.subscriber?.subscriptions ?? {}).some(
+    (sub) => !!sub.store && sub.store !== 'promotional' && (!sub.expires_date || Date.parse(sub.expires_date) > now),
+  );
+  return { isPro, expiresAtMs, paid: isPro && paid };
 }
 
-async function writeProStatus(uid: string): Promise<boolean> {
+export async function writeProStatus(uid: string): Promise<boolean> {
   const { isPro, expiresAtMs } = await fetchProStatus(uid);
   await getFirestore()
     .collection('users')

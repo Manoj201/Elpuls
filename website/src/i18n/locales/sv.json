@@ -314,7 +314,7 @@
   },
   "privacy": {
     "title": "Elpuls integritetspolicy",
-    "updated": "Senast uppdaterad: 30 november 2026",
+    "updated": "Senast uppdaterad: 7 december 2026",
     "overview": {
       "heading": "Översikt",
       "p1": "Elpuls är en iPhone-app för svenska hushåll. Den visar elpriset, räknar ut vad du faktiskt betalar per kWh och föreslår när det är billigast att använda el. Elpuls byter aldrig ditt elavtal och ansluter aldrig till eller styr någon apparat. Alla råd är information som du själv väljer att följa.",
@@ -376,6 +376,16 @@
           "Pro-status, provperiod och slutdatum, och om du har fått en gratisperiod med Pro",
           "När du startar en provperiod, prenumererar eller får gratis Pro",
           "Nej"
+        ],
+        [
+          "Din inbjudningskod, och om du bjöd in en vän eller blev inbjuden: vem som bjöd in vem, när, och om ni fick gratis Pro. Den som bjöd in dig får bara veta att \"en vän\" har börjat, aldrig vem",
+          "Bara när du öppnar Bjud in en vän eller skriver in en kod",
+          "Nej"
+        ],
+        [
+          "En kod för telefonen (en hash av telefonens ID för Elpuls, utan koppling till ditt konto) när du använder en inbjudningskod, så att varje telefon bara kan använda en kod",
+          "Bara när du skriver in eller delar en inbjudningskod",
+          "Ja, för att kunna använda en kod"
         ],
         [
           "När kontot skapades och när du kom igång",
@@ -504,6 +514,10 @@
           "body": "raderas allt ovan direkt, även hos RevenueCat. Kopior i våra säkerhetskopior försvinner inom 14 dagar."
         },
         {
+          "label": "Telefonkod för inbjudningar:",
+          "body": "sparas i 12 månader, även om du raderar kontot, så att samma telefon inte kan använda flera koder. Den innehåller inget konto-ID, namn eller e-post."
+        },
+        {
           "label": "Push-token:",
           "body": "raderas när du raderar kontot eller när Apple meddelar att appen inte längre finns i telefonen."
         },
@@ -575,7 +589,7 @@
   },
   "terms": {
     "title": "Användarvillkor för Elpuls",
-    "updated": "Senast uppdaterade: 29 november 2026",
+    "updated": "Senast uppdaterade: 7 december 2026",
     "acceptance": {
       "heading": "Avtal",
       "body": "Villkoren gäller när du använder Elpuls. Genom att använda appen godkänner du dem. Om du inte godkänner dem, använd inte appen."
@@ -598,7 +612,7 @@
     },
     "subscription": {
       "heading": "Elpuls Pro",
-      "body": "Elpuls är gratis att ladda ner och använda. Elpuls Pro är en frivillig prenumeration, just nu 39 kr i månaden inklusive moms, med 14 dagars gratis provperiod för nya prenumeranter. Du köper den i App Store: Apple drar beloppet från ditt Apple-ID och Elpuls ser aldrig dina betalningsuppgifter. Prenumerationen förnyas varje månad tills du säger upp den. Säg upp senast 24 timmar innan perioden tar slut i iPhones Inställningar → ditt namn → Prenumerationer. Ibland ger vi användare gratis Pro under en begränsad tid. Den slutar av sig själv och blir aldrig en betald prenumeration om du inte själv startar en.",
+      "body": "Elpuls är gratis att ladda ner och använda. Elpuls Pro är en frivillig prenumeration, just nu 39 kr i månaden inklusive moms, med 14 dagars gratis provperiod för nya prenumeranter. Du köper den i App Store: Apple drar beloppet från ditt Apple-ID och Elpuls ser aldrig dina betalningsuppgifter. Prenumerationen förnyas varje månad tills du säger upp den. Säg upp senast 24 timmar innan perioden tar slut i iPhones Inställningar → ditt namn → Prenumerationer. Ibland ger vi användare gratis Pro under en begränsad tid. Den slutar av sig själv och blir aldrig en betald prenumeration om du inte själv startar en. Bjud in en vän: när en ny användare skriver in din kod och gör klart starten får ni båda en månad Pro gratis. Koden ska användas inom 14 dagar efter att den nya användaren skapade sitt konto, varje konto kan använda en kod, och du kan få högst 6 gratismånader per tolvmånadersperiod. Betalar du redan för Pro får du ingen gratismånad, men din vän får sin. Månaderna har inget pengavärde och kan inte bytas mot pengar. Vi kan ändra eller avsluta erbjudandet, och vi kan neka belöningar som fåtts genom fusk, till exempel egna extrakonton.",
       "eula": "På iPhone gäller också Apples standardavtal",
       "eulaLink": "Licensed Application End User License Agreement (EULA)"
     },

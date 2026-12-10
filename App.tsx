@@ -12,6 +12,7 @@ import { StatsScreen } from './src/screens/StatsScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
 import { TickerScreen } from './src/screens/TickerScreen';
 import { EvPlannerScreen } from './src/screens/EvPlannerScreen';
+import { InviteScreen } from './src/screens/InviteScreen';
 import { ApplianceRecommendationsScreen } from './src/screens/ApplianceRecommendationsScreen';
 import { ApplianceScanScreen } from './src/screens/ApplianceScanScreen';
 import { BillScanScreen } from './src/screens/BillScanScreen';
@@ -45,6 +46,7 @@ type StackScreen =
   | 'kostnadskoll'
   | 'applianceRecommendations'
   | 'evPlanner'
+  | 'invite'
   | 'applianceScan'
   | 'billScan'
   | 'notifications'
@@ -210,6 +212,14 @@ export default function App() {
     setTab('forecast');
     useUiStore.getState().clearForecastFocus();
   }, [forecastFocusPending, appState]);
+
+  // Referral push / "Bjud in en vän" buttons: open the invite screen over the current tab, so back returns there.
+  const invitePending = useUiStore((s) => s.invitePending);
+  useEffect(() => {
+    if (!invitePending || appState !== 'main') return;
+    setStackScreen('invite');
+    useUiStore.getState().clearInvite();
+  }, [invitePending, appState]);
 
   const [spaceGroteskLoaded] = useSpaceGrotesk({ SpaceGrotesk_500Medium, SpaceGrotesk_600SemiBold });
   const [interLoaded] = useInter({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold });
@@ -417,6 +427,7 @@ export default function App() {
               <ApplianceRecommendationsScreen uid={activeUid} onBack={() => setStackScreen(null)} />
             )}
             {stackScreen === 'evPlanner' && <EvPlannerScreen onBack={() => setStackScreen(null)} />}
+            {stackScreen === 'invite' && <InviteScreen onBack={() => setStackScreen(null)} />}
             {stackScreen === 'applianceScan' && (
               <ApplianceScanScreen
                 uid={activeUid}

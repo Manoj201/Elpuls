@@ -10,16 +10,18 @@ service cloud.firestore {
     // Users can only read/write their own profile, except the Pro fields:
     // those are written only by Cloud Functions (functions/src/proStatus.ts)
     // from RevenueCat's records, so nobody can switch on Pro pushes for free.
+    // referralCode likewise (functions/src/referrals.ts). referralCodes/ and
+    // referrals/ fall under default deny: server only.
     match /users/{userId} {
       function isOwner() {
         return request.auth != null && request.auth.uid == userId;
       }
       allow read, delete: if isOwner();
       allow create: if isOwner()
-        && !request.resource.data.keys().hasAny(['isProSubscriber', 'proExpiresAt', 'proCheckedAt']);
+        && !request.resource.data.keys().hasAny(['isProSubscriber', 'proExpiresAt', 'proCheckedAt', 'referralCode']);
       allow update: if isOwner()
         && !request.resource.data.diff(resource.data).affectedKeys()
-              .hasAny(['isProSubscriber', 'proExpiresAt', 'proCheckedAt']);
+              .hasAny(['isProSubscriber', 'proExpiresAt', 'proCheckedAt', 'referralCode']);
     }
 
     // Appliances registered via photo scan — self-owned like /users.

@@ -271,3 +271,39 @@ export const SMART_PUSH_COPY: Record<ServerLanguage, SmartPushCopy> = {
     }),
   },
 };
+
+/**
+ * "Bjud in en vän": to the person who shared their code, when a friend has
+ * entered it and finished setup. Never says who the friend is.
+ */
+export const REFERRAL_COPY: Record<
+  ServerLanguage,
+  (reason: 'rewarded' | 'paying' | 'cap', endDate: string) => { title: string; body: string }
+> = {
+  sv: (reason, endDate) =>
+    reason === 'rewarded'
+      ? {
+          title: 'Du har fått en månad Pro 🎁',
+          body: `En vän har börjat använda Elpuls med din kod. Tack! Pro är nu öppet för dig till ${endDate}.`,
+        }
+      : {
+          title: 'Tack för att du bjöd in en vän',
+          body:
+            reason === 'paying'
+              ? 'En vän har börjat använda Elpuls med din kod och har fått en månad Pro. Du har redan Pro, så för dig ändras inget.'
+              : 'En vän har börjat använda Elpuls med din kod och har fått en månad Pro. Du har redan fått 6 gratismånader i år, vilket är max.',
+        },
+  en: (reason, endDate) =>
+    reason === 'rewarded'
+      ? {
+          title: 'You got a month of Pro 🎁',
+          body: `A friend started using Elpuls with your code. Thank you! Pro is now open for you until ${endDate}.`,
+        }
+      : {
+          title: 'Thanks for inviting a friend',
+          body:
+            reason === 'paying'
+              ? 'A friend started using Elpuls with your code and got a month of Pro. You already have Pro, so nothing changes for you.'
+              : "A friend started using Elpuls with your code and got a month of Pro. You've already had 6 free months this year, which is the most you can get.",
+        },
+};

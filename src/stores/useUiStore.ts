@@ -38,6 +38,10 @@ interface UiState {
   forecastFocusPending: boolean;
   requestForecastFocus: () => void;
   clearForecastFocus: () => void;
+  /** Set to open the "Bjud in en vän" screen (Home card, ProEndingCard, referral push); App opens it and clears this. */
+  invitePending: boolean;
+  requestInvite: () => void;
+  clearInvite: () => void;
   /** Din plan rows added to the calendar this session (row key → true), for the ✓ on the row. Not persisted. */
   calendarAdded: Record<string, true>;
   markCalendarAdded: (key: string) => void;
@@ -53,6 +57,9 @@ export const useUiStore = create<UiState>((set) => ({
   forecastFocusPending: false,
   requestForecastFocus: () => set({ forecastFocusPending: true }),
   clearForecastFocus: () => set({ forecastFocusPending: false }),
+  invitePending: false,
+  requestInvite: () => set({ invitePending: true }),
+  clearInvite: () => set({ invitePending: false }),
   calendarAdded: {},
   markCalendarAdded: (key) => set((st) => ({ calendarAdded: { ...st.calendarAdded, [key]: true } })),
   showPaywall: (source = 'generic') => set({ isPaywallVisible: true, paywallSource: source }),

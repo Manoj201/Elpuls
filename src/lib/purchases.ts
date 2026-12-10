@@ -70,9 +70,23 @@ export async function configurePurchases(uid: string): Promise<void> {
   // where nothing can be bought. Needs all three: a development build, the dev
   // Firebase project and EXPO_PUBLIC_DEV_FORCE_PRO=1 (.env.development.local),
   // so it can never reach TestFlight or the App Store.
-  if (__DEV__ && isDevProject && process.env.EXPO_PUBLIC_DEV_FORCE_PRO === '1') {
-    console.log('DEV: Pro forced on (EXPO_PUBLIC_DEV_FORCE_PRO).');
-    useUserStore.getState().setProStatus({ isProSubscriber: true, periodType: 'NORMAL', expirationMillis: null });
+  // `=1` acts like a paying subscriber; `=promo` like free campaign Pro
+  // (promotional, ends in EXPO_PUBLIC_DEV_PRO_END_DAYS days, default 20) to
+  // test ProWelcomeCard / ProEndingCard (≤ 3 days shows the ending card).
+  const forcePro = process.env.EXPO_PUBLIC_DEV_FORCE_PRO;
+  if (__DEV__ && isDevProject && (forcePro === '1' || forcePro === 'promo')) {
+    console.log(`DEV: Pro forced on (EXPO_PUBLIC_DEV_FORCE_PRO=${forcePro}).`);
+    if (forcePro === 'promo') {
+      const days = Number(process.env.EXPO_PUBLIC_DEV_PRO_END_DAYS ?? '20');
+      useUserStore.getState().setProStatus({
+        isProSubscriber: true,
+        periodType: 'NORMAL',
+        expirationMillis: Date.now() + (Number.isFinite(days) ? days : 20) * 24 * 60 * 60 * 1000,
+        promotional: true,
+      });
+    } else {
+      useUserStore.getState().setProStatus({ isProSubscriber: true, periodType: 'NORMAL', expirationMillis: null });
+    }
     return;
   }
   const apiKey = apiKeyForPlatform();
@@ -131,6 +145,16 @@ function watchForeground(): void {
       syncProStatus(await Purchases.getCustomerInfo());
     })().catch((err) => console.log('RevenueCat foreground refresh failed:', err));
   });
+}
+
+/**
+ * Re-reads Pro from RevenueCat right away, e.g. after a referral gave this
+ * user a promotional month on the server. No-op without RevenueCat.
+ */
+export async function refreshCustomerInfo(): Promise<void> {
+  if (!configured) return;
+  await Purchases.invalidateCustomerInfoCache();
+  syncProStatus(await Purchases.getCustomerInfo());
 }
 
 /**

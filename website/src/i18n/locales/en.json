@@ -314,7 +314,7 @@
   },
   "privacy": {
     "title": "Elpuls Privacy Policy",
-    "updated": "Last updated: 30 November 2026",
+    "updated": "Last updated: 7 December 2026",
     "overview": {
       "heading": "Overview",
       "p1": "Elpuls is an iPhone app for Swedish households. It shows electricity prices, works out what you actually pay per kWh, and suggests when it's cheapest to use electricity. Elpuls never switches your electricity contract and never connects to or controls any device. All advice is information that you act on yourself.",
@@ -376,6 +376,16 @@
           "Pro status, trial and end date, and whether you received a free Pro period",
           "When you start a trial, subscribe, or get free Pro",
           "No"
+        ],
+        [
+          "Your invite code, and if you invited a friend or were invited: who invited whom, when, and whether you got free Pro. The person who invited you is only told that \"a friend\" has started, never who",
+          "Only when you open Invite a friend or enter a code",
+          "No"
+        ],
+        [
+          "A code for your phone (a hash of the phone's ID for Elpuls, not linked to your account) when you use an invite code, so each phone can only use one code",
+          "Only when you enter or share an invite code",
+          "Yes, to use a code"
         ],
         [
           "When your account was created and when you finished setup",
@@ -504,6 +514,10 @@
           "body": "everything listed above is deleted at once, including at RevenueCat. Copies in our backups disappear within 14 days."
         },
         {
+          "label": "Phone code for invites:",
+          "body": "kept for 12 months, even if you delete your account, so the same phone can't use several codes. It contains no account ID, name or email."
+        },
+        {
           "label": "Push token:",
           "body": "deleted when you delete your account, or when Apple reports that the app is no longer on your phone."
         },
@@ -575,7 +589,7 @@
   },
   "terms": {
     "title": "Elpuls Terms of Use",
-    "updated": "Last updated: 29 November 2026",
+    "updated": "Last updated: 7 December 2026",
     "acceptance": {
       "heading": "Agreement",
       "body": "These terms apply when you use Elpuls. By using the app you accept them. If you don't, please don't use the app."
@@ -598,7 +612,7 @@
     },
     "subscription": {
       "heading": "Elpuls Pro",
-      "body": "Elpuls is free to download and use. Elpuls Pro is an optional subscription, currently 39 kr per month including VAT, with a 14-day free trial for new subscribers. You buy it through the App Store: Apple charges your Apple ID and Elpuls never sees your payment details. The subscription renews every month until you cancel. Cancel at least 24 hours before the period ends in iPhone Settings → your name → Subscriptions. Sometimes we give users free Pro for a limited period: it ends by itself, and never turns into a paid subscription unless you start one yourself.",
+      "body": "Elpuls is free to download and use. Elpuls Pro is an optional subscription, currently 39 kr per month including VAT, with a 14-day free trial for new subscribers. You buy it through the App Store: Apple charges your Apple ID and Elpuls never sees your payment details. The subscription renews every month until you cancel. Cancel at least 24 hours before the period ends in iPhone Settings → your name → Subscriptions. Sometimes we give users free Pro for a limited period: it ends by itself, and never turns into a paid subscription unless you start one yourself. Invite a friend: when a new user enters your code and finishes getting started, you both get a month of Pro for free. The code must be used within 14 days of the new user creating their account, each account can use one code, and you can get at most 6 free months per 12-month period. If you already pay for Pro you don't get a free month, but your friend still gets theirs. The months have no cash value and can't be exchanged for money. We may change or end the offer, and may refuse rewards gained by cheating, for example with extra accounts of your own.",
       "eula": "On iPhone, Apple's standard",
       "eulaLink": "Licensed Application End User License Agreement (EULA) also applies"
     },

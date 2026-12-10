@@ -100,8 +100,12 @@ interface UserState {
   setupDismissedAt: number | null;
   /** When the Home "Så fungerar Elpuls" card was closed or the guide opened (epoch ms). Per phone. */
   guideCardHiddenAt: number | null;
+  /** Home's "Bjud in en vän" card closed (per phone). The invite page stays in Settings. */
+  inviteCardHiddenAt: number | null;
   /** Stockholm date (YYYY-MM-DD) the "free Pro ends soon" card was closed; it comes back the next day. Per phone. */
   proEndingDismissedOn: string | null;
+  /** Pro end date (epoch ms) whose "Du har Pro gratis" message was closed; a new end date shows it again. Per phone. */
+  proWelcomeSeenFor: number | null;
   /** True once the persisted profile has been read back from AsyncStorage on app start. Not persisted itself. */
   hasHydrated: boolean;
   setUid: (uid: string | null) => void;
@@ -134,7 +138,9 @@ interface UserState {
   /** Shows the Home setup checklist again (from the guide). */
   restoreSetup: () => void;
   hideGuideCard: () => void;
+  hideInviteCard: () => void;
   dismissProEnding: (dateKey: string) => void;
+  markProWelcomeSeen: (endMs: number) => void;
 }
 
 export type BillDetails = Pick<
@@ -244,7 +250,9 @@ export const useUserStore = create<UserState>()(
   proOfferSeenAt: null,
   setupDismissedAt: null,
   guideCardHiddenAt: null,
+  inviteCardHiddenAt: null,
   proEndingDismissedOn: null,
+  proWelcomeSeenFor: null,
   hasHydrated: false,
   setUid: (uid) => set({ uid }),
   setOnboardingInfo: (info) => set((state) => ({ ...info, onboardedAt: state.onboardedAt ?? Date.now() })),
@@ -277,7 +285,9 @@ export const useUserStore = create<UserState>()(
   dismissSetup: () => set({ setupDismissedAt: Date.now() }),
   restoreSetup: () => set({ setupDismissedAt: null }),
   hideGuideCard: () => set((state) => ({ guideCardHiddenAt: state.guideCardHiddenAt ?? Date.now() })),
+  hideInviteCard: () => set((state) => ({ inviteCardHiddenAt: state.inviteCardHiddenAt ?? Date.now() })),
   dismissProEnding: (dateKey) => set({ proEndingDismissedOn: dateKey }),
+  markProWelcomeSeen: (endMs) => set({ proWelcomeSeenFor: endMs }),
     }),
     {
       name: 'elpuls-user-profile',
@@ -295,7 +305,9 @@ export const useUserStore = create<UserState>()(
         proOfferSeenAt: state.proOfferSeenAt,
         setupDismissedAt: state.setupDismissedAt,
         guideCardHiddenAt: state.guideCardHiddenAt,
+        inviteCardHiddenAt: state.inviteCardHiddenAt,
         proEndingDismissedOn: state.proEndingDismissedOn,
+        proWelcomeSeenFor: state.proWelcomeSeenFor,
         notificationPrefs: state.notificationPrefs,
         chartView: state.chartView,
         priceView: state.priceView,

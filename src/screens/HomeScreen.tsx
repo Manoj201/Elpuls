@@ -16,6 +16,7 @@ import {
   IconSparkles,
   IconSun,
   IconWind,
+  IconGift,
   IconHelpCircle,
   IconX,
   IconCalendarEvent,
@@ -69,6 +70,7 @@ import { SetupChecklist, type SetupStep } from '../components/SetupChecklist';
 import { SolarBonusCard } from '../components/SolarBonusCard';
 import { TrialBanner } from '../components/TrialBanner';
 import { ProEndingCard } from '../components/ProEndingCard';
+import { ProWelcomeCard } from '../components/ProWelcomeCard';
 
 /** Big hero number: whole öre from 10 up ("109"), one decimal below ("8,4"), Swedish comma. */
 function formatHeroOre(ore: number, language: SupportedLanguage): string {
@@ -94,6 +96,9 @@ interface HomeScreenProps {
   onOpenNotifications: () => void;
   onOpenGuide: () => void;
 }
+
+/** "Nytt" on the invite card until the feature has been out a while. */
+const NEW_TAG_UNTIL_MS = Date.parse('2027-02-01T00:00:00+01:00');
 
 export function HomeScreen({
   uid,
@@ -122,6 +127,9 @@ export function HomeScreen({
   const dismissSetup = useUserStore((s) => s.dismissSetup);
   const guideCardHiddenAt = useUserStore((s) => s.guideCardHiddenAt);
   const hideGuideCard = useUserStore((s) => s.hideGuideCard);
+  const inviteCardHiddenAt = useUserStore((s) => s.inviteCardHiddenAt);
+  const hideInviteCard = useUserStore((s) => s.hideInviteCard);
+  const requestInvite = useUiStore((s) => s.requestInvite);
   const hasEv = useUserStore((s) => s.hasEv);
   const hasSolar = useUserStore((s) => s.hasSolar);
   const heatingType = useUserStore((s) => s.heatingType);
@@ -511,6 +519,8 @@ export function HomeScreen({
       )}
 
       <TrialBanner />
+      {/* Free Pro (campaign / invite month): say so at the top, once per end date. */}
+      <ProWelcomeCard />
 
       {hourlyPrices.length === 0 ? (
         <Card style={styles.sectionCard}>
@@ -709,6 +719,40 @@ export function HomeScreen({
             {t('savings.sectionTitle')}
           </Text>
           <SavingsCard savings={savings} household={savingsHousehold} language={language} now={now} />
+
+          {/* "Bjud in en vän" (new in 1.0.11). Placed right after "Möjlig besparing":
+              the user has just seen what Elpuls saves them, the natural moment to
+              share, and it never pushes the price or chart down (content-priority).
+              Tinted brand-purple card with a real button so it reads as an offer,
+              not as another info row (visual-hierarchy). The card itself isn't a
+              button, so the button and the 44 pt close X are separate VoiceOver
+              stops (no nested buttons). */}
+          {inviteCardHiddenAt === null && (
+            <View style={styles.inviteCard}>
+              <View style={styles.inviteHeader}>
+                <View style={styles.inviteIcon}>
+                  <IconGift size={26} color={theme.colors.accentPurpleDeep} />
+                </View>
+                <View style={styles.guideText}>
+                  <View style={styles.inviteTitleRow}>
+                    <Text style={styles.inviteTitle} accessibilityRole="header">
+                      {t('referral.homeTitle')}
+                    </Text>
+                    {now.getTime() < NEW_TAG_UNTIL_MS && (
+                      <View style={styles.newTag}>
+                        <Text style={styles.newTagText}>{t('referral.newTag')}</Text>
+                      </View>
+                    )}
+                  </View>
+                  <Text style={styles.inviteBody}>{t('referral.homeText')}</Text>
+                </View>
+                <Pressable onPress={hideInviteCard} style={styles.inviteClose} accessibilityRole="button" accessibilityLabel={t('referral.homeClose')}>
+                  <IconX size={18} color={theme.colors.textSecondary} />
+                </Pressable>
+              </View>
+              <PrimaryButton size="compact" label={t('referral.homeLink')} onPress={requestInvite} />
+            </View>
+          )}
 
           {isProSubscriber ? (
             <>
@@ -944,6 +988,30 @@ const styles = StyleSheet.create({
   guideTitle: { fontFamily: theme.typography.bodyMedium, fontSize: theme.type.md, color: theme.colors.textPrimary },
   guideBody: { fontFamily: theme.typography.body, fontSize: theme.type.sm, lineHeight: 20, color: theme.colors.textSecondary, marginTop: 2 },
   guideClose: { alignSelf: 'flex-start', padding: 2 },
+  inviteCard: {
+    marginTop: 16,
+    gap: 14,
+    padding: 16,
+    borderRadius: theme.radius.lg,
+    borderWidth: 1,
+    borderColor: theme.colors.accentPurple,
+    backgroundColor: theme.colors.accentPurpleSoft,
+  },
+  inviteHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  inviteIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: theme.colors.surfaceElevated,
+  },
+  inviteTitle: { fontFamily: theme.typography.display, fontSize: theme.type.lg, color: theme.colors.textPrimary },
+  inviteBody: { fontFamily: theme.typography.body, fontSize: theme.type.md, lineHeight: 22, color: theme.colors.textPrimary, marginTop: 4 },
+  inviteClose: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginTop: -10, marginRight: -10 },
+  inviteTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
+  newTag: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: theme.radius.pill, backgroundColor: theme.colors.inkButton },
+  newTagText: { fontFamily: theme.typography.bodySemibold, fontSize: theme.type.xs, color: theme.colors.onInkButton },
   zonePicker: { marginBottom: 16 },
   zonePickerHint: { fontFamily: theme.typography.body, fontSize: theme.type.sm, color: theme.colors.textSecondary, marginBottom: 8 },
   zoneRow: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },

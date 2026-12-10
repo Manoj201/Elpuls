@@ -1,9 +1,10 @@
 import { onCall, HttpsError } from 'firebase-functions/v2/https';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
-import { getFirestore } from 'firebase-admin/firestore';
+import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { getAuth, type UserRecord } from 'firebase-admin/auth';
 import * as logger from 'firebase-functions/logger';
 import { isProUser } from './proStatus';
+import { cleanupReferralDevices } from './referrals';
 
 /**
  * Deletes everything Elpuls keeps about one uid: the Firestore profile and
@@ -20,6 +21,9 @@ export async function deleteUserData(uid: string): Promise<void> {
 
   const applianceDocs = await db.collection('users').doc(uid).collection('appliances').listDocuments();
   const pendingNotificationDocs = await db.collection('pendingApplianceNotifications').where('uid', '==', uid).get();
+  // Referral codes and who-invited-whom, both as the friend and as the sharer.
+  const referralCodeDocs = await db.collection('referralCodes').where('uid', '==', uid).get();
+  const referralsAsSharer = await db.collection('referrals').where('referrerUid', '==', uid).get();
 
   const batch = db.batch();
   batch.delete(db.collection('users').doc(uid));
@@ -27,6 +31,18 @@ export async function deleteUserData(uid: string): Promise<void> {
   batch.delete(db.collection('scanUsage').doc(uid));
   for (const ref of applianceDocs) batch.delete(ref);
   for (const doc of pendingNotificationDocs.docs) batch.delete(doc.ref);
+  for (const doc of referralCodeDocs.docs) batch.delete(doc.ref);
+  // As the sharer: remove who shared, but keep the friend's doc. It is the
+  // friend's "already used a code" marker; deleting it would let them redeem
+  // another code (one code per account, referrals.ts).
+  for (const doc of referralsAsSharer.docs) {
+    batch.update(doc.ref, { referrerUid: FieldValue.delete(), code: FieldValue.delete(), referrerDeleted: true });
+  }
+  batch.delete(db.collection('referrals').doc(uid));
+  batch.delete(db.collection('referralStats').doc(uid));
+  batch.delete(db.collection('referralAttempts').doc(uid));
+  // referralDevices (phone hashes, no uid) stay 12 months on purpose: deleting
+  // the account must not reset the one-code-per-phone rule (referrals.ts).
   await batch.commit();
 
   const key = process.env.REVENUECAT_SECRET_KEY;
@@ -118,5 +134,11 @@ export const cleanupInactiveAccounts = onSchedule(
       }
     } while (pageToken);
     logger.info(`Retention: checked ${checked} accounts, deleted ${deleted}.`);
+    try {
+      const forgotten = await cleanupReferralDevices(db);
+      if (forgotten) logger.info(`Retention: forgot ${forgotten} referral phone hash(es) older than 12 months.`);
+    } catch (err) {
+      logger.error('Retention: referral phone cleanup failed', err);
+    }
   },
 );

@@ -15,3 +15,4 @@ export { deleteMyAccount, cleanupInactiveAccounts } from './deleteAccount';
 export { refreshProStatus, revenueCatWebhook } from './proStatus';
 export { dedupePushTokens } from './dedupePushTokens';
 export { sendWeeklySummaries } from './weeklySummary';
+export { getReferralCode, redeemReferral } from './referrals';

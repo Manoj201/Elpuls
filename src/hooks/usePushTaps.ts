@@ -16,6 +16,7 @@ function handle(response: Notifications.NotificationResponse | null | undefined)
   const kind = (response.notification.request.content.data as Record<string, unknown> | undefined)?.kind;
   if (typeof kind === 'string' && PLAN_KINDS.has(kind)) useUiStore.getState().requestPlanFocus();
   else if (kind === 'weekly') useUiStore.getState().requestForecastFocus();
+  else if (kind === 'referral') useUiStore.getState().requestInvite();
 }
 
 /**

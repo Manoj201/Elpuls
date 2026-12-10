@@ -9,6 +9,7 @@ import { useUserStore } from '../stores/useUserStore';
 import { monthLogged, useSavingsLog } from '../stores/useSavingsLog';
 import { Card } from './Card';
 import { PrimaryButton } from './PrimaryButton';
+import { SecondaryButton } from './SecondaryButton';
 import { theme } from '../theme';
 
 /** Shown in the last days of a free Pro period (campaign / promotional entitlement). */
@@ -38,6 +39,7 @@ export function ProEndingCard() {
   const dismissedOn = useUserStore((s) => s.proEndingDismissedOn);
   const dismiss = useUserStore((s) => s.dismissProEnding);
   const showPaywall = useUiStore((s) => s.showPaywall);
+  const requestInvite = useUiStore((s) => s.requestInvite);
   const logEntries = useSavingsLog((s) => s.entries);
 
   if (!isPromo || endMs === null) return null;
@@ -51,7 +53,7 @@ export function ProEndingCard() {
       : endKey === addDaysKey(todayKey, 1)
         ? t('proEnding.tomorrow')
         : t('proEnding.onDay', {
-            day: new Date(endMs).toLocaleDateString(LOCALE[language], { weekday: 'long', day: 'numeric', month: 'long' }),
+            day: new Date(endMs).toLocaleDateString(LOCALE[language] ?? 'sv-SE', { weekday: 'long', day: 'numeric', month: 'long' }),
           });
   const logged = monthLogged(logEntries, now);
 
@@ -80,10 +82,13 @@ export function ProEndingCard() {
         ))}
       </View>
       {logged.count > 0 && (
-        <Text style={styles.saved}>{t('proEnding.saved', { count: logged.count, amount: Math.round(logged.kr).toLocaleString(LOCALE[language]) })}</Text>
+        <Text style={styles.saved}>{t('proEnding.saved', { count: logged.count, amount: Math.round(logged.kr).toLocaleString(LOCALE[language] ?? 'sv-SE') })}</Text>
       )}
       <Text style={styles.note}>{t('proEnding.note')}</Text>
       <PrimaryButton label={t('proEnding.cta')} onPress={() => showPaywall('trial')} size="compact" />
+      {/* Second way to keep Pro: a friend joins with your code, you both get a month. */}
+      <Text style={styles.inviteLine}>{t('referral.proEndingLine')}</Text>
+      <SecondaryButton label={t('referral.proEndingButton')} onPress={requestInvite} size="compact" />
       <Pressable onPress={() => dismiss(todayKey)} style={styles.later} accessibilityRole="button" hitSlop={4}>
         <Text style={styles.laterText}>{t('proEnding.later')}</Text>
       </Pressable>
@@ -101,6 +106,7 @@ const styles = StyleSheet.create({
   rowText: { flex: 1, fontFamily: theme.typography.bodyMedium, fontSize: theme.type.md, lineHeight: 22, color: theme.colors.textPrimary },
   saved: { fontFamily: theme.typography.bodyMedium, fontSize: theme.type.md, lineHeight: 22, color: theme.colors.positiveTealDeep },
   note: { fontFamily: theme.typography.body, fontSize: theme.type.sm, lineHeight: 20, color: theme.colors.textSecondary },
+  inviteLine: { fontFamily: theme.typography.body, fontSize: theme.type.md, lineHeight: 22, color: theme.colors.textSecondary, marginTop: 4 },
   later: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   laterText: { fontFamily: theme.typography.bodyMedium, fontSize: theme.type.md, color: theme.colors.textSecondary },
 });

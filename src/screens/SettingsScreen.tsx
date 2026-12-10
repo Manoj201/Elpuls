@@ -15,6 +15,7 @@ import {
   IconFileText,
   IconFlame,
   IconFlask,
+  IconGift,
   IconHelpCircle,
   IconLanguage,
   IconMail,
@@ -50,6 +51,7 @@ import { OptionCard } from '../components/OptionCard';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { SecondaryButton } from '../components/SecondaryButton';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
+import { InvitePanel } from '../components/InvitePanel';
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 const PRIVACY_URL = 'https://elpuls.ravenbees.com/privacy';
@@ -255,6 +257,7 @@ export function SettingsScreen({
   // Settings is a short list of summary rows; a row opens its own page.
   const [page, setPage] = useState<SettingsPage | null>(null);
 
+
   const hasGridFee = user.gridFeeVariableSekPerKwh !== null;
   const hasMarkup = user.retailerMarkupSekPerKwh !== null;
 
@@ -420,6 +423,8 @@ export function SettingsScreen({
           )}
 
           {page === 'language' && <LanguageSwitcher />}
+
+          {page === 'invite' && <InvitePanel />}
         </ScrollView>
         {toastView}
       </View>
@@ -602,6 +607,10 @@ export function SettingsScreen({
         <IconChevronRight size={20} color={theme.colors.textSecondary} />
       </Pressable>
 
+      <Card style={styles.listCard}>
+        <NavRow icon={IconGift} label={t('referral.navTitle')} value={t('referral.navValue')} onPress={() => setPage('invite')} />
+      </Card>
+
       <GroupHeader title={t('settings.groupHome')} />
       <Card style={styles.listCard}>
         <NavRow icon={IconMapPin} label={t('settings.zoneTitle')} value={zoneValue} onPress={() => setPage('zone')} />
@@ -719,7 +728,7 @@ export function SettingsScreen({
   );
 }
 
-type SettingsPage = 'zone' | 'heating' | 'appliances' | 'language';
+type SettingsPage = 'zone' | 'heating' | 'appliances' | 'language' | 'invite';
 
 /** A settings row that opens a page (or a link): label, current value, chevron. 52 pt tall. */
 function NavRow({

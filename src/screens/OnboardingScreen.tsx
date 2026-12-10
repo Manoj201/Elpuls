@@ -15,6 +15,7 @@ import { LabeledInput } from '../components/LabeledInput';
 import { InfoRow } from '../components/InfoRow';
 import { IconReceipt } from '@tabler/icons-react-native';
 import { BillScanScreen } from './BillScanScreen';
+import { normalizeCode, redeemReferralCode, showRedeemResult, type RedeemError } from '../lib/referral';
 
 interface OnboardingScreenProps {
   uid: string;
@@ -23,7 +24,9 @@ interface OnboardingScreenProps {
 
 const HEATING_VALUES: NonNullable<HeatingType>[] = ['heat_pump', 'district', 'electric', 'other'];
 
-const STEP_COUNT = 6;
+const STEP_COUNT = 7;
+/** Last step: optional invite code ("Bjud in en vän"), its own screen so it isn't mixed up with the bill. */
+const INVITE_STEP = 6;
 
 /** Accepts Swedish decimal commas ("24,5") as well as dots. */
 function parsePositiveFloat(value: string): number | null {
@@ -32,7 +35,7 @@ function parsePositiveFloat(value: string): number | null {
 }
 
 export function OnboardingScreen({ uid, onDone }: OnboardingScreenProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const config = useCountryStore((s) => s.config);
   const setActiveZone = useCountryStore((s) => s.setZone);
   const setOnboardingInfo = useUserStore((s) => s.setOnboardingInfo);
@@ -51,6 +54,12 @@ export function OnboardingScreen({ uid, onDone }: OnboardingScreenProps) {
   const [gridFeeVariableInput, setGridFeeVariableInput] = useState('');
   const [saving, setSaving] = useState(false);
   const [billScanOpen, setBillScanOpen] = useState(false);
+  // Optional invite code ("Bjud in en vän") on the last step.
+  const [inviteCode, setInviteCode] = useState('');
+  const [inviteError, setInviteError] = useState<RedeemError | null>(null);
+  // The profile is saved before the code is checked; a wrong code keeps the
+  // user on the step, and trying again doesn't save the profile twice.
+  const [profileSaved, setProfileSaved] = useState(false);
 
   const canContinue =
     (step === 0 && ageConfirmed) ||
@@ -58,7 +67,8 @@ export function OnboardingScreen({ uid, onDone }: OnboardingScreenProps) {
     (step === 2 && heatingType !== null) ||
     (step === 3 && hasSolar !== null) ||
     (step === 4 && hasEv !== null) ||
-    step === 5; // grid fee is optional/skippable
+    step === 5 || // grid fee is optional/skippable
+    step === INVITE_STEP; // invite code is optional
 
   function handlePostcodeChange(value: string) {
     setPostcodeInput(value);
@@ -73,12 +83,38 @@ export function OnboardingScreen({ uid, onDone }: OnboardingScreenProps) {
   }
 
   async function handleContinue() {
+    // The code field's return key also lands here; ignore it while a save or
+    // redeem is already running (the button is disabled then, the key isn't).
+    if (saving) return;
     if (step < STEP_COUNT - 1) {
       setStep(step + 1);
       return;
     }
 
+    const hasCode = inviteCode.trim().length > 0;
+    if (hasCode && normalizeCode(inviteCode) === null) {
+      setInviteError('invalid-code');
+      return;
+    }
+
     setSaving(true);
+    if (!profileSaved && !(await saveProfile())) return;
+    // The profile must exist before the server accepts a code.
+    if (hasCode) {
+      const result = await redeemReferralCode(inviteCode);
+      if (!result.ok && result.error !== 'unavailable') {
+        // Fixable here (wrong code etc.): say why under the field and stay.
+        setInviteError(result.error);
+        setSaving(false);
+        return;
+      }
+      // Success, or Elpuls unreachable (they can try again in Settings).
+      showRedeemResult(t, i18n.language === 'en' ? 'en-GB' : 'sv-SE', result);
+    }
+    onDone();
+  }
+
+  async function saveProfile(): Promise<boolean> {
     const gridFeeFixedSekPerMonth = inputToFee(gridFeeFixedInput, gridFixedPer);
     const gridFeeVariableOre = parsePositiveFloat(gridFeeVariableInput);
     const info = {
@@ -101,11 +137,12 @@ export function OnboardingScreen({ uid, onDone }: OnboardingScreenProps) {
       console.error('Onboarding save failed:', err);
       setSaving(false);
       Alert.alert(t('common.saveErrorTitle'), err instanceof Error ? err.message : String(err));
-      return;
+      return false;
     }
     setOnboardingInfo(info);
     setActiveZone(info.zone);
-    onDone();
+    setProfileSaved(true);
+    return true;
   }
 
   // The bill scan saves the fees itself. Copy the saved grid fees back
@@ -232,17 +269,57 @@ export function OnboardingScreen({ uid, onDone }: OnboardingScreenProps) {
           </Pressable>
         </Step>
       )}
+      {step === INVITE_STEP && (
+        <Step title={t('referral.stepTitle')} subtitle={t('referral.stepSubtitle')}>
+          <LabeledInput
+            label={t('referral.codeLabel')}
+            helper={t('referral.onboardingHelper')}
+            placeholder={t('referral.codePlaceholder')}
+            value={inviteCode}
+            onChangeText={(v) => {
+              setInviteCode(v);
+              setInviteError(null);
+            }}
+            warning={inviteError ? t(`referral.error.${inviteError}`) : undefined}
+            autoCapitalize="characters"
+            autoCorrect={false}
+            maxLength={9}
+            returnKeyType="done"
+            onSubmitEditing={handleContinue}
+          />
+          {inviteError && profileSaved && (
+            <Pressable onPress={onDone} style={styles.skipButton} hitSlop={8} accessibilityRole="button">
+              <Text style={styles.skipText}>{t('referral.continueWithout')}</Text>
+            </Pressable>
+          )}
+        </Step>
+      )}
       </ScrollView>
 
       <View style={styles.footer}>
         {step > 0 && (
           <View style={styles.backButton}>
-            <SecondaryButton label={t('common.back')} onPress={() => setStep(step - 1)} disabled={saving} />
+            <SecondaryButton
+              label={t('common.back')}
+              onPress={() => {
+                // Going back may change zone, heating, fees…: save again on the last step.
+                setProfileSaved(false);
+                setInviteError(null);
+                setStep(step - 1);
+              }}
+              disabled={saving}
+            />
           </View>
         )}
         <View style={styles.nextButton}>
           <PrimaryButton
-            label={step < STEP_COUNT - 1 ? t('common.continue') : t('common.finish')}
+            label={
+              step < STEP_COUNT - 1
+                ? t('common.continue')
+                : inviteCode.trim().length > 0
+                  ? t('referral.finishWithCode')
+                  : t('common.finish')
+            }
             onPress={handleContinue}
             disabled={!canContinue}
             loading={saving}
