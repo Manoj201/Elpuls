@@ -825,6 +825,93 @@
   color: var(--teal);
 }
 
+/* ===== Reviews ===== */
+
+.reviewGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.reviewCard {
+  background: var(--surface);
+  border: 1px solid var(--border-muted);
+  border-radius: 20px;
+  padding: 28px 26px;
+}
+
+.reviewCard figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.reviewStars {
+  display: flex;
+  gap: 4px;
+  color: #fbbf24;
+}
+
+.reviewCard h3 {
+  font-size: 18px;
+}
+
+.reviewCard blockquote {
+  margin: 0;
+  flex: 1;
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.reviewCard figcaption {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.reviewNote {
+  margin-top: 20px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.yearlyOffer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: -4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(45, 212, 191, 0.1);
+  border: 1px solid rgba(45, 212, 191, 0.45);
+}
+
+.yearlySave {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #0a0a1c;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.yearlyText {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.yearlyText strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
 /* ===== Pricing ===== */
 
 .priceGrid {
@@ -1077,6 +1164,10 @@
 }
 
 @media (max-width: 640px) {
+  .reviewGrid {
+    grid-template-columns: 1fr;
+  }
+
   .section {
     padding: 72px 0;
   }

@@ -14,7 +14,7 @@ export function screenshotLang(language: string): 'sv' | 'en' {
 export function HeroPhoneSlider({ alt = '' }: { alt?: string }) {
   const { i18n } = useTranslation();
   const lang = screenshotLang(i18n.language);
-  const SLIDES = SLIDE_NAMES.map((name) => `/screenshots/${lang}/${name}.png`);
+  const SLIDES = SLIDE_NAMES.map((name) => `/screenshots/${lang}/${name}.webp`);
   return (
     <div className={frame.wrap}>
       <div className={frame.frame} role="img" aria-label={alt}>

@@ -111,7 +111,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <header className={`${styles.header} ${scrolled || menuOpen ? styles.headerScrolled : ''}`}>
         <div className={styles.bar}>
           <Link to="/" className={styles.logo} aria-label="Elpuls">
-            <img src="/icon.png" alt="" className={styles.logoIcon} width={32} height={32} />
+            <img src="/icon-128.webp" alt="" className={styles.logoIcon} width={32} height={32} />
             <span>Elpuls</span>
           </Link>
 

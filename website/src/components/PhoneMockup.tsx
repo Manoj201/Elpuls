@@ -19,7 +19,7 @@ export function PhoneMockup({
       <div className={styles.frame}>
         <div className={styles.notch} />
         {src ? (
-          <img src={src} alt={label} className={styles.screenshot} loading="lazy" decoding="async" />
+          <img src={src} alt={label} className={styles.screenshot} loading="eager" decoding="async" width={461} height={1000} />
         ) : (
           <div className={styles.screen}>{children}</div>
         )}

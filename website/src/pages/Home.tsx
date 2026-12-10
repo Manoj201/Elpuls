@@ -14,6 +14,7 @@ type Part = { label: string; value: number };
 type ShowItem = { key: string; tier: "free" | "pro"; ai?: boolean; title: string; body: string; bullets: string[] };
 type Notif = { time: string; title: string; body: string };
 type Faq = { q: string; a: string };
+type Review = { title: string; text: string; name: string; date: string };
 
 export function AppStoreButton({ label, large = false }: { label: string; large?: boolean }) {
   return (
@@ -79,7 +80,7 @@ function Hero() {
             </div>
             <div className={`${styles.floatCard} ${styles.floatNotif}`}>
               <span className={styles.notifIcon}>
-                <img src="/icon.png" alt="" />
+                <img src="/icon-128.webp" alt="" width={64} height={64} decoding="async" />
               </span>
               <span>
                 <strong>{t("hero.floatNotifTitle")}</strong>
@@ -233,7 +234,7 @@ function Showcase() {
             <div key={item.key} className={`${styles.showRow} ${i % 2 ? styles.showRowFlip : ""}`}>
               <Reveal className={styles.showPhone} delay={80}>
                 <div className={styles.phoneGlow} aria-hidden="true" />
-                <PhoneMockup label={item.title} src={`/screenshots/${lang}/${item.key}.png`} hideLabel />
+                <PhoneMockup label={item.title} src={`/screenshots/${lang}/${item.key}.webp`} hideLabel />
               </Reveal>
               <Reveal className={styles.showText} delay={180}>
                 <div className={styles.chips}>
@@ -299,7 +300,7 @@ function Notifications() {
             <Reveal key={n.title} delay={i * 260} className={styles.notifReveal}>
               <div className={styles.notif}>
                 <span className={styles.notifIcon}>
-                  <img src="/icon.png" alt="" />
+                  <img src="/icon-128.webp" alt="" width={64} height={64} decoding="async" />
                 </span>
                 <div className={styles.notifBody}>
                   <div className={styles.notifHead}>
@@ -346,6 +347,43 @@ function Trust() {
   );
 }
 
+/* ---------- Reviews ---------- */
+
+/** Real App Store reviews (5 stars). Swedish page shows our translation, marked as such. */
+function Reviews() {
+  const { t } = useTranslation();
+  const items = t("reviews.items", { returnObjects: true }) as Review[];
+  return (
+    <section className={styles.section} id="reviews">
+      <div className="container">
+        <Reveal>
+          <h2 className={styles.h2}>{t("reviews.heading")}</h2>
+          <p className={styles.subtitle}>{t("reviews.subtitle")}</p>
+        </Reveal>
+        <div className={styles.reviewGrid}>
+          {items.map((r, i) => (
+            <Reveal key={r.name} delay={i * 100} className={styles.reviewCard}>
+              <figure>
+                <div className={styles.reviewStars} role="img" aria-label={t("reviews.starsLabel")}>
+                  {[0, 1, 2, 3, 4].map((n) => (
+                    <Icon key={n} name="star" size={18} filled />
+                  ))}
+                </div>
+                <h3>{r.title}</h3>
+                <blockquote>{r.text}</blockquote>
+                <figcaption>
+                  {r.name} · {r.date}
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+        <p className={styles.reviewNote}>{t("reviews.note")}</p>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- Pricing ---------- */
 
 function Pricing() {
@@ -384,6 +422,13 @@ function Pricing() {
             <h3 className={styles.planName}>{t("pricing.proName")}</h3>
             <div className={styles.planPrice}>
               {t("pricing.proPrice")} <small>{t("pricing.proUnit")}</small>
+            </div>
+            {/* Yearly plan as a highlighted offer: price, per-month equivalent and the saving. */}
+            <div className={styles.yearlyOffer}>
+              <span className={styles.yearlySave}>{t("pricing.yearlySave")}</span>
+              <span className={styles.yearlyText}>
+                <strong>{t("pricing.yearlyPrice")}</strong> {t("pricing.yearlyPerMonth")}
+              </span>
             </div>
             <ul className={styles.checkList}>
               {proList.map((f) => (
@@ -469,6 +514,7 @@ export function Home() {
       <Showcase />
       <Notifications />
       <Trust />
+      <Reviews />
       <Pricing />
       <FaqSection />
       <FinalCta />

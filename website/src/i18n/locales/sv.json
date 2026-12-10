@@ -136,7 +136,7 @@
         "bullets": [
           "7 dagar framåt",
           "Visar hur ofta prognosen haft rätt",
-          "Kommande månader jämfört med nu"
+          "Samma tid tidigare år, för jämförelse"
         ]
       },
       {
@@ -231,6 +231,26 @@
       }
     ]
   },
+  "reviews": {
+    "heading": "Vad användarna säger",
+    "subtitle": "Omdömen från App Store.",
+    "starsLabel": "5 av 5 stjärnor",
+    "note": "Riktiga omdömen från svenska App Store, skrivna på engelska. Här översatta av oss.",
+    "items": [
+      {
+        "title": "Precis i tid!",
+        "text": "Jag har använt appen i snart två veckor, och den gör precis det den lovar. Den håller mig uppdaterad och skickar bra påminnelser om elpriset, särskilt nu på vintern när elräkningen verkligen kan skena. En enkel och användbar app som hjälper dig att ligga steget före och ha koll på elkostnaden. Rekommenderas verkligen!",
+        "name": "pramodgns",
+        "date": "7 dec 2026"
+      },
+      {
+        "title": "Toppen",
+        "text": "Appen fungerar klockrent. Jag behöver inte titta på diagram för att veta när jag ska starta mina apparater. Appen går igenom priserna och föreslår när jag ska köra vad. Grymt!",
+        "name": "Liksamna",
+        "date": "3 dec 2026"
+      }
+    ]
+  },
   "pricing": {
     "heading": "Gratis att börja. Pro när du vill spara mer.",
     "subtitle": "Alla får sitt riktiga elpris gratis. Pro planerar dagen åt dig.",
@@ -251,20 +271,24 @@
     "proPrice": "39 kr",
     "proUnit": "/ månad",
     "proBadge": "14 dagar gratis",
-    "proTrial": "14 dagar gratis, sedan 39 kr i månaden inkl. moms. Förnyas automatiskt tills du avslutar i App Store.",
+    "yearlySave": "Spara 36 %",
+    "yearlyPrice": "299 kr / år",
+    "yearlyPerMonth": "med årsabonnemang, ca 25 kr i månaden",
+    
+    "proTrial": "14 dagar gratis, sedan 39 kr i månaden eller 299 kr per år inkl. moms. Förnyas automatiskt tills du avslutar i App Store.",
     "cta": "Ladda ner gratis"
   },
   "pro": {
     "heading": "Elpuls Pro",
     "intro": "För hushåll som vill spara aktivt, inte bara kasta ett öga på en siffra.",
     "priceUnit": "/ månad",
-    "priceTrial": "14 dagar gratis, sedan 39 kr i månaden inkl. moms. Avsluta när du vill.",
+    "priceTrial": "14 dagar gratis, sedan 39 kr i månaden eller 299 kr per år inkl. moms. Avsluta när du vill.",
     "screenshotLabel": "Din plan",
     "list": [
       "Din plan: varje dag de bästa tiderna för dina apparater och för uppvärmning",
       "Smarta notiser, och varje kväll kl 19 en plan för natten",
       "Kommande dagar: priset 7 dagar framåt, med ett troligt spann (AI)",
-      "Kommande månader: hur priset brukar ändras",
+      "Samma tid tidigare år: vad elen kostade förra vintern",
       "AI-prisförklaring, varje dag",
       "Tips om värme, väder och solel, plus kostnadsspecifikation, avtalskoll och jämförelse av elområden"
     ]
@@ -294,7 +318,7 @@
       },
       {
         "q": "Vad kostar Elpuls?",
-        "a": "Appen är gratis. Elpuls Pro kostar 39 kr i månaden inkl. moms efter 14 dagars gratis provperiod. Prenumerationen förnyas automatiskt varje månad, och du avslutar när du vill i App Store."
+        "a": "Appen är gratis. Elpuls Pro kostar 39 kr i månaden eller 299 kr per år inkl. moms, efter 14 dagars gratis provperiod. Prenumerationen förnyas automatiskt varje månad eller år, och du avslutar när du vill i App Store."
       },
       {
         "q": "Finns Elpuls för Android?",
@@ -612,7 +636,7 @@
     },
     "subscription": {
       "heading": "Elpuls Pro",
-      "body": "Elpuls är gratis att ladda ner och använda. Elpuls Pro är en frivillig prenumeration, just nu 39 kr i månaden inklusive moms, med 14 dagars gratis provperiod för nya prenumeranter. Du köper den i App Store: Apple drar beloppet från ditt Apple-ID och Elpuls ser aldrig dina betalningsuppgifter. Prenumerationen förnyas varje månad tills du säger upp den. Säg upp senast 24 timmar innan perioden tar slut i iPhones Inställningar → ditt namn → Prenumerationer. Ibland ger vi användare gratis Pro under en begränsad tid. Den slutar av sig själv och blir aldrig en betald prenumeration om du inte själv startar en. Bjud in en vän: när en ny användare skriver in din kod och gör klart starten får ni båda en månad Pro gratis. Koden ska användas inom 14 dagar efter att den nya användaren skapade sitt konto, varje konto kan använda en kod, och du kan få högst 6 gratismånader per tolvmånadersperiod. Betalar du redan för Pro får du ingen gratismånad, men din vän får sin. Månaderna har inget pengavärde och kan inte bytas mot pengar. Vi kan ändra eller avsluta erbjudandet, och vi kan neka belöningar som fåtts genom fusk, till exempel egna extrakonton.",
+      "body": "Elpuls är gratis att ladda ner och använda. Elpuls Pro är en frivillig prenumeration, just nu 39 kr i månaden eller 299 kr per år inklusive moms, med 14 dagars gratis provperiod för nya prenumeranter. Du köper den i App Store: Apple drar beloppet från ditt Apple-ID och Elpuls ser aldrig dina betalningsuppgifter. Prenumerationen förnyas varje månad eller år, beroende på vad du valt, tills du säger upp den. Säg upp senast 24 timmar innan perioden tar slut i iPhones Inställningar → ditt namn → Prenumerationer. Ibland ger vi användare gratis Pro under en begränsad tid. Den slutar av sig själv och blir aldrig en betald prenumeration om du inte själv startar en. Bjud in en vän: när en ny användare skriver in din kod och gör klart starten får ni båda en månad Pro gratis. Koden ska användas inom 14 dagar efter att den nya användaren skapade sitt konto, varje konto kan använda en kod, och du kan få högst 6 gratismånader per tolvmånadersperiod. Betalar du redan för Pro får du ingen gratismånad, men din vän får sin. Månaderna har inget pengavärde och kan inte bytas mot pengar. Vi kan ändra eller avsluta erbjudandet, och vi kan neka belöningar som fåtts genom fusk, till exempel egna extrakonton.",
       "eula": "På iPhone gäller också Apples standardavtal",
       "eulaLink": "Licensed Application End User License Agreement (EULA)"
     },

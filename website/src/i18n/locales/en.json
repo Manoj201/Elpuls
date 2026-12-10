@@ -136,7 +136,7 @@
         "bullets": [
           "7 days ahead",
           "Shows how often the forecast was right",
-          "Coming months compared with now"
+          "The same time in earlier years, for comparison"
         ]
       },
       {
@@ -231,6 +231,26 @@
       }
     ]
   },
+  "reviews": {
+    "heading": "What users say",
+    "subtitle": "Reviews from the App Store.",
+    "starsLabel": "5 out of 5 stars",
+    "note": "Real reviews from the Swedish App Store, shown as written.",
+    "items": [
+      {
+        "title": "On Time!",
+        "text": "I’ve been using the app for almost two weeks now, and it does exactly what it promises. It keeps me informed and sends helpful reminders about electricity prices, especially during these winter months when electricity bills can really skyrocket. A simple, useful app that helps you stay one step ahead and keep track of your electricity costs. Definitely recommend!",
+        "name": "pramodgns",
+        "date": "7 Dec 2026"
+      },
+      {
+        "title": "Great",
+        "text": "This app works like a charm. I don’t have to look at charts when to start my appliances. The app analyzes prices and suggests when to run what. Awsome!",
+        "name": "Liksamna",
+        "date": "3 Dec 2026"
+      }
+    ]
+  },
   "pricing": {
     "heading": "Free to start. Pro when you want to save more.",
     "subtitle": "Everyone gets their real price for free. Pro plans the day for you.",
@@ -251,20 +271,24 @@
     "proPrice": "39 kr",
     "proUnit": "/ month",
     "proBadge": "14 days free",
-    "proTrial": "14 days free, then 39 kr a month incl. VAT. Renews automatically until you cancel in the App Store.",
+    "yearlySave": "Save 36%",
+    "yearlyPrice": "299 kr / year",
+    "yearlyPerMonth": "with the yearly plan, about 25 kr a month",
+    
+    "proTrial": "14 days free, then 39 kr a month or 299 kr a year incl. VAT. Renews automatically until you cancel in the App Store.",
     "cta": "Download for free"
   },
   "pro": {
     "heading": "Elpuls Pro",
     "intro": "For households that want to actively save, not just glance at a number.",
     "priceUnit": "/ month",
-    "priceTrial": "14 days free, then 39 kr a month incl. VAT. Cancel anytime.",
+    "priceTrial": "14 days free, then 39 kr a month or 299 kr a year incl. VAT. Cancel anytime.",
     "screenshotLabel": "Your plan",
     "list": [
       "Your plan: the best times each day for your appliances and for heating",
       "Smart notifications, and every evening at 19:00 a plan for the night",
       "Coming days: the price 7 days ahead, with a likely range (AI)",
-      "Coming months: how the price usually changes",
+      "Same time earlier years: what power cost last winter",
       "AI price explainer, every day",
       "Heating, weather and solar tips, plus cost breakdown, contract check and price area comparison"
     ]
@@ -294,7 +318,7 @@
       },
       {
         "q": "What does Elpuls cost?",
-        "a": "The app is free. Elpuls Pro costs 39 kr a month incl. VAT after a 14-day free trial. The subscription renews automatically every month, and you can cancel anytime in the App Store."
+        "a": "The app is free. Elpuls Pro costs 39 kr a month or 299 kr a year incl. VAT, after a 14-day free trial. The subscription renews automatically every month or year, and you can cancel anytime in the App Store."
       },
       {
         "q": "Is Elpuls available for Android?",
@@ -612,7 +636,7 @@
     },
     "subscription": {
       "heading": "Elpuls Pro",
-      "body": "Elpuls is free to download and use. Elpuls Pro is an optional subscription, currently 39 kr per month including VAT, with a 14-day free trial for new subscribers. You buy it through the App Store: Apple charges your Apple ID and Elpuls never sees your payment details. The subscription renews every month until you cancel. Cancel at least 24 hours before the period ends in iPhone Settings → your name → Subscriptions. Sometimes we give users free Pro for a limited period: it ends by itself, and never turns into a paid subscription unless you start one yourself. Invite a friend: when a new user enters your code and finishes getting started, you both get a month of Pro for free. The code must be used within 14 days of the new user creating their account, each account can use one code, and you can get at most 6 free months per 12-month period. If you already pay for Pro you don't get a free month, but your friend still gets theirs. The months have no cash value and can't be exchanged for money. We may change or end the offer, and may refuse rewards gained by cheating, for example with extra accounts of your own.",
+      "body": "Elpuls is free to download and use. Elpuls Pro is an optional subscription, currently 39 kr per month or 299 kr per year including VAT, with a 14-day free trial for new subscribers. You buy it through the App Store: Apple charges your Apple ID and Elpuls never sees your payment details. The subscription renews every month or year, depending on what you chose, until you cancel. Cancel at least 24 hours before the period ends in iPhone Settings → your name → Subscriptions. Sometimes we give users free Pro for a limited period: it ends by itself, and never turns into a paid subscription unless you start one yourself. Invite a friend: when a new user enters your code and finishes getting started, you both get a month of Pro for free. The code must be used within 14 days of the new user creating their account, each account can use one code, and you can get at most 6 free months per 12-month period. If you already pay for Pro you don't get a free month, but your friend still gets theirs. The months have no cash value and can't be exchanged for money. We may change or end the offer, and may refuse rewards gained by cheating, for example with extra accounts of your own.",
       "eula": "On iPhone, Apple's standard",
       "eulaLink": "Licensed Application End User License Agreement (EULA) also applies"
     },

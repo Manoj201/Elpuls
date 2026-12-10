@@ -31,7 +31,7 @@ export function useInView<T extends HTMLElement>(threshold = 0.2) {
           io.disconnect();
         }
       },
-      { threshold, rootMargin: '0px 0px -40px 0px' },
+      { threshold, rootMargin: '0px 0px 25% 0px' },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -52,12 +52,14 @@ export function Reveal({
   className?: string;
   as?: 'div' | 'li' | 'section' | 'article';
 }) {
-  const { ref, inView } = useInView<HTMLDivElement>(0.15);
+  // threshold 0 + a 25 % margin below the screen: starts just before it scrolls in,
+  // so a fast scroll never lands on empty space.
+  const { ref, inView } = useInView<HTMLDivElement>(0);
   return (
     <Tag
       ref={ref as never}
       className={`reveal ${inView ? 'is-visible' : ''} ${className}`}
-      style={{ '--reveal-delay': `${delay}ms` } as CSSProperties}
+      style={{ '--reveal-delay': `${Math.round(delay * 0.6)}ms` } as CSSProperties}
     >
       {children}
     </Tag>
