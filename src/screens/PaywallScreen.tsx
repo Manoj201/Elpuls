@@ -16,9 +16,12 @@ import {
 } from '@tabler/icons-react-native';
 import type { PurchasesPackage } from 'react-native-purchases';
 import {
+  annualSavingsPercent,
   DEFAULT_TRIAL_DAYS,
-  getCurrentOfferingPackage,
   getEligibleTrialDays,
+  getPaywallPackages,
+  getTrialDays,
+  type PaywallPackages,
   getLastOfferingIssue,
   purchaseErrorKind,
   purchasePackage,
@@ -64,7 +67,9 @@ export function PaywallScreen() {
   const { t } = useTranslation();
   const hidePaywall = useUiStore((s) => s.hidePaywall);
   const source = useUiStore((s) => s.paywallSource);
-  const [pkg, setPkg] = useState<PurchasesPackage | null>(null);
+  const [packages, setPackages] = useState<PaywallPackages>({ monthly: null, annual: null });
+  // Yearly is preselected when it exists (best value, fewer cancellations).
+  const [plan, setPlan] = useState<'annual' | 'monthly'>('annual');
   const [loadingOffering, setLoadingOffering] = useState(true);
   const [purchasing, setPurchasing] = useState(false);
   const [restoring, setRestoring] = useState(false);
@@ -76,21 +81,28 @@ export function PaywallScreen() {
 
   function loadOffering() {
     setLoadingOffering(true);
-    getCurrentOfferingPackage()
+    getPaywallPackages()
       .then(async (p) => {
-        setPkg(p);
-        setOfferingIssue(p ? null : getLastOfferingIssue());
+        setPackages(p);
+        const any = p.monthly ?? p.annual;
+        setOfferingIssue(any ? null : getLastOfferingIssue());
         // Re-check here too, so someone who already used the trial never
-        // sees "14 days free" (App Store guideline 3.1.2).
-        if (p) setTrialDays(await getEligibleTrialDays(p));
+        // sees "14 days free" (App Store guideline 3.1.2). Apple's trial is
+        // per subscription group, so one check covers both plans.
+        if (any) setTrialDays(await getEligibleTrialDays(any));
       })
       .finally(() => setLoadingOffering(false));
   }
 
   useEffect(loadOffering, []);
 
-  // Trial days this Apple ID can actually get (null = no trial offer).
-  const trialDays = storeTrialDays;
+  const { monthly, annual } = packages;
+  const yearly = plan === 'annual' && annual !== null;
+  const pkg: PurchasesPackage | null = yearly ? annual : (monthly ?? annual);
+  const savings = annualSavingsPercent(monthly, annual);
+  // Trial days this Apple ID can actually get (null = no trial offer),
+  // with the selected plan's own trial length.
+  const trialDays = storeTrialDays === null ? null : (getTrialDays(pkg) ?? storeTrialDays);
   const price = pkg?.product.priceString ?? t('paywall.fallbackPrice');
 
   async function handlePurchase() {
@@ -127,7 +139,59 @@ export function PaywallScreen() {
     }
   }
 
-  const ctaLabel = trialDays ? t('paywall.startTrial', { days: trialDays }) : t('paywall.subscribe', { price });
+  const ctaLabel = trialDays
+    ? t('paywall.startTrial', { days: trialDays })
+    : t(yearly ? 'paywall.subscribeYear' : 'paywall.subscribe', { price });
+
+  // Two plans: radio cards. Only shown when the yearly package exists.
+  const planCards = annual && monthly && (
+    <View style={styles.plans} accessibilityRole="radiogroup">
+      {(
+        [
+          {
+            id: 'annual' as const,
+            title: t('paywall.planYear'),
+            price: t('paywall.perYear', { price: annual.product.priceString }),
+            sub: annual.product.pricePerMonthString ? t('paywall.aboutPerMonth', { price: annual.product.pricePerMonthString }) : null,
+            tag: savings ? t('paywall.savePercent', { pct: savings }) : null,
+          },
+          {
+            id: 'monthly' as const,
+            title: t('paywall.planMonth'),
+            price: t('paywall.perMonth', { price: monthly.product.priceString }),
+            sub: null,
+            tag: null,
+          },
+        ]
+      ).map((o) => {
+        const selected = plan === o.id;
+        return (
+          <Pressable
+            key={o.id}
+            onPress={() => setPlan(o.id)}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: selected }}
+            accessibilityLabel={[o.title, o.price, o.sub, o.tag].filter(Boolean).join(', ')}
+            style={({ pressed }) => [styles.planCard, selected && styles.planCardSelected, pressed && styles.planPressed]}
+          >
+            <View style={[styles.radio, selected && styles.radioSelected]}>{selected && <View style={styles.radioDot} />}</View>
+            <View style={styles.planText}>
+              <View style={styles.planTitleRow}>
+                <Text style={styles.planTitle}>{o.title}</Text>
+                {o.tag && (
+                  <View style={styles.saveTag}>
+                    <Text style={styles.saveTagText}>{o.tag}</Text>
+                  </View>
+                )}
+              </View>
+              {o.sub && <Text style={styles.planSub}>{o.sub}</Text>}
+            </View>
+            <Text style={styles.planPrice}>{o.price}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
 
   return (
     <ScreenBackground style={styles.overlay}>
@@ -177,6 +241,8 @@ export function PaywallScreen() {
         </View>
         <Text style={styles.aiFootnote}>{t('paywall.aiFootnote')}</Text>
 
+        {!loadingOffering && planCards}
+
         <View style={styles.priceCard}>
           {loadingOffering ? (
             <ActivityIndicator color={theme.colors.accentAmber} style={styles.priceLoading} />
@@ -185,12 +251,12 @@ export function PaywallScreen() {
               {trialDays ? (
                 <>
                   <Text style={styles.priceBig}>{t('paywall.trialBig', { days: trialDays })}</Text>
-                  <Text style={styles.priceSmall}>{t('paywall.trialThen', { price })}</Text>
+                  <Text style={styles.priceSmall}>{t(yearly ? 'paywall.trialThenYear' : 'paywall.trialThen', { price })}</Text>
                 </>
               ) : (
-                <Text style={styles.priceBig}>{t('paywall.pricePerMonth', { price })}</Text>
+                <Text style={styles.priceBig}>{t(yearly ? 'paywall.pricePerYear' : 'paywall.pricePerMonth', { price })}</Text>
               )}
-              <Text style={styles.priceSmall}>{t('paywall.cancelAnytime')}</Text>
+              <Text style={styles.priceSmall}>{t(yearly ? 'paywall.cancelAnytimeYear' : 'paywall.cancelAnytime')}</Text>
             </>
           )}
           {!loadingOffering && !pkg && (
@@ -288,6 +354,39 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   priceLoading: { marginVertical: 12 },
+  plans: { gap: 10, marginTop: 24 },
+  planCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    minHeight: 64,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    borderRadius: theme.radius.lg,
+    borderWidth: 1.5,
+    borderColor: theme.colors.border,
+    backgroundColor: theme.colors.surface,
+  },
+  planCardSelected: { borderColor: theme.colors.accentAmber, backgroundColor: theme.colors.accentAmberSoft },
+  planPressed: { opacity: 0.85 },
+  radio: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    borderWidth: 2,
+    borderColor: theme.colors.textSecondary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  radioSelected: { borderColor: theme.colors.accentAmber },
+  radioDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: theme.colors.accentAmber },
+  planText: { flex: 1 },
+  planTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
+  planTitle: { fontFamily: theme.typography.bodySemibold, fontSize: theme.type.md, color: theme.colors.textPrimary },
+  planSub: { fontFamily: theme.typography.body, fontSize: theme.type.sm, color: theme.colors.textSecondary, marginTop: 2 },
+  planPrice: { fontFamily: theme.typography.bodySemibold, fontSize: theme.type.md, color: theme.colors.textPrimary, fontVariant: ['tabular-nums'] },
+  saveTag: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: theme.radius.pill, backgroundColor: theme.colors.positiveTealSoft },
+  saveTagText: { fontFamily: theme.typography.bodySemibold, fontSize: theme.type.xs, color: theme.colors.positiveTealDeep },
   priceBig: { fontFamily: theme.typography.display, fontSize: theme.type.xl, color: theme.colors.textPrimary, textAlign: 'center' },
   priceSmall: { fontFamily: theme.typography.body, fontSize: theme.type.md, lineHeight: 24, color: theme.colors.textSecondary, textAlign: 'center' },
   unavailable: { alignItems: 'center', marginTop: 8, gap: 2 },

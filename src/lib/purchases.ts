@@ -157,17 +157,24 @@ export async function refreshCustomerInfo(): Promise<void> {
   syncProStatus(await Purchases.getCustomerInfo());
 }
 
+export interface PaywallPackages {
+  monthly: PurchasesPackage | null;
+  /** Yearly plan; null until it exists in App Store Connect + the RevenueCat offering. */
+  annual: PurchasesPackage | null;
+}
+
 /**
- * The package to show on the paywall. Prefers the monthly package (matches
- * CLAUDE.md §3's "~39 kr/month" plan) and falls back to whatever the current
- * offering has, so this doesn't break if the dashboard product ends up
- * configured under a different package type. Returns null if RevenueCat
- * isn't configured (no API key) or no real offering exists yet.
+ * The plans to show on the paywall: the current offering's Monthly and
+ * Annual packages. Monthly falls back to the first package, so this doesn't
+ * break if the dashboard uses another package type. Without an Annual
+ * package the paywall shows monthly only, as before. Both null if
+ * RevenueCat isn't configured (no API key) or no real offering exists yet.
  */
-export async function getCurrentOfferingPackage(): Promise<PurchasesPackage | null> {
+export async function getPaywallPackages(): Promise<PaywallPackages> {
+  const none = { monthly: null, annual: null };
   if (!configured) {
     lastOfferingIssue = apiKeyForPlatform() ? 'RevenueCat not configured yet' : 'No RevenueCat API key in this build';
-    return null;
+    return none;
   }
   try {
     const offerings = await Purchases.getOfferings();
@@ -175,17 +182,27 @@ export async function getCurrentOfferingPackage(): Promise<PurchasesPackage | nu
     if (!current) {
       const ids = Object.keys(offerings.all);
       lastOfferingIssue = ids.length ? `No current offering (found: ${ids.join(', ')})` : 'No offerings returned';
-      return null;
+      return none;
     }
-    const pkg = current.monthly ?? current.availablePackages[0] ?? null;
-    lastOfferingIssue = pkg ? null : `Offering "${current.identifier}" has no packages`;
-    return pkg;
+    const annual = current.annual ?? null;
+    const monthly = current.monthly ?? current.availablePackages.find((p) => p !== annual) ?? null;
+    lastOfferingIssue = monthly || annual ? null : `Offering "${current.identifier}" has no packages`;
+    return { monthly, annual };
   } catch (err) {
     console.log('RevenueCat getOfferings failed:', err);
     const e = err as { code?: string | number; message?: string; underlyingErrorMessage?: string };
     lastOfferingIssue = [e.code != null ? `[${e.code}]` : null, e.message, e.underlyingErrorMessage].filter(Boolean).join(' ') || String(err);
-    return null;
+    return none;
   }
+}
+
+/** "Spara 36 %": how much cheaper a year is than 12 monthly payments, or null when it isn't. */
+export function annualSavingsPercent(monthly: PurchasesPackage | null, annual: PurchasesPackage | null): number | null {
+  const m = monthly?.product.price;
+  const a = annual?.product.price;
+  if (!m || !a) return null;
+  const pct = Math.round((1 - a / (m * 12)) * 100);
+  return pct >= 5 ? pct : null;
 }
 
 export async function purchasePackage(pkg: PurchasesPackage): Promise<void> {
@@ -244,7 +261,10 @@ export async function getEligibleTrialDays(pkg: PurchasesPackage | null): Promis
 /** Refreshes useUserStore.trialDays so every "Try free" button tells the truth. */
 export async function refreshTrialEligibility(): Promise<void> {
   if (!configured) return;
-  const pkg = await getCurrentOfferingPackage();
+  const { monthly, annual } = await getPaywallPackages();
+  // Apple's free trial is per subscription group, so monthly and yearly
+  // share eligibility; check whichever exists.
+  const pkg = monthly ?? annual;
   // No package (store not reachable): keep showing the default rather than
   // flipping every button to "Get Pro" on a network hiccup.
   if (!pkg) return;

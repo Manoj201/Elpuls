@@ -1,6 +1,6 @@
 {
   "name": "elpuls",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "main": "index.ts",
   "packageManager": "yarn@1.22.22",
   "engines": {
